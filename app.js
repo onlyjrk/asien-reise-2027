@@ -70,13 +70,53 @@ const FLIGHT_LEGS = {
 
 const VARIANTS = [
   {
-    id: 'v1',
+    id: 'v0',
     rank: 1,
-    shortLabel: 'Erst Da Nang → KL → Brunei → Singapur',
+    shortLabel: '1 Wo. Da Nang + 1 Wo. KL (mit Jurek!) → dann frei',
     flightsShort: '5 Flüge',
-    badge: '⭐ Platz 1 · Am cleversten',
+    badge: '🌟 Jureks Vorschlag · Platz 1',
     badgeClass: 'badge-gold',
-    title: 'Erst ankommen bei Jurek, dann die große Rundreise',
+    title: 'Jureks Idee: 1 Woche Da Nang + 1 Woche Kuala Lumpur zusammen – danach seid ihr frei!',
+    tags: ['top', 'all4', 'brunei'],
+    flightsCount: '5 kurze Direktflüge',
+    routeChips: [
+      { label: 'Saigon 1N', code: 'SGN' },
+      { label: 'Da Nang 8N', code: 'DAD', isBase: true },
+      { label: 'Kuala Lumpur 7N (mit Jurek)', code: 'KUL' },
+      { label: 'Brunei / frei 4N', code: 'BWN' },
+      { label: 'Singapur 7N', code: 'SIN' },
+      { label: 'Saigon 2N', code: 'SGN' }
+    ],
+    mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-BWN', 'BWN-SIN', 'SIN-SGN'],
+    pitch: 'Jureks persönlicher Lieblingsvorschlag: Erst eine entspannte Woche in Da Nang ankommen, dann fliegt Jurek eine volle Woche mit euch nach Kuala Lumpur. Danach fliegt Jurek wieder heim – und ihr habt fast 2 Wochen komplett freie Hand für Brunei, Singapur (oder eine Insel)!',
+    costTotal: 'ca. 3.500 – 4.500 € (für 2 Pers.)',
+    costDetail: 'Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.400 € für Hotels & Essen (KL ist sehr bezahlbar!).',
+    jurekOption: 'Genau 2 gemeinsame Wochen: erst 8 Tage Da Nang, dann 7 Tage zusammen in Kuala Lumpur – danach fliegt Jurek am 2.2. entspannt nach Da Nang zurück (noch vor Tết!).',
+    pros: [
+      'Zwei volle gemeinsame Wochen (Da Nang + KL) ohne Stress',
+      'Kuala Lumpur ist ideal zum gemeinsamen Entdecken & preislich top',
+      'Danach 13 Tage maximale Freiheit für euch (z. B. Brunei + Singapur – Singapur ist zu zweit kinderleicht!)'
+    ],
+    cons: [
+      'Für Brunei/Singapur am Ende seid ihr zu zweit unterwegs (aber Singapur & Brunei sind extrem sicher & einfach zu bereisen)'
+    ],
+    schedule: [
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & erste Nacht ausschlafen.' },
+      { dates: '18. – 26. Jan', nights: 8, city: 'Da Nang & Hoi An (mit Jurek)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Gute Woche ganz ruhig ankommen bei Jurek: Strand, Hoi An & Ausflüge – noch vor Tết!' },
+      { dates: '26. Jan – 2. Feb', nights: 7, city: 'Kuala Lumpur (1 Woche mit Jurek!)', shortCity: 'KL (mit Jurek)', code: 'KUL', colorKey: 'kl', vibe: 'Gemeinsam 1 Woche KL genießen, essen & anschauen – danach fliegt Jurek am 2.2. zurück nach Da Nang.' },
+      { dates: '2. – 6. Feb', nights: 4, city: 'Eure Wahl: z. B. Brunei (oder Penang)', shortCity: 'Brunei / frei', code: 'BWN', colorKey: 'brunei', vibe: 'Ab hier seid ihr komplett frei! Z. B. 3–4 Nächte ins ruhige Brunei oder auf eine Insel in Malaysia.' },
+      { dates: '6. – 13. Feb', nights: 7, city: 'Singapur (zu zweit genießen)', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Moderne Traumstadt, überall Englisch & kinderleichte U-Bahn (alternativ 5N Singapur + 2N flexibel).' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
+    ]
+  },
+  {
+    id: 'v1',
+    rank: 2,
+    shortLabel: 'Länger Da Nang → KL → Brunei → Singapur',
+    flightsShort: '5 Flüge',
+    badge: '🥈 Platz 2 · Am cleversten (länger Da Nang)',
+    badgeClass: 'badge-teal',
+    title: 'Erst länger bei Jurek ankommen, dann die große Rundreise',
     tags: ['top', 'all4', 'brunei'],
     flightsCount: '5 kurze Direktflüge',
     routeChips: [
@@ -111,10 +151,10 @@ const VARIANTS = [
   },
   {
     id: 'v2',
-    rank: 2,
+    rank: 3,
     shortLabel: 'Ab SGN: Singapur → Brunei → KL → Da Nang',
     flightsShort: '5 Flüge',
-    badge: '🥈 Platz 2 · Sofort gemeinsam starten',
+    badge: '🥉 Platz 3 · Sofort gemeinsam starten',
     badgeClass: 'badge-teal',
     title: 'Jurek holt euch in Saigon ab → Erst Rundreise, Finale in Da Nang',
     tags: ['top', 'all4', 'brunei'],
@@ -152,11 +192,11 @@ const VARIANTS = [
   },
   {
     id: 'v3',
-    rank: 3,
+    rank: 4,
     shortLabel: 'Ohne Brunei: Da Nang → KL → Singapur',
     flightsShort: '4 Flüge',
-    badge: '🥉 Platz 3 · Komfort-Trio (ohne Brunei)',
-    badgeClass: 'badge-teal',
+    badge: '4️⃣ Platz 4 · Komfort-Trio (ohne Brunei)',
+    badgeClass: 'badge-neutral',
     title: 'Entspannt & nur 4 Flüge: Da Nang + Kuala Lumpur + Singapur',
     tags: ['top', 'relaxed'],
     flightsCount: 'Nur 4 Direktflüge',
@@ -190,10 +230,10 @@ const VARIANTS = [
   },
   {
     id: 'v4',
-    rank: 4,
+    rank: 5,
     shortLabel: 'Brunei zuerst → Singapur → KL → Da Nang',
     flightsShort: '5 Flüge',
-    badge: '4️⃣ Platz 4 · Direktflug-Geheimtipp',
+    badge: '5️⃣ Platz 5 · Direktflug-Geheimtipp',
     badgeClass: 'badge-neutral',
     title: 'Die Brunei-Direkt-Schleife ab Saigon',
     tags: ['all4', 'brunei'],
@@ -230,10 +270,10 @@ const VARIANTS = [
   },
   {
     id: 'v5',
-    rank: 5,
+    rank: 6,
     shortLabel: 'Fast 3 Wochen Da Nang + 1 Woche Singapur',
     flightsShort: '3 Flüge',
-    badge: '5️⃣ Platz 5 · Maximal entspannt',
+    badge: '6️⃣ Platz 6 · Maximal entspannt',
     badgeClass: 'badge-neutral',
     title: 'Da Nang & Singapur Spezial (ohne KL & Brunei)',
     tags: ['relaxed'],
@@ -266,10 +306,10 @@ const VARIANTS = [
   },
   {
     id: 'v6',
-    rank: 6,
+    rank: 7,
     shortLabel: 'Alle 4 Ziele + Insel Penang / Langkawi',
     flightsShort: '6 Strecken',
-    badge: '6️⃣ Platz 6 · Entdecker-Tour',
+    badge: '7️⃣ Platz 7 · Entdecker-Tour',
     badgeClass: 'badge-neutral',
     title: 'Alle 4 Ziele + Bonus-Insel (Penang oder Langkawi)',
     tags: ['all4', 'brunei'],
@@ -307,10 +347,10 @@ const VARIANTS = [
   },
   {
     id: 'v7',
-    rank: 7,
+    rank: 8,
     shortLabel: 'Da Nang (Koffer) → Leicht-Trip → Da Nang',
     flightsShort: '5 Flüge (leicht)',
-    badge: '7️⃣ Platz 7 · Da Nang als Basis (Handgepäck-Trick)',
+    badge: '8️⃣ Platz 8 · Da Nang als Basis (Handgepäck-Trick)',
     badgeClass: 'badge-neutral',
     title: 'Große Koffer bleiben bei Jurek – leicht weiterreisen!',
     tags: ['relaxed', 'brunei'],
@@ -382,7 +422,7 @@ const defaultState = {
   },
   comment: '',
   activeFilter: 'all',
-  activeMapVariant: 'v1'
+  activeMapVariant: 'v0'
 };
 
 let state = loadState();
@@ -407,7 +447,7 @@ function loadState() {
         votes: parsed.votes || {},
         comment: parsed.comment || '',
         activeFilter: parsed.activeFilter || 'all',
-        activeMapVariant: parsed.activeMapVariant || 'v1'
+        activeMapVariant: parsed.activeMapVariant || 'v0'
       };
     }
     return { ...defaultState, style: { ...defaultState.style } };
@@ -474,14 +514,14 @@ function renderTimelineOverview() {
 
     return `
       <button type="button" class="overview-row ${v.rank <= 3 ? 'is-top-row' : ''}" data-jump-variant="${v.id}">
-        <div class="overview-row-meta">
+        <div class="overview-row-top">
           <span class="overview-rank">Platz ${v.rank}</span>
-          <span class="overview-title">${v.shortLabel}</span>
           <span class="overview-meta-right">
             <span class="overview-flights">${v.flightsShort}</span>
             ${voteBadge}
           </span>
         </div>
+        <div class="overview-title">${v.shortLabel}</div>
         <div class="gantt-bar-wrap">
           <div class="gantt-bar">${segmentsHtml}</div>
           <span class="tet-marker-line" aria-hidden="true"></span>
@@ -633,7 +673,7 @@ function renderVariants() {
       <div class="empty-filter-state">
         <p><strong>Noch keine Favoriten markiert!</strong></p>
         <p>Tippt bei den Routen einfach auf „😍 Ja, cool!“ oder „🤔 Vielleicht“, dann erscheinen sie hier gesammelt.</p>
-        <button type="button" class="btn btn-primary" id="show-all-from-empty">Alle 7 Routen wieder anzeigen</button>
+        <button type="button" class="btn btn-primary" id="show-all-from-empty">Alle 8 Routen wieder anzeigen</button>
       </div>
     `;
     return;
@@ -1058,7 +1098,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderTimelineOverview();
   renderDestinations();
-  renderMap(state.activeMapVariant || 'v1');
+  renderMap(state.activeMapVariant || 'v0');
   renderVariants();
   renderCheatSheet();
   renderPreferencesAndSummary();

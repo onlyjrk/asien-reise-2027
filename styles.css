@@ -432,12 +432,11 @@ h1, h2, h3 {
   background: #FBFDFC;
 }
 
-.overview-row-meta {
+.overview-row-top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  font-size: 0.94rem;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .overview-rank {
@@ -451,16 +450,16 @@ h1, h2, h3 {
 }
 
 .overview-title {
+  font-size: 0.96rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--text);
-  flex: 1 1 180px;
 }
 
 .overview-meta-right {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-left: auto;
   flex-shrink: 0;
 }
 
