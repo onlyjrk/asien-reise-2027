@@ -509,16 +509,57 @@ async function trackEvent(type, payload = {}) {
   }
 }
 
-async function syncStateToCloud() {
+async function patchCloud(subpath, payload) {
+  if (IS_PREVIEW || typeof fetch !== 'function') return;
+  setSyncStatus('Speichere…');
+  try {
+    const path = subpath ? `/current/${subpath}.json` : '/current.json';
+    const meta = {
+      lastSessionId: SESSION_ID,
+      lastDevice: detectDevice(),
+      updatedAt: new Date().toISOString()
+    };
+    const requests = [
+      fetch(`${TRACKER_DB_URL}${path}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(subpath ? payload : { ...payload, ...meta }),
+        keepalive: true
+      })
+    ];
+    if (subpath) {
+      requests.push(
+        fetch(`${TRACKER_DB_URL}/current.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(meta),
+          keepalive: true
+        })
+      );
+    }
+    const results = await Promise.all(requests);
+    if (results.every((r) => r.ok)) {
+      setSyncStatus('✓ Live gespeichert');
+      clearTimeout(window.__syncDoneTimer);
+      window.__syncDoneTimer = setTimeout(() => setSyncStatus('☁️ Automatisch gespeichert'), 2000);
+    } else {
+      setSyncStatus('💾 Lokal gespeichert');
+    }
+  } catch (e) {
+    setSyncStatus('💾 Lokal gespeichert');
+  }
+}
+
+async function replaceCloudOnReset() {
   if (IS_PREVIEW || typeof fetch !== 'function') return;
   setSyncStatus('Speichere…');
   try {
     const snapshot = {
-      wishes: state.wishes,
-      votes: state.votes,
-      style: state.style,
-      comment: state.comment,
-      confirmedAt: state.confirmedAt || '',
+      wishes: {},
+      votes: {},
+      style: { ...defaultState.style, accommodation: [], food: [] },
+      comment: '',
+      confirmedAt: '',
       activeMapVariant: state.activeMapVariant || 'v0',
       lastSessionId: SESSION_ID,
       lastDevice: detectDevice(),
@@ -531,11 +572,9 @@ async function syncStateToCloud() {
       keepalive: true
     });
     if (res.ok) {
-      setSyncStatus('✓ Live gespeichert');
+      setSyncStatus('✓ Zurückgesetzt');
       clearTimeout(window.__syncDoneTimer);
       window.__syncDoneTimer = setTimeout(() => setSyncStatus('☁️ Automatisch gespeichert'), 2000);
-    } else {
-      setSyncStatus('💾 Lokal gespeichert');
     }
   } catch (e) {
     setSyncStatus('💾 Lokal gespeichert');
@@ -598,8 +637,10 @@ async function hydrateFromCloudAndTrackOpen() {
       url: window.location.pathname,
       referrer: document.referrer || ''
     });
-    // Ensure lastOpenedAt / device snapshot is visible immediately even before first tap
-    await syncStateToCloud();
+    // Patch only session/device metadata without touching existing answers
+    await patchCloud('', {
+      lastOpenedAt: new Date().toISOString()
+    });
   } catch (e) {
     // Fail silently if offline
   }
@@ -1092,7 +1133,7 @@ function jumpToVariantCard(variantId) {
     rank: variant ? variant.rank : null,
     title: variant ? variant.shortLabel : variantId
   });
-  syncStateToCloud();
+  patchCloud('', { activeMapVariant: variantId });
 
   const card = document.getElementById(`card-${variantId}`);
   if (card) {
@@ -1108,7 +1149,7 @@ function flushCommentTracking() {
   if (trimmed === lastTrackedComment) return;
   lastTrackedComment = trimmed;
   trackEvent('comment_edit', { text: trimmed, length: trimmed.length });
-  syncStateToCloud();
+  patchCloud('', { comment: state.comment });
 }
 
 function setupSectionObservers() {
@@ -1177,7 +1218,7 @@ function setupEventListeners() {
       from: prev,
       to: next
     });
-    syncStateToCloud();
+    patchCloud('wishes', { [dest]: next || null });
   });
 
   // Filter buttons
@@ -1228,7 +1269,7 @@ function setupEventListeners() {
         from: prev,
         to: next
       });
-      syncStateToCloud();
+      patchCloud('votes', { [variant]: next || null });
       return;
     }
 
@@ -1245,7 +1286,7 @@ function setupEventListeners() {
         rank: vObj ? vObj.rank : null,
         title: vObj ? vObj.shortLabel : variantId
       });
-      syncStateToCloud();
+      patchCloud('', { activeMapVariant: variantId });
     }
   });
 
@@ -1304,7 +1345,7 @@ function setupEventListeners() {
       value: val,
       current: state.style[key]
     });
-    syncStateToCloud();
+    patchCloud('style', { [key]: state.style[key] });
   });
 
   // Comment textarea (debounced + blur/pagehide flush)
@@ -1337,7 +1378,7 @@ function setupEventListeners() {
       wishesCount: Object.keys(state.wishes).length,
       totalPicks: countTotalPicks()
     });
-    syncStateToCloud();
+    patchCloud('', { confirmedAt: state.confirmedAt });
     showToast('Auswahl gespeichert & bestätigt! 🎉');
   });
 
@@ -1362,7 +1403,7 @@ function setupEventListeners() {
     renderMap(state.activeMapVariant);
     renderVariants();
     renderPreferencesAndSummary();
-    await syncStateToCloud();
+    await replaceCloudOnReset();
     showToast('Auswahl zurückgesetzt ✨');
   });
 }
