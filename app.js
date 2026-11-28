@@ -1,5 +1,8 @@
-const STORAGE_KEY = 'asien_reise_2027_v4';
-const TRACKER_DB_URL = 'https://project-59534210-07c5-48a0-938-default-rtdb.europe-west1.firebasedatabase.app/mutti_tracker_2027';
+const RAW_WHO = (typeof window !== 'undefined' && window.location ? new URLSearchParams(window.location.search).get('wer') : '') || '';
+const PERSON_KEY = /^[a-z0-9_-]{1,20}$/i.test(RAW_WHO.trim()) ? RAW_WHO.trim().toLowerCase() : 'mutti';
+const DB_ROOT_URL = 'https://project-59534210-07c5-48a0-938-default-rtdb.europe-west1.firebasedatabase.app/mutti_tracker_2027';
+const STORAGE_KEY = PERSON_KEY === 'mutti' ? 'asien_reise_2027_v4' : `asien_reise_2027_v4_${PERSON_KEY}`;
+const TRACKER_DB_URL = PERSON_KEY === 'mutti' ? DB_ROOT_URL : `${DB_ROOT_URL}/persons/${PERSON_KEY}`;
 const IS_PREVIEW = typeof window !== 'undefined' && window.location && new URLSearchParams(window.location.search).get('preview') === '1';
 const SESSION_ID = `sess_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 
@@ -493,6 +496,7 @@ async function trackEvent(type, payload = {}) {
   try {
     const body = {
       type,
+      person: PERSON_KEY,
       ts: new Date().toISOString(),
       sessionId: SESSION_ID,
       device: detectDevice(),
@@ -1414,6 +1418,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const ribbon = document.getElementById('preview-ribbon');
     if (ribbon) ribbon.removeAttribute('hidden');
     syncStatusLabel = '👀 Vorschau (kein Tracking)';
+  }
+
+  if (PERSON_KEY === 'papi') {
+    const badge = document.querySelector('.hero-badge');
+    if (badge) badge.textContent = 'Für Papi · Erster Zeitplan- & Ideen-Check';
+    const confirmBanner = document.getElementById('confirm-banner');
+    if (confirmBanner) {
+      confirmBanner.innerHTML = '🎉 <strong>Danke Papi!</strong> Deine Auswahl ist gespeichert – Jurek sieht alles sofort und meldet sich bald bei dir!';
+    }
+  } else if (RAW_WHO.trim().toLowerCase() === 'mutti') {
+    const badge = document.querySelector('.hero-badge');
+    if (badge) badge.textContent = 'Für Mutti · Erster Zeitplan- & Ideen-Check';
   }
 
   document.querySelectorAll('.filter-btn').forEach((b) => {

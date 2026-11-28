@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live-Auswertung · Mutti Asien-Reise 2027</title>
+  <title>Live-Auswertung · Mutti &amp; Papi Asien-Reise 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -46,11 +46,54 @@
       padding: 8px 14px;
       font-size: 0.9rem;
     }
+    .person-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .person-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .person-tab-btn:hover {
+      border-color: var(--teal);
+    }
+    .person-tab-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .tab-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 92, 92, 0.12);
+      color: var(--teal-dark);
+    }
+    .person-tab-btn.active .tab-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 22px;
+      margin-top: 18px;
     }
     @media (min-width: 760px) {
       .stats-grid {
@@ -90,7 +133,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
-      margin-top: 22px;
+      margin-top: 18px;
     }
     @media (min-width: 860px) {
       .dash-grid {
@@ -179,69 +222,178 @@
       margin-right: 6px;
       box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
     }
+    .compare-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .match-box {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .match-box h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      color: #14532D;
+      margin-bottom: 10px;
+    }
+    .compare-side-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 820px) {
+      .compare-side-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .vote-pill-sm {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .vp-yes { background: #DCFCE7; color: #14532D; }
+    .vp-maybe { background: #FEF3C7; color: #78350F; }
+    .vp-no { background: #FEE2E2; color: #7F1D1D; }
+    .vp-empty { background: #F1F5F9; color: #64748B; }
+    .links-strip {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: #D1EAE8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    .links-strip code {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body>
   <header class="hero dash-hero">
     <div class="container">
       <div class="hero-badge"><span class="live-dot"></span>Live-Auswertung · Alle 3 Sek. aktualisiert</div>
-      <h1>Was hat Mutti geklickt? 👀</h1>
-      <p class="hero-intro" style="margin-bottom: 12px;">
-        Hier siehst du in Echtzeit den aktuellen Endstand, ob Mutti bestätigt hat und ihren kompletten Klick-Verlauf (inkl. falls sie sich verklickt oder umentschieden hat).
+      <h1>Was haben Mutti &amp; Papi geklickt? 👀</h1>
+      <p class="hero-intro" style="margin-bottom: 10px;">
+        Getrennte Live-Stände für Mutti und Papi plus direkter Vergleich – inklusive komplettem Klick-Verlauf, falls sich jemand verklickt oder umentschieden hat.
       </p>
+      <div class="links-strip">
+        <span>👩 Mutti: <code>?wer=mutti</code> (oder Basis-Link)</span>
+        <span>👨 Papi: <code>?wer=papi</code></span>
+      </div>
       <div class="dash-toolbar">
         <button id="refresh-btn" type="button" class="btn btn-dash-light">🔄 Jetzt aktualisieren</button>
         <button id="copy-text-btn" type="button" class="btn btn-dash-light">📋 Zusammenfassung kopieren</button>
-        <a href="./?preview=1" target="_blank" rel="noopener" class="btn btn-dash-light">👀 Muttis Seite (Vorschau ohne Tracking)</a>
-        <button id="wipe-btn" type="button" class="btn btn-danger">🧹 Testdaten löschen (frisch für Mutti)</button>
+        <a href="./?preview=1" target="_blank" rel="noopener" class="btn btn-dash-light">👀 Seite als Vorschau (?preview=1)</a>
+        <button id="wipe-btn" type="button" class="btn btn-danger">🧹 Nur Muttis Daten löschen</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="stats-grid" aria-label="Live-Kennzahlen">
-      <div class="stat-card" id="status-card">
-        <div class="stat-label">Bestätigungs-Status</div>
-        <div class="stat-value" id="stat-confirm">⏳ Lädt…</div>
-        <div class="stat-sub" id="stat-confirm-sub">–</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Letzte Aktivität</div>
-        <div class="stat-value" id="stat-last">–</div>
-        <div class="stat-sub" id="stat-device">Gerät: –</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Klicks &amp; Eingaben</div>
-        <div class="stat-value" id="stat-clicks">0</div>
-        <div class="stat-sub" id="stat-events-total">0 Events gesamt</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Aufrufe / Sessions</div>
-        <div class="stat-value" id="stat-sessions">0</div>
-        <div class="stat-sub" id="stat-sync-time">Live-Abruf</div>
-      </div>
-    </section>
+    <!-- Person Switcher Tabs -->
+    <div class="person-tabs" role="tablist" aria-label="Person auswählen">
+      <button type="button" class="person-tab-btn active" data-person-tab="mutti" id="tab-btn-mutti">
+        👩 Mutti <span class="tab-pill" id="tab-pill-mutti">⏳ 0</span>
+      </button>
+      <button type="button" class="person-tab-btn" data-person-tab="papi" id="tab-btn-papi">
+        👨 Papi <span class="tab-pill" id="tab-pill-papi">⏳ 0</span>
+      </button>
+      <button type="button" class="person-tab-btn" data-person-tab="compare" id="tab-btn-compare">
+        🔀 Vergleich (Mutti vs. Papi)
+      </button>
+    </div>
 
-    <section class="dash-grid">
+    <!-- Single Person View (Mutti or Papi) -->
+    <div id="person-view">
+      <section class="stats-grid" aria-label="Live-Kennzahlen">
+        <div class="stat-card" id="status-card">
+          <div class="stat-label">Bestätigungs-Status</div>
+          <div class="stat-value" id="stat-confirm">⏳ Lädt…</div>
+          <div class="stat-sub" id="stat-confirm-sub">–</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Letzte Aktivität</div>
+          <div class="stat-value" id="stat-last">–</div>
+          <div class="stat-sub" id="stat-device">Gerät: –</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Klicks &amp; Eingaben</div>
+          <div class="stat-value" id="stat-clicks">0</div>
+          <div class="stat-sub" id="stat-events-total">0 Events gesamt</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Aufrufe / Sessions</div>
+          <div class="stat-value" id="stat-sessions">0</div>
+          <div class="stat-sub" id="stat-sync-time">Live-Abruf</div>
+        </div>
+      </section>
+
+      <section class="dash-grid">
+        <div class="dash-panel">
+          <h2 id="summary-heading">📌 Aktueller Endstand (Mutti)</h2>
+          <div id="final-summary" class="clean-summary-list">
+            <p class="summary-empty-hint">Lade Daten aus Firebase…</p>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <h2 id="events-heading">📜 Klick- &amp; Tipp-Verlauf (Mutti)</h2>
+          <div class="event-controls">
+            <button type="button" class="filter-btn active" data-evfilter="actions">Nur Klicks &amp; Eingaben</button>
+            <button type="button" class="filter-btn" data-evfilter="all">Alle Events (inkl. Scrollen)</button>
+            <button type="button" class="filter-btn" id="sort-toggle-btn">Neueste zuerst ↓</button>
+          </div>
+          <ul id="events-list" class="event-list">
+            <li class="summary-empty-hint">Lade Verlauf…</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Side-by-Side Compare View -->
+    <div id="compare-view" class="compare-stack" hidden>
+      <div class="match-box" id="compare-matches-box">
+        <h2>🎯 Gemeinsame Favoriten</h2>
+        <div id="compare-matches-content" class="clean-summary-list"></div>
+      </div>
+
       <div class="dash-panel">
-        <h2>📌 Aktueller Endstand</h2>
-        <div id="final-summary" class="clean-summary-list">
-          <p class="summary-empty-hint">Lade Daten aus Firebase…</p>
+        <h2>📊 Routen-Vergleich (Platz 1 – 8)</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>👩 Mutti</th>
+                <th>👨 Papi</th>
+              </tr>
+            </thead>
+            <tbody id="compare-routes-tbody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="dash-panel">
-        <h2>📜 Kompletter Klick- &amp; Tipp-Verlauf</h2>
-        <div class="event-controls">
-          <button type="button" class="filter-btn active" data-evfilter="actions">Nur Klicks &amp; Eingaben</button>
-          <button type="button" class="filter-btn" data-evfilter="all">Alle Events (inkl. Scrollen)</button>
-          <button type="button" class="filter-btn" id="sort-toggle-btn">Neueste zuerst ↓</button>
+      <div class="compare-side-grid">
+        <div class="dash-panel">
+          <h2>👩 Mutti · Da Nang, Stil &amp; Notiz</h2>
+          <div id="compare-mutti-details" class="clean-summary-list"></div>
         </div>
-        <ul id="events-list" class="event-list">
-          <li class="summary-empty-hint">Lade Verlauf…</li>
-        </ul>
+        <div class="dash-panel">
+          <h2>👨 Papi · Da Nang, Stil &amp; Notiz</h2>
+          <div id="compare-papi-details" class="clean-summary-list"></div>
+        </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -292,9 +444,10 @@
       budget: 'Budget-Gefühl'
     };
 
+    let activeTab = 'mutti'; // 'mutti' | 'papi' | 'compare'
     let eventFilter = 'actions';
     let newestFirst = true;
-    let lastData = null;
+    let lastRawData = null;
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -331,6 +484,21 @@
       const diffH = Math.floor(diffMin / 60);
       if (diffH < 24) return `vor ${diffH} Std.`;
       return formatTime(iso);
+    }
+
+    function getPersonSlot(data, personKey) {
+      const d = data || {};
+      if (personKey === 'mutti') {
+        return {
+          current: d.current || null,
+          events: d.events || null
+        };
+      }
+      const slot = d.persons && d.persons[personKey];
+      return {
+        current: (slot && slot.current) || null,
+        events: (slot && slot.events) || null
+      };
     }
 
     function describeEvent(ev) {
@@ -401,7 +569,7 @@
       }
       if (t === 'confirm_submit') {
         return {
-          title: '✅ Mutti hat auf „Fertig! Auswahl bestätigen“ gedrückt!',
+          title: '✅ Auf „Fertig! Auswahl bestätigen“ gedrückt!',
           detail: `${ev.totalPicks || 0} Angaben gesamt`,
           cls: 'ev-confirm',
           isAction: true
@@ -409,7 +577,7 @@
       }
       if (t === 'user_reset') {
         return {
-          title: '🔄 Mutti hat auf „Alles zurücksetzen“ gedrückt',
+          title: '🔄 Auf „Alles zurücksetzen“ gedrückt',
           detail: `Vorherige Angaben: ${ev.previousTotalPicks || 0}`,
           cls: 'ev-change',
           isAction: true
@@ -418,9 +586,50 @@
       return { title: t, detail: JSON.stringify(ev), cls: '', isAction: true };
     }
 
-    function buildPlainSummaryText(cur) {
-      if (!cur) return 'Noch keine Auswahl vorhanden.';
-      const lines = ['📋 Aktueller Stand Asien-Reise 2027:', ''];
+    function buildSummaryHtml(cur, includeRoutes = true) {
+      if (!cur) {
+        return '<p class="summary-empty-hint">Noch keine Eingaben vorhanden – sobald etwas angetippt wird, erscheint es hier sofort!</p>';
+      }
+      const blocks = [];
+      if (includeRoutes) {
+        const votes = cur.votes || {};
+        const yes = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'yes');
+        const maybe = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'maybe');
+        const no = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'no');
+        if (yes.length) blocks.push(`<div class="summary-group"><strong>😍 Favoriten:</strong><ul>${yes.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+        if (maybe.length) blocks.push(`<div class="summary-group"><strong>🤔 Vielleicht:</strong><ul>${maybe.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+        if (no.length) blocks.push(`<div class="summary-group"><strong>👎 Eher nicht:</strong><ul>${no.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+      }
+
+      const wishes = cur.wishes || {};
+      const wishKeys = Object.keys(CITY_NAMES).filter((id) => wishes[id]);
+      if (wishKeys.length) {
+        blocks.push(`<div class="summary-group"><strong>🌍 Städte-Wünsche:</strong><ul>${wishKeys.map((id) => `<li>${escapeHtml(CITY_NAMES[id])}: ${escapeHtml(WISH_LABELS[wishes[id]] || wishes[id])}</li>`).join('')}</ul></div>`);
+      }
+
+      const style = cur.style || {};
+      const styleItems = [];
+      Object.entries(STYLE_CATEGORY_LABELS).forEach(([key, label]) => {
+        const val = style[key];
+        if (Array.isArray(val) && val.length) styleItems.push(`<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val.join(', '))}</li>`);
+        else if (typeof val === 'string' && val) styleItems.push(`<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val)}</li>`);
+      });
+      if (styleItems.length) {
+        blocks.push(`<div class="summary-group"><strong>✨ Reisestil &amp; Da Nang:</strong><ul>${styleItems.join('')}</ul></div>`);
+      }
+
+      if (cur.comment && cur.comment.trim()) {
+        blocks.push(`<div class="summary-group"><strong>💬 Notiz:</strong><p class="summary-note-text">${escapeHtml(cur.comment.trim())}</p></div>`);
+      }
+
+      return blocks.length
+        ? blocks.join('')
+        : '<p class="summary-empty-hint">Noch keine Eingaben in dieser Kategorie.</p>';
+    }
+
+    function buildPlainSummaryText(cur, titlePrefix) {
+      if (!cur) return `${titlePrefix}: Noch keine Auswahl vorhanden.`;
+      const lines = [`📋 ${titlePrefix}:`, ''];
       const votes = cur.votes || {};
       const yes = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'yes');
       const maybe = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'maybe');
@@ -469,10 +678,70 @@
       return lines.join('\n').trim();
     }
 
-    function renderDashboard(data) {
-      lastData = data || {};
-      const cur = lastData.current || null;
-      const rawEvents = lastData.events ? Object.values(lastData.events) : [];
+    function updateTabPills(muttiSlot, papiSlot) {
+      const mEvents = muttiSlot.events ? Object.values(muttiSlot.events) : [];
+      const pEvents = papiSlot.events ? Object.values(papiSlot.events) : [];
+      const mActions = mEvents.filter((e) => describeEvent(e).isAction).length;
+      const pActions = pEvents.filter((e) => describeEvent(e).isAction).length;
+
+      const mIcon = muttiSlot.current && muttiSlot.current.confirmedAt ? '✅' : (mEvents.length ? '👀' : '⏳');
+      const pIcon = papiSlot.current && papiSlot.current.confirmedAt ? '✅' : (pEvents.length ? '👀' : '⏳');
+
+      document.getElementById('tab-pill-mutti').textContent = `${mIcon} ${mActions}`;
+      document.getElementById('tab-pill-papi').textContent = `${pIcon} ${pActions}`;
+    }
+
+    function renderVoteBadge(vote) {
+      if (vote === 'yes') return '<span class="vote-pill-sm vp-yes">😍 Ja, cool!</span>';
+      if (vote === 'maybe') return '<span class="vote-pill-sm vp-maybe">🤔 Vielleicht</span>';
+      if (vote === 'no') return '<span class="vote-pill-sm vp-no">👎 Eher nicht</span>';
+      return '<span class="vote-pill-sm vp-empty">–</span>';
+    }
+
+    function renderCompareView(muttiSlot, papiSlot) {
+      const mVotes = (muttiSlot.current && muttiSlot.current.votes) || {};
+      const pVotes = (papiSlot.current && papiSlot.current.votes) || {};
+
+      const fullMatches = [];
+      const strongMatches = [];
+      Object.entries(VARIANT_TITLES).forEach(([id, title]) => {
+        const mv = mVotes[id];
+        const pv = pVotes[id];
+        if (mv === 'yes' && pv === 'yes') {
+          fullMatches.push(title);
+        } else if ((mv === 'yes' && pv === 'maybe') || (mv === 'maybe' && pv === 'yes')) {
+          strongMatches.push(`${title} (${mv === 'yes' ? 'Mutti 😍, Papi 🤔' : 'Mutti 🤔, Papi 😍'})`);
+        }
+      });
+
+      const matchParts = [];
+      if (fullMatches.length) {
+        matchParts.push(`<div class="summary-group"><strong>🌟 Volle Einigkeit (beide 😍):</strong><ul>${fullMatches.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></div>`);
+      }
+      if (strongMatches.length) {
+        matchParts.push(`<div class="summary-group"><strong>👍 Hohe Überschneidung (😍 + 🤔):</strong><ul>${strongMatches.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></div>`);
+      }
+      if (!matchParts.length) {
+        matchParts.push('<p class="summary-empty-hint">Noch keine gemeinsamen Favoriten (erst wenn beide bewertet haben, erscheinen hier die Top-Treffer!).</p>');
+      }
+      document.getElementById('compare-matches-content').innerHTML = matchParts.join('');
+
+      document.getElementById('compare-routes-tbody').innerHTML = Object.entries(VARIANT_TITLES).map(([id, title]) => `
+        <tr>
+          <td><strong>${escapeHtml(title)}</strong></td>
+          <td>${renderVoteBadge(mVotes[id])}</td>
+          <td>${renderVoteBadge(pVotes[id])}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('compare-mutti-details').innerHTML = buildSummaryHtml(muttiSlot.current, false);
+      document.getElementById('compare-papi-details').innerHTML = buildSummaryHtml(papiSlot.current, false);
+    }
+
+    function renderSinglePersonView(personKey, slot) {
+      const label = personKey === 'papi' ? 'Papi' : 'Mutti';
+      const cur = slot.current;
+      const rawEvents = slot.events ? Object.values(slot.events) : [];
       rawEvents.sort((a, b) => new Date(a.ts || 0) - new Date(b.ts || 0));
 
       const described = rawEvents.map((ev) => ({ ev, info: describeEvent(ev) }));
@@ -488,7 +757,7 @@
         statConfirmSub.textContent = formatTime(cur.confirmedAt);
       } else {
         statusCard.classList.remove('status-confirmed');
-        statConfirm.textContent = rawEvents.length ? '👀 Schaut / klickt' : '⏳ Wartet auf Mutti';
+        statConfirm.textContent = rawEvents.length ? '👀 Schaut / klickt' : `⏳ Wartet auf ${label}`;
         statConfirmSub.textContent = rawEvents.length ? 'Noch nicht auf Fertig gedrückt' : 'Noch kein Besuch';
       }
 
@@ -501,44 +770,10 @@
       document.getElementById('stat-sessions').textContent = String(sessions.size);
       document.getElementById('stat-sync-time').textContent = `Stand ${new Date().toLocaleTimeString('de-DE')}`;
 
-      // Render final summary
-      const summaryEl = document.getElementById('final-summary');
-      const blocks = [];
-      if (cur) {
-        const votes = cur.votes || {};
-        const yes = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'yes');
-        const maybe = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'maybe');
-        const no = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'no');
-        if (yes.length) blocks.push(`<div class="summary-group"><strong>😍 Favoriten:</strong><ul>${yes.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
-        if (maybe.length) blocks.push(`<div class="summary-group"><strong>🤔 Vielleicht:</strong><ul>${maybe.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
-        if (no.length) blocks.push(`<div class="summary-group"><strong>👎 Eher nicht:</strong><ul>${no.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+      document.getElementById('summary-heading').textContent = `📌 Aktueller Endstand (${label})`;
+      document.getElementById('events-heading').textContent = `📜 Klick- & Tipp-Verlauf (${label})`;
+      document.getElementById('final-summary').innerHTML = buildSummaryHtml(cur, true);
 
-        const wishes = cur.wishes || {};
-        const wishKeys = Object.keys(CITY_NAMES).filter((id) => wishes[id]);
-        if (wishKeys.length) {
-          blocks.push(`<div class="summary-group"><strong>🌍 Städte-Wünsche:</strong><ul>${wishKeys.map((id) => `<li>${escapeHtml(CITY_NAMES[id])}: ${escapeHtml(WISH_LABELS[wishes[id]] || wishes[id])}</li>`).join('')}</ul></div>`);
-        }
-
-        const style = cur.style || {};
-        const styleItems = [];
-        Object.entries(STYLE_CATEGORY_LABELS).forEach(([key, label]) => {
-          const val = style[key];
-          if (Array.isArray(val) && val.length) styleItems.push(`<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val.join(', '))}</li>`);
-          else if (typeof val === 'string' && val) styleItems.push(`<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val)}</li>`);
-        });
-        if (styleItems.length) {
-          blocks.push(`<div class="summary-group"><strong>✨ Reisestil &amp; Da Nang:</strong><ul>${styleItems.join('')}</ul></div>`);
-        }
-
-        if (cur.comment && cur.comment.trim()) {
-          blocks.push(`<div class="summary-group"><strong>💬 Notiz von Mutti:</strong><p class="summary-note-text">${escapeHtml(cur.comment.trim())}</p></div>`);
-        }
-      }
-      summaryEl.innerHTML = blocks.length
-        ? blocks.join('')
-        : '<p class="summary-empty-hint">Noch keine Eingaben vorhanden – sobald Mutti etwas antippt, erscheint es hier sofort!</p>';
-
-      // Render events log
       const visible = (eventFilter === 'actions' ? actionEvents : described).slice();
       if (newestFirst) visible.reverse();
 
@@ -564,6 +799,33 @@
       }
     }
 
+    function renderDashboard(data) {
+      lastRawData = data || {};
+      const muttiSlot = getPersonSlot(lastRawData, 'mutti');
+      const papiSlot = getPersonSlot(lastRawData, 'papi');
+
+      updateTabPills(muttiSlot, papiSlot);
+
+      const personView = document.getElementById('person-view');
+      const compareView = document.getElementById('compare-view');
+      const wipeBtn = document.getElementById('wipe-btn');
+
+      if (activeTab === 'compare') {
+        personView.setAttribute('hidden', '');
+        compareView.removeAttribute('hidden');
+        wipeBtn.setAttribute('hidden', '');
+        renderCompareView(muttiSlot, papiSlot);
+      } else {
+        compareView.setAttribute('hidden', '');
+        personView.removeAttribute('hidden');
+        wipeBtn.removeAttribute('hidden');
+        wipeBtn.textContent = activeTab === 'papi'
+          ? '🧹 Nur Papis Testdaten löschen'
+          : '🧹 Nur Muttis Daten löschen';
+        renderSinglePersonView(activeTab, activeTab === 'papi' ? papiSlot : muttiSlot);
+      }
+    }
+
     async function fetchAndRender() {
       try {
         const res = await fetch(`${DB_BASE}.json`, { cache: 'no-store' });
@@ -575,13 +837,30 @@
       }
     }
 
+    document.querySelectorAll('.person-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.personTab;
+        document.querySelectorAll('.person-tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        if (lastRawData) renderDashboard(lastRawData);
+      });
+    });
+
     document.getElementById('refresh-btn').addEventListener('click', () => {
       fetchAndRender();
       showToast('Aktualisiert 🔄');
     });
 
     document.getElementById('copy-text-btn').addEventListener('click', async () => {
-      const txt = buildPlainSummaryText(lastData && lastData.current);
+      const muttiSlot = getPersonSlot(lastRawData, 'mutti');
+      const papiSlot = getPersonSlot(lastRawData, 'papi');
+      let txt = '';
+      if (activeTab === 'compare') {
+        txt = `${buildPlainSummaryText(muttiSlot.current, 'Mutti')}\n\n---\n\n${buildPlainSummaryText(papiSlot.current, 'Papi')}`;
+      } else if (activeTab === 'papi') {
+        txt = buildPlainSummaryText(papiSlot.current, 'Papi');
+      } else {
+        txt = buildPlainSummaryText(muttiSlot.current, 'Mutti');
+      }
       try {
         await navigator.clipboard.writeText(txt);
         showToast('Zusammenfassung kopiert 📋');
@@ -591,17 +870,19 @@
     });
 
     document.getElementById('wipe-btn').addEventListener('click', async () => {
+      if (activeTab === 'compare') return;
       const epoch = Date.now();
+      const base = activeTab === 'papi' ? `${DB_BASE}/persons/papi` : DB_BASE;
       await Promise.all([
-        fetch(`${DB_BASE}/current.json`, { method: 'DELETE' }),
-        fetch(`${DB_BASE}/events.json`, { method: 'DELETE' }),
-        fetch(`${DB_BASE}/meta.json`, {
+        fetch(`${base}/current.json`, { method: 'DELETE' }),
+        fetch(`${base}/events.json`, { method: 'DELETE' }),
+        fetch(`${base}/meta.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ resetEpoch: epoch, wipedAt: new Date(epoch).toISOString() })
         })
       ]);
-      showToast('Alle Testdaten gelöscht! Alles bereit für Mutti 🧹');
+      showToast(activeTab === 'papi' ? 'Papis Testdaten gelöscht! 🧹' : 'Muttis Daten gelöscht! 🧹');
       fetchAndRender();
     });
 
@@ -609,14 +890,14 @@
       btn.addEventListener('click', () => {
         eventFilter = btn.dataset.evfilter;
         document.querySelectorAll('.filter-btn[data-evfilter]').forEach((b) => b.classList.toggle('active', b === btn));
-        if (lastData) renderDashboard(lastData);
+        if (lastRawData) renderDashboard(lastRawData);
       });
     });
 
     document.getElementById('sort-toggle-btn').addEventListener('click', (e) => {
       newestFirst = !newestFirst;
       e.target.textContent = newestFirst ? 'Neueste zuerst ↓' : 'Älteste zuerst ↑';
-      if (lastData) renderDashboard(lastData);
+      if (lastRawData) renderDashboard(lastRawData);
     });
 
     fetchAndRender();
