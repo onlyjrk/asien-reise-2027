@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live-Auswertung · Mutti Asien-Reise 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      padding-bottom: 40px;
+    }
+    .dash-hero {
+      padding: 26px 0 28px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+    .dash-hero h1 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+    .dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-danger {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1.5px solid #FECACA;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+    .btn-danger:hover {
+      background: #FEE2E2;
+    }
+    .btn-dash-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    @media (min-width: 760px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .status-confirmed {
+      background: #DCFCE7;
+      border-color: #86EFAC;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    @media (min-width: 860px) {
+      .dash-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+    .dash-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-panel h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+    }
+    .event-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .event-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .event-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .event-item.ev-change {
+      border-left-color: #D97706;
+      background: #FFFBEB;
+    }
+    .event-item.ev-confirm {
+      border-left-color: #16A34A;
+      background: #F0FDF4;
+    }
+    .event-item.ev-scroll {
+      border-left-color: #94A3B8;
+      opacity: 0.82;
+    }
+    .event-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .event-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .change-pill {
+      display: inline-block;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22C55E;
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero dash-hero">
+    <div class="container">
+      <div class="hero-badge"><span class="live-dot"></span>Live-Auswertung · Alle 3 Sek. aktualisiert</div>
+      <h1>Was hat Mutti geklickt? 👀</h1>
+      <p class="hero-intro" style="margin-bottom: 12px;">
+        Hier siehst du in Echtzeit den aktuellen Endstand, ob Mutti bestätigt hat und ihren kompletten Klick-Verlauf (inkl. falls sie sich verklickt oder umentschieden hat).
+      </p>
+      <div class="dash-toolbar">
+        <button id="refresh-btn" type="button" class="btn btn-dash-light">🔄 Jetzt aktualisieren</button>
+        <button id="copy-text-btn" type="button" class="btn btn-dash-light">📋 Zusammenfassung kopieren</button>
+        <a href="./?preview=1" target="_blank" rel="noopener" class="btn btn-dash-light">👀 Muttis Seite (Vorschau ohne Tracking)</a>
+        <button id="wipe-btn" type="button" class="btn btn-danger">🧹 Testdaten löschen (frisch für Mutti)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Live-Kennzahlen">
+      <div class="stat-card" id="status-card">
+        <div class="stat-label">Bestätigungs-Status</div>
+        <div class="stat-value" id="stat-confirm">⏳ Lädt…</div>
+        <div class="stat-sub" id="stat-confirm-sub">–</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Letzte Aktivität</div>
+        <div class="stat-value" id="stat-last">–</div>
+        <div class="stat-sub" id="stat-device">Gerät: –</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Klicks &amp; Eingaben</div>
+        <div class="stat-value" id="stat-clicks">0</div>
+        <div class="stat-sub" id="stat-events-total">0 Events gesamt</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Aufrufe / Sessions</div>
+        <div class="stat-value" id="stat-sessions">0</div>
+        <div class="stat-sub" id="stat-sync-time">Live-Abruf</div>
+      </div>
+    </section>
+
+    <section class="dash-grid">
+      <div class="dash-panel">
+        <h2>📌 Aktueller Endstand</h2>
+        <div id="final-summary" class="clean-summary-list">
+          <p class="summary-empty-hint">Lade Daten aus Firebase…</p>
+        </div>
+      </div>
+
+      <div class="dash-panel">
+        <h2>📜 Kompletter Klick- &amp; Tipp-Verlauf</h2>
+        <div class="event-controls">
+          <button type="button" class="filter-btn active" data-evfilter="actions">Nur Klicks &amp; Eingaben</button>
+          <button type="button" class="filter-btn" data-evfilter="all">Alle Events (inkl. Scrollen)</button>
+          <button type="button" class="filter-btn" id="sort-toggle-btn">Neueste zuerst ↓</button>
+        </div>
+        <ul id="events-list" class="event-list">
+          <li class="summary-empty-hint">Lade Verlauf…</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DB_BASE = 'https://project-59534210-07c5-48a0-938-default-rtdb.europe-west1.firebasedatabase.app/mutti_tracker_2027';
+
+    const VARIANT_TITLES = {
+      v0: 'Platz 1: 1 Wo. Da Nang + 1 Wo. KL (mit Jurek) → dann frei',
+      v1: 'Platz 2: Erst länger Da Nang → KL → Brunei → Singapur',
+      v2: 'Platz 3: Ab SGN erst Singapur → Brunei → KL → Da Nang',
+      v3: 'Platz 4: Ohne Brunei (Da Nang + KL + Singapur)',
+      v4: 'Platz 5: Brunei-Direkt-Schleife ab Saigon',
+      v5: 'Platz 6: Fast 3 Wo. Da Nang + 1 Wo. Singapur',
+      v6: 'Platz 7: Alle 4 Ziele + Bonus-Insel Penang/Langkawi',
+      v7: 'Platz 8: Da Nang als Basis (Handgepäck-Trick)'
+    };
+
+    const CITY_NAMES = {
+      danang: 'Da Nang & Hoi An',
+      singapur: 'Singapur',
+      kl: 'Kuala Lumpur',
+      brunei: 'Brunei',
+      saigon: 'Saigon (nur kurz)'
+    };
+
+    const VOTE_LABELS = {
+      yes: '😍 Ja, cool!',
+      maybe: '🤔 Vielleicht',
+      no: '👎 Eher nicht',
+      '': 'Auswahl entfernt'
+    };
+
+    const WISH_LABELS = {
+      must: '💚 Muss rein',
+      like: '👍 Gerne',
+      skip: '✖️ Muss nicht',
+      '': 'Auswahl entfernt'
+    };
+
+    const STYLE_CATEGORY_LABELS = {
+      danangStay: 'Da Nang (Wohnen & Essen)',
+      accommodation: 'Unterkunft unterwegs',
+      food: 'Essen & Genuss',
+      pace: 'Tempo',
+      packing: 'Flüge & Koffer',
+      jurek: 'Jurek dabei',
+      budget: 'Budget-Gefühl'
+    };
+
+    let eventFilter = 'actions';
+    let newestFirst = true;
+    let lastData = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '–';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '–';
+      return d.toLocaleString('de-DE', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function formatRelative(iso) {
+      if (!iso) return 'Noch nichts';
+      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diffSec < 10) return 'gerade eben';
+      if (diffSec < 60) return `vor ${diffSec} Sek.`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `vor ${diffMin} Min.`;
+      const diffH = Math.floor(diffMin / 60);
+      if (diffH < 24) return `vor ${diffH} Std.`;
+      return formatTime(iso);
+    }
+
+    function describeEvent(ev) {
+      const t = ev.type;
+      if (t === 'page_open') {
+        return { title: '👀 Seite geöffnet', detail: `Gerät: ${ev.device || 'Unbekannt'}`, cls: 'ev-scroll', isAction: false };
+      }
+      if (t === 'section_view') {
+        return { title: `📜 Gescrollt zu: ${ev.section || ''}`, detail: '', cls: 'ev-scroll', isAction: false };
+      }
+      if (t === 'overview_jump') {
+        return { title: `🗺️ Oben auf Platz ${ev.rank || '?'} getippt`, detail: ev.title || '', cls: '', isAction: true };
+      }
+      if (t === 'filter_change') {
+        return { title: `🔍 Filter gewählt: „${ev.filter}“`, detail: '', cls: '', isAction: true };
+      }
+      if (t === 'map_view') {
+        return { title: `🗺️ Auf Karte angeschaut: Platz ${ev.rank || '?'}`, detail: ev.title || '', cls: '', isAction: true };
+      }
+      if (t === 'details_toggle') {
+        return { title: `${ev.open ? '📖' : '📕'} Vorteile/Hinweise bei Platz ${ev.rank || '?'} ${ev.open ? 'aufgeklappt' : 'geschlossen'}`, detail: '', cls: '', isAction: true };
+      }
+      if (t === 'variant_vote') {
+        const vName = VARIANT_TITLES[ev.variantId] || ev.title || ev.variantId;
+        const fromTxt = VOTE_LABELS[ev.from || ''] || ev.from;
+        const toTxt = VOTE_LABELS[ev.to || ''] || ev.to;
+        const changed = Boolean(ev.from);
+        const badge = changed ? `<span class="change-pill">Geändert: ${escapeHtml(fromTxt)} → ${escapeHtml(toTxt)}</span>` : '';
+        return {
+          title: `⭐ Bewertung: ${escapeHtml(vName)}`,
+          detail: `${changed ? '' : 'Gewählt: '}<strong>${escapeHtml(toTxt)}</strong> ${badge}`,
+          cls: changed ? 'ev-change' : '',
+          isAction: true,
+          rawHtml: true
+        };
+      }
+      if (t === 'city_wish') {
+        const cName = ev.destName || CITY_NAMES[ev.destId] || ev.destId;
+        const fromTxt = WISH_LABELS[ev.from || ''] || ev.from;
+        const toTxt = WISH_LABELS[ev.to || ''] || ev.to;
+        const changed = Boolean(ev.from);
+        const badge = changed ? `<span class="change-pill">Geändert: ${escapeHtml(fromTxt)} → ${escapeHtml(toTxt)}</span>` : '';
+        return {
+          title: `🌍 Stadt-Wunsch: ${escapeHtml(cName)}`,
+          detail: `<strong>${escapeHtml(toTxt)}</strong> ${badge}`,
+          cls: changed ? 'ev-change' : '',
+          isAction: true,
+          rawHtml: true
+        };
+      }
+      if (t === 'style_toggle') {
+        const cat = STYLE_CATEGORY_LABELS[ev.category] || ev.category;
+        const actionWord = ev.action === 'removed' ? 'Abgewählt' : (ev.action === 'changed' ? 'Geändert auf' : 'Ausgewählt');
+        return {
+          title: `✨ Reisestil (${cat})`,
+          detail: `${actionWord}: ${ev.value || ''}`,
+          cls: ev.action === 'changed' || ev.action === 'removed' ? 'ev-change' : '',
+          isAction: true
+        };
+      }
+      if (t === 'comment_edit') {
+        return {
+          title: '💬 Notiz getippt / geändert',
+          detail: ev.text ? `„${ev.text}“` : '(Notiz geleert)',
+          cls: '',
+          isAction: true
+        };
+      }
+      if (t === 'confirm_submit') {
+        return {
+          title: '✅ Mutti hat auf „Fertig! Auswahl bestätigen“ gedrückt!',
+          detail: `${ev.totalPicks || 0} Angaben gesamt`,
+          cls: 'ev-confirm',
+          isAction: true
+        };
+      }
+      if (t === 'user_reset') {
+        return {
+          title: '🔄 Mutti hat auf „Alles zurücksetzen“ gedrückt',
+          detail: `Vorherige Angaben: ${ev.previousTotalPicks || 0}`,
+          cls: 'ev-change',
+          isAction: true
+        };
+      }
+      return { title: t, detail: JSON.stringify(ev), cls: '', isAction: true };
+    }
+
+    function buildPlainSummaryText(cur) {
+      if (!cur) return 'Noch keine Auswahl vorhanden.';
+      const lines = ['📋 Aktueller Stand Asien-Reise 2027:', ''];
+      const votes = cur.votes || {};
+      const yes = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'yes');
+      const maybe = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'maybe');
+      const no = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'no');
+
+      if (yes.length) {
+        lines.push('😍 Favoriten:');
+        yes.forEach((id) => lines.push(`• ${VARIANT_TITLES[id]}`));
+        lines.push('');
+      }
+      if (maybe.length) {
+        lines.push('🤔 Vielleicht:');
+        maybe.forEach((id) => lines.push(`• ${VARIANT_TITLES[id]}`));
+        lines.push('');
+      }
+      if (no.length) {
+        lines.push('👎 Eher nicht:');
+        no.forEach((id) => lines.push(`• ${VARIANT_TITLES[id]}`));
+        lines.push('');
+      }
+
+      const wishes = cur.wishes || {};
+      const wishKeys = Object.keys(CITY_NAMES).filter((id) => wishes[id]);
+      if (wishKeys.length) {
+        lines.push('🌍 Städte:');
+        wishKeys.forEach((id) => lines.push(`• ${CITY_NAMES[id]}: ${WISH_LABELS[wishes[id]] || wishes[id]}`));
+        lines.push('');
+      }
+
+      const style = cur.style || {};
+      const styleLines = [];
+      Object.entries(STYLE_CATEGORY_LABELS).forEach(([key, label]) => {
+        const v = style[key];
+        if (Array.isArray(v) && v.length) styleLines.push(`• ${label}: ${v.join(', ')}`);
+        else if (typeof v === 'string' && v) styleLines.push(`• ${label}: ${v}`);
+      });
+      if (styleLines.length) {
+        lines.push('✨ Reisestil:');
+        styleLines.forEach((l) => lines.push(l));
+        lines.push('');
+      }
+
+      if (cur.comment && cur.comment.trim()) {
+        lines.push(`💬 Notiz: ${cur.comment.trim()}`);
+      }
+      return lines.join('\n').trim();
+    }
+
+    function renderDashboard(data) {
+      lastData = data || {};
+      const cur = lastData.current || null;
+      const rawEvents = lastData.events ? Object.values(lastData.events) : [];
+      rawEvents.sort((a, b) => new Date(a.ts || 0) - new Date(b.ts || 0));
+
+      const described = rawEvents.map((ev) => ({ ev, info: describeEvent(ev) }));
+      const actionEvents = described.filter((x) => x.info.isAction);
+      const sessions = new Set(rawEvents.map((e) => e.sessionId).filter(Boolean));
+
+      const statusCard = document.getElementById('status-card');
+      const statConfirm = document.getElementById('stat-confirm');
+      const statConfirmSub = document.getElementById('stat-confirm-sub');
+      if (cur && cur.confirmedAt) {
+        statusCard.classList.add('status-confirmed');
+        statConfirm.textContent = '✅ Bestätigt!';
+        statConfirmSub.textContent = formatTime(cur.confirmedAt);
+      } else {
+        statusCard.classList.remove('status-confirmed');
+        statConfirm.textContent = rawEvents.length ? '👀 Schaut / klickt' : '⏳ Wartet auf Mutti';
+        statConfirmSub.textContent = rawEvents.length ? 'Noch nicht auf Fertig gedrückt' : 'Noch kein Besuch';
+      }
+
+      const lastEv = rawEvents[rawEvents.length - 1];
+      const lastIso = (lastEv && lastEv.ts) || (cur && cur.updatedAt) || '';
+      document.getElementById('stat-last').textContent = formatRelative(lastIso);
+      document.getElementById('stat-device').textContent = `Gerät: ${(cur && cur.lastDevice) || (lastEv && lastEv.device) || '–'}`;
+      document.getElementById('stat-clicks').textContent = String(actionEvents.length);
+      document.getElementById('stat-events-total').textContent = `${rawEvents.length} Events gesamt`;
+      document.getElementById('stat-sessions').textContent = String(sessions.size);
+      document.getElementById('stat-sync-time').textContent = `Stand ${new Date().toLocaleTimeString('de-DE')}`;
+
+      // Render final summary
+      const summaryEl = document.getElementById('final-summary');
+      const blocks = [];
+      if (cur) {
+        const votes = cur.votes || {};
+        const yes = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'yes');
+        const maybe = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'maybe');
+        const no = Object.keys(VARIANT_TITLES).filter((id) => votes[id] === 'no');
+        if (yes.length) blocks.push(`<div class="summary-group"><strong>😍 Favoriten:</strong><ul>${yes.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+        if (maybe.length) blocks.push(`<div class="summary-group"><strong>🤔 Vielleicht:</strong><ul>${maybe.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+        if (no.length) blocks.push(`<div class="summary-group"><strong>👎 Eher nicht:</strong><ul>${no.map((id) => `<li>${escapeHtml(VARIANT_TITLES[id])}</li>`).join('')}</ul></div>`);
+
+        const wishes = cur.wishes || {};
+        const wishKeys = Object.keys(CITY_NAMES).filter((id) => wishes[id]);
+        if (wishKeys.length) {
+          blocks.push(`<div class="summary-group"><strong>🌍 Städte-Wünsche:</strong><ul>${wishKeys.map((id) => `<li>${escapeHtml(CITY_NAMES[id])}: ${escapeHtml(WISH_LABELS[wishes[id]] || wishes[id])}</li>`).join('')}</ul></div>`);
+        }
+
+        const style = cur.style || {};
+        const styleItems = [];
+        Object.entries(STYLE_CATEGORY_LABELS).forEach(([key, label]) => {
+          const val = style[key];
+          if (Array.isArray(val) && val.length) styleItems.push(`<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val.join(', '))}</li>`);
+          else if (typeof val === 'string' && val) styleItems.push(`<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val)}</li>`);
+        });
+        if (styleItems.length) {
+          blocks.push(`<div class="summary-group"><strong>✨ Reisestil &amp; Da Nang:</strong><ul>${styleItems.join('')}</ul></div>`);
+        }
+
+        if (cur.comment && cur.comment.trim()) {
+          blocks.push(`<div class="summary-group"><strong>💬 Notiz von Mutti:</strong><p class="summary-note-text">${escapeHtml(cur.comment.trim())}</p></div>`);
+        }
+      }
+      summaryEl.innerHTML = blocks.length
+        ? blocks.join('')
+        : '<p class="summary-empty-hint">Noch keine Eingaben vorhanden – sobald Mutti etwas antippt, erscheint es hier sofort!</p>';
+
+      // Render events log
+      const visible = (eventFilter === 'actions' ? actionEvents : described).slice();
+      if (newestFirst) visible.reverse();
+
+      const eventsListEl = document.getElementById('events-list');
+      if (visible.length === 0) {
+        eventsListEl.innerHTML = '<li class="summary-empty-hint">Noch keine Einträge für diesen Filter.</li>';
+      } else {
+        eventsListEl.innerHTML = visible.map(({ ev, info }) => {
+          const detailHtml = info.detail
+            ? (info.rawHtml ? `<div>${info.detail}</div>` : `<div>${escapeHtml(info.detail)}</div>`)
+            : '';
+          return `
+            <li class="event-item ${info.cls}">
+              <div class="event-top">
+                <span>${formatTime(ev.ts)}</span>
+                <span>${escapeHtml(ev.device || '')}</span>
+              </div>
+              <div class="event-title">${info.rawHtml ? info.title : escapeHtml(info.title)}</div>
+              ${detailHtml}
+            </li>
+          `;
+        }).join('');
+      }
+    }
+
+    async function fetchAndRender() {
+      try {
+        const res = await fetch(`${DB_BASE}.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderDashboard(data);
+      } catch (err) {
+        document.getElementById('stat-sync-time').textContent = 'Fehler beim Laden';
+      }
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', () => {
+      fetchAndRender();
+      showToast('Aktualisiert 🔄');
+    });
+
+    document.getElementById('copy-text-btn').addEventListener('click', async () => {
+      const txt = buildPlainSummaryText(lastData && lastData.current);
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Zusammenfassung kopiert 📋');
+      } catch (e) {
+        showToast('Kopieren fehlgeschlagen');
+      }
+    });
+
+    document.getElementById('wipe-btn').addEventListener('click', async () => {
+      const epoch = Date.now();
+      await Promise.all([
+        fetch(`${DB_BASE}/current.json`, { method: 'DELETE' }),
+        fetch(`${DB_BASE}/events.json`, { method: 'DELETE' }),
+        fetch(`${DB_BASE}/meta.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ resetEpoch: epoch, wipedAt: new Date(epoch).toISOString() })
+        })
+      ]);
+      showToast('Alle Testdaten gelöscht! Alles bereit für Mutti 🧹');
+      fetchAndRender();
+    });
+
+    document.querySelectorAll('.filter-btn[data-evfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        eventFilter = btn.dataset.evfilter;
+        document.querySelectorAll('.filter-btn[data-evfilter]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (lastData) renderDashboard(lastData);
+      });
+    });
+
+    document.getElementById('sort-toggle-btn').addEventListener('click', (e) => {
+      newestFirst = !newestFirst;
+      e.target.textContent = newestFirst ? 'Neueste zuerst ↓' : 'Älteste zuerst ↑';
+      if (lastData) renderDashboard(lastData);
+    });
+
+    fetchAndRender();
+    setInterval(fetchAndRender, 3000);
+  </script>
+</body>
+</html>

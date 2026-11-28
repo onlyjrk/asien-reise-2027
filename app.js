@@ -1,4 +1,7 @@
-const STORAGE_KEY = 'asien_reise_2027_v3';
+const STORAGE_KEY = 'asien_reise_2027_v4';
+const TRACKER_DB_URL = 'https://project-59534210-07c5-48a0-938-default-rtdb.europe-west1.firebasedatabase.app/mutti_tracker_2027';
+const IS_PREVIEW = typeof window !== 'undefined' && window.location && new URLSearchParams(window.location.search).get('preview') === '1';
+const SESSION_ID = `sess_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 
 const DESTINATIONS = [
   {
@@ -422,38 +425,47 @@ const defaultState = {
     budget: ''
   },
   comment: '',
+  confirmedAt: '',
+  resetEpochSeen: 0,
   activeFilter: 'all',
   activeMapVariant: 'v0'
 };
 
 let state = loadState();
+let lastTrackedComment = state.comment || '';
+let commentDebounceTimer = null;
+let syncStatusLabel = '☁️ Automatisch gespeichert';
+
+function detectDevice() {
+  if (typeof navigator === 'undefined' || typeof window === 'undefined') return 'Unknown';
+  const ua = navigator.userAgent || '';
+  let kind = 'Desktop';
+  if (/iPhone/i.test(ua)) kind = 'iPhone';
+  else if (/iPad/i.test(ua)) kind = 'iPad';
+  else if (/Android/i.test(ua)) kind = 'Android';
+  return `${kind} (${window.innerWidth}×${window.innerHeight})`;
+}
 
 function loadState() {
   try {
-    const rawV3 = localStorage.getItem(STORAGE_KEY);
-    if (rawV3) {
-      const parsed = JSON.parse(rawV3);
+    const rawV4 = localStorage.getItem(STORAGE_KEY);
+    if (rawV4) {
+      const parsed = JSON.parse(rawV4);
       return {
         ...defaultState,
         ...parsed,
         style: { ...defaultState.style, ...(parsed.style || {}) }
       };
     }
-    const rawLegacy = localStorage.getItem('asien_reise_2027_v2') || localStorage.getItem('asien_reise_2027_v1');
-    if (rawLegacy) {
-      const parsed = JSON.parse(rawLegacy);
-      return {
-        ...defaultState,
-        wishes: parsed.wishes || {},
-        votes: parsed.votes || {},
-        comment: parsed.comment || '',
-        activeFilter: parsed.activeFilter || 'all',
-        activeMapVariant: parsed.activeMapVariant || 'v0'
-      };
-    }
-    return { ...defaultState, style: { ...defaultState.style } };
+    return {
+      ...defaultState,
+      style: { ...defaultState.style, accommodation: [], food: [] }
+    };
   } catch (e) {
-    return { ...defaultState, style: { ...defaultState.style } };
+    return {
+      ...defaultState,
+      style: { ...defaultState.style, accommodation: [], food: [] }
+    };
   }
 }
 
@@ -462,6 +474,134 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
     // Ignore storage quota issues
+  }
+}
+
+function setSyncStatus(label) {
+  syncStatusLabel = label;
+  const stickyCount = document.getElementById('sticky-count-text');
+  if (stickyCount) {
+    const totalPicks = countTotalPicks();
+    stickyCount.textContent = totalPicks > 0
+      ? `${label} · ${totalPicks} Angaben`
+      : `${label} · alles freiwillig`;
+  }
+}
+
+async function trackEvent(type, payload = {}) {
+  if (IS_PREVIEW || typeof fetch !== 'function') return;
+  try {
+    const body = {
+      type,
+      ts: new Date().toISOString(),
+      sessionId: SESSION_ID,
+      device: detectDevice(),
+      ...payload
+    };
+    await fetch(`${TRACKER_DB_URL}/events.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      keepalive: true
+    });
+  } catch (e) {
+    // Best-effort tracking; never block Mutti's UI
+  }
+}
+
+async function syncStateToCloud() {
+  if (IS_PREVIEW || typeof fetch !== 'function') return;
+  setSyncStatus('Speichere…');
+  try {
+    const snapshot = {
+      wishes: state.wishes,
+      votes: state.votes,
+      style: state.style,
+      comment: state.comment,
+      confirmedAt: state.confirmedAt || '',
+      activeMapVariant: state.activeMapVariant || 'v0',
+      lastSessionId: SESSION_ID,
+      lastDevice: detectDevice(),
+      updatedAt: new Date().toISOString()
+    };
+    const res = await fetch(`${TRACKER_DB_URL}/current.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(snapshot),
+      keepalive: true
+    });
+    if (res.ok) {
+      setSyncStatus('✓ Live gespeichert');
+      clearTimeout(window.__syncDoneTimer);
+      window.__syncDoneTimer = setTimeout(() => setSyncStatus('☁️ Automatisch gespeichert'), 2000);
+    } else {
+      setSyncStatus('💾 Lokal gespeichert');
+    }
+  } catch (e) {
+    setSyncStatus('💾 Lokal gespeichert');
+  }
+}
+
+async function hydrateFromCloudAndTrackOpen() {
+  if (IS_PREVIEW) return;
+  try {
+    const [metaRes, curRes] = await Promise.all([
+      fetch(`${TRACKER_DB_URL}/meta.json`),
+      fetch(`${TRACKER_DB_URL}/current.json`)
+    ]);
+    const meta = metaRes.ok ? await metaRes.json() : null;
+    const cloudCurrent = curRes.ok ? await curRes.json() : null;
+
+    if (meta && typeof meta.resetEpoch === 'number' && meta.resetEpoch > (state.resetEpochSeen || 0)) {
+      state = {
+        ...defaultState,
+        wishes: {},
+        votes: {},
+        style: { ...defaultState.style, accommodation: [], food: [] },
+        resetEpochSeen: meta.resetEpoch
+      };
+      lastTrackedComment = '';
+      saveState();
+    } else if (cloudCurrent && typeof cloudCurrent === 'object') {
+      const hasCloudData =
+        Object.keys(cloudCurrent.votes || {}).length > 0 ||
+        Object.keys(cloudCurrent.wishes || {}).length > 0 ||
+        Boolean(cloudCurrent.comment) ||
+        Boolean(cloudCurrent.confirmedAt) ||
+        Object.values(cloudCurrent.style || {}).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)));
+
+      if (hasCloudData) {
+        state = {
+          ...state,
+          wishes: cloudCurrent.wishes || {},
+          votes: cloudCurrent.votes || {},
+          style: { ...defaultState.style, ...(cloudCurrent.style || {}) },
+          comment: cloudCurrent.comment || '',
+          confirmedAt: cloudCurrent.confirmedAt || '',
+          activeMapVariant: cloudCurrent.activeMapVariant || state.activeMapVariant
+        };
+        lastTrackedComment = state.comment;
+        saveState();
+      }
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.filter === state.activeFilter);
+    });
+    renderTimelineOverview();
+    renderDestinations();
+    renderMap(state.activeMapVariant || 'v0');
+    renderVariants();
+    renderPreferencesAndSummary();
+
+    await trackEvent('page_open', {
+      url: window.location.pathname,
+      referrer: document.referrer || ''
+    });
+    // Ensure lastOpenedAt / device snapshot is visible immediately even before first tap
+    await syncStateToCloud();
+  } catch (e) {
+    // Fail silently if offline
   }
 }
 
@@ -789,6 +929,17 @@ function renderCheatSheet() {
   `).join('');
 }
 
+function countTotalPicks() {
+  const votedCount = Object.keys(state.votes).length;
+  const wishCount = Object.keys(state.wishes).length;
+  const styleCount = ['danangStay', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
+    const val = state.style[key];
+    if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
+    return acc + (val ? 1 : 0);
+  }, 0);
+  return votedCount + wishCount + styleCount + (state.comment && state.comment.trim() ? 1 : 0);
+}
+
 // Render Preferences & Update Summary + Sticky Bar
 function renderPreferencesAndSummary() {
   // Sync optional style pills
@@ -807,7 +958,7 @@ function renderPreferencesAndSummary() {
   });
 
   const commentEl = document.getElementById('parent-comment');
-  if (commentEl.value !== state.comment) {
+  if (commentEl && commentEl.value !== state.comment) {
     commentEl.value = state.comment;
   }
 
@@ -824,70 +975,71 @@ function renderPreferencesAndSummary() {
   const maybeVariants = VARIANTS.filter((v) => state.votes[v.id] === 'maybe');
   const noVariants = VARIANTS.filter((v) => state.votes[v.id] === 'no');
 
-  document.getElementById('vote-counter-inline').textContent =
-    `${votedCount} von ${VARIANTS.length} Routen · ${extraCount} weitere Angaben`;
-
-  const totalPicks = votedCount + extraCount + (state.comment && state.comment.trim() ? 1 : 0);
-  document.getElementById('sticky-count-text').textContent = totalPicks > 0
-    ? `${totalPicks} Angaben gewählt (alles freiwillig)`
-    : 'Noch nichts angetippt · alles freiwillig';
-
-  if (yesVariants.length > 0) {
-    document.getElementById('sticky-likes-text').textContent =
-      `Favoriten: ${yesVariants.map((v) => 'Platz ' + v.rank).join(', ')}`;
-  } else if (totalPicks > 0) {
-    document.getElementById('sticky-likes-text').textContent = 'Bereit zum Abschicken an Jurek';
-  } else {
-    document.getElementById('sticky-likes-text').textContent = 'Einfach spontan antippen, was passt';
+  const inlineEl = document.getElementById('vote-counter-inline');
+  if (inlineEl) {
+    inlineEl.textContent = `${votedCount} von ${VARIANTS.length} Routen · ${extraCount} weitere Angaben`;
   }
 
-  const summary = buildWhatsAppMessage(yesVariants, maybeVariants, noVariants);
-  document.getElementById('whatsapp-preview-text').textContent = summary;
+  const totalPicks = countTotalPicks();
+  const stickyCount = document.getElementById('sticky-count-text');
+  if (stickyCount) {
+    stickyCount.textContent = totalPicks > 0
+      ? `${syncStatusLabel} · ${totalPicks} Angaben`
+      : `${syncStatusLabel} · alles freiwillig`;
+  }
+
+  const stickyLikes = document.getElementById('sticky-likes-text');
+  if (stickyLikes) {
+    if (state.confirmedAt) {
+      stickyLikes.textContent = '✅ Auswahl bestätigt & bei Jurek';
+    } else if (yesVariants.length > 0) {
+      stickyLikes.textContent = `Favoriten: ${yesVariants.map((v) => 'Platz ' + v.rank).join(', ')}`;
+    } else if (totalPicks > 0) {
+      stickyLikes.textContent = 'Jurek sieht deine Auswahl direkt';
+    } else {
+      stickyLikes.textContent = 'Einfach spontan antippen, was passt';
+    }
+  }
+
+  const summaryEl = document.getElementById('clean-summary-list');
+  if (summaryEl) {
+    summaryEl.innerHTML = buildCleanSummaryHtml(yesVariants, maybeVariants, noVariants);
+  }
+
+  const confirmBanner = document.getElementById('confirm-banner');
+  const confirmBtn = document.getElementById('confirm-btn');
+  if (confirmBanner && confirmBtn) {
+    if (state.confirmedAt) {
+      confirmBanner.removeAttribute('hidden');
+      confirmBtn.textContent = '✅ Auswahl bestätigt (jederzeit weiter änderbar)';
+    } else {
+      confirmBanner.setAttribute('hidden', '');
+      confirmBtn.textContent = '✅ Fertig! Meine Auswahl bestätigen';
+    }
+  }
 }
 
-function buildWhatsAppMessage(yesVariants, maybeVariants, noVariants) {
+function buildCleanSummaryHtml(yesVariants, maybeVariants, noVariants) {
+  const blocks = [];
+
+  if (yesVariants.length > 0) {
+    blocks.push(`<div class="summary-group"><strong>😍 Gefällt uns richtig gut:</strong><ul>${yesVariants.map((v) => `<li>Platz ${v.rank}: ${v.title}</li>`).join('')}</ul></div>`);
+  }
+  if (maybeVariants.length > 0) {
+    blocks.push(`<div class="summary-group"><strong>🤔 Vielleicht:</strong><ul>${maybeVariants.map((v) => `<li>Platz ${v.rank}: ${v.title}</li>`).join('')}</ul></div>`);
+  }
+  if (noVariants.length > 0) {
+    blocks.push(`<div class="summary-group"><strong>👎 Eher nicht:</strong><ul>${noVariants.map((v) => `<li>Platz ${v.rank}: ${v.title}</li>`).join('')}</ul></div>`);
+  }
+
   const wishMap = {
     must: '💚 Muss rein',
     like: '👍 Gerne',
     skip: '✖️ Muss nicht'
   };
-
-  const lines = [
-    '✈️ *Unsere grobe Richtung für Asien (17.01.–15.02.2027)*',
-    ''
-  ];
-
-  let hasAnyContent = false;
-
   const pickedWishes = DESTINATIONS.filter((d) => state.wishes[d.id]);
   if (pickedWishes.length > 0) {
-    hasAnyContent = true;
-    lines.push('*Unsere Ziele:*');
-    pickedWishes.forEach((d) => {
-      lines.push(`• ${d.name}: ${wishMap[state.wishes[d.id]]}`);
-    });
-    lines.push('');
-  }
-
-  if (yesVariants.length > 0) {
-    hasAnyContent = true;
-    lines.push('*😍 Diese Zeitpläne finden wir richtig cool:*');
-    yesVariants.forEach((v) => lines.push(`• Platz ${v.rank}: ${v.title}`));
-    lines.push('');
-  }
-
-  if (maybeVariants.length > 0) {
-    hasAnyContent = true;
-    lines.push('*🤔 Vielleicht / kommt drauf an:*');
-    maybeVariants.forEach((v) => lines.push(`• Platz ${v.rank}: ${v.title}`));
-    lines.push('');
-  }
-
-  if (noVariants.length > 0) {
-    hasAnyContent = true;
-    lines.push('*👎 Eher nicht:*');
-    noVariants.forEach((v) => lines.push(`• Platz ${v.rank}: ${v.title}`));
-    lines.push('');
+    blocks.push(`<div class="summary-group"><strong>🌍 Städte-Wünsche:</strong><ul>${pickedWishes.map((d) => `<li>${d.name}: ${wishMap[state.wishes[d.id]]}</li>`).join('')}</ul></div>`);
   }
 
   const styleLabels = [
@@ -899,38 +1051,33 @@ function buildWhatsAppMessage(yesVariants, maybeVariants, noVariants) {
     { key: 'jurek', label: 'Jurek dabei' },
     { key: 'budget', label: 'Budget-Gefühl' }
   ];
-
   const answeredStyles = [];
   styleLabels.forEach(({ key, label }) => {
     const val = state.style[key];
     if (Array.isArray(val) && val.length > 0) {
-      answeredStyles.push(`• ${label}: ${val.join(', ')}`);
+      answeredStyles.push(`<li><strong>${label}:</strong> ${val.join(', ')}</li>`);
     } else if (typeof val === 'string' && val) {
-      answeredStyles.push(`• ${label}: ${val}`);
+      answeredStyles.push(`<li><strong>${label}:</strong> ${val}</li>`);
     }
   });
-
   if (answeredStyles.length > 0) {
-    hasAnyContent = true;
-    lines.push('*✨ Unser Reisestil:*');
-    answeredStyles.forEach((l) => lines.push(l));
-    lines.push('');
+    blocks.push(`<div class="summary-group"><strong>✨ Euer Reisestil:</strong><ul>${answeredStyles.join('')}</ul></div>`);
   }
 
   if (state.comment && state.comment.trim()) {
-    hasAnyContent = true;
-    lines.push(`*💬 Notiz:* ${state.comment.trim()}`);
-    lines.push('');
+    const safeText = state.comment.trim().replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
+    blocks.push(`<div class="summary-group"><strong>💬 Eure Notiz:</strong><p class="summary-note-text">${safeText}</p></div>`);
   }
 
-  if (!hasAnyContent) {
-    lines.push('_(Wir haben erstmal nur reingeschaut und quatschen am besten kurz zusammen!)_');
+  if (blocks.length === 0) {
+    return '<p class="summary-empty-hint">Noch nichts angeklickt – tippt oben einfach spontan ein paar Sachen an, alles wird automatisch gespeichert!</p>';
   }
 
-  return lines.join('\n').trim();
+  return blocks.join('');
 }
 
 function jumpToVariantCard(variantId) {
+  const variant = VARIANTS.find((v) => v.id === variantId);
   if (state.activeFilter !== 'all') {
     state.activeFilter = 'all';
     document.querySelectorAll('.filter-btn').forEach((b) => {
@@ -940,6 +1087,12 @@ function jumpToVariantCard(variantId) {
   }
   renderMap(variantId);
   saveState();
+  trackEvent('overview_jump', {
+    variantId,
+    rank: variant ? variant.rank : null,
+    title: variant ? variant.shortLabel : variantId
+  });
+  syncStateToCloud();
 
   const card = document.getElementById(`card-${variantId}`);
   if (card) {
@@ -948,6 +1101,49 @@ function jumpToVariantCard(variantId) {
     void card.offsetWidth;
     card.classList.add('card-highlight-pulse');
   }
+}
+
+function flushCommentTracking() {
+  const trimmed = (state.comment || '').trim();
+  if (trimmed === lastTrackedComment) return;
+  lastTrackedComment = trimmed;
+  trackEvent('comment_edit', { text: trimmed, length: trimmed.length });
+  syncStateToCloud();
+}
+
+function setupSectionObservers() {
+  if (IS_PREVIEW || typeof IntersectionObserver === 'undefined') return;
+  const seen = new Set();
+  const sections = [
+    { selector: '.hero', name: 'Hero (Start)' },
+    { selector: '.info-banner', name: 'Wichtige Infos (Tết/Saigon/Wetter)' },
+    { selector: '#timeline-overview-section', name: 'Schritt 1: Zeitplan-Vergleich' },
+    { selector: '#variants-section', name: 'Schritt 2: 8 Routen-Karten' },
+    { selector: '#map-section', name: 'Flugkarte' },
+    { selector: '#wishlist-section', name: 'Schritt 3: Städte-Wünsche' },
+    { selector: '#style-section', name: 'Reisestil & Da Nang Wohnen' },
+    { selector: '#cheatsheet-section', name: 'Flug- & Kosten-Übersicht' },
+    { selector: '#send-section', name: 'Schritt 4: Abschluss & Bestätigung' }
+  ];
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const name = entry.target.dataset.trackSection;
+      if (!name || seen.has(name)) return;
+      seen.add(name);
+      trackEvent('section_view', { section: name });
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.28 });
+
+  sections.forEach(({ selector, name }) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.dataset.trackSection = name;
+      observer.observe(el);
+    }
+  });
 }
 
 // Event Listeners
@@ -964,57 +1160,109 @@ function setupEventListeners() {
     const btn = e.target.closest('.wish-btn');
     if (!btn) return;
     const { dest, wish } = btn.dataset;
-    state.wishes[dest] = state.wishes[dest] === wish ? '' : wish;
-    if (!state.wishes[dest]) delete state.wishes[dest];
+    const prev = state.wishes[dest] || '';
+    const next = prev === wish ? '' : wish;
+    if (!next) {
+      delete state.wishes[dest];
+    } else {
+      state.wishes[dest] = next;
+    }
+    const destObj = DESTINATIONS.find((d) => d.id === dest);
     saveState();
     renderDestinations();
     renderPreferencesAndSummary();
+    trackEvent('city_wish', {
+      destId: dest,
+      destName: destObj ? destObj.name : dest,
+      from: prev,
+      to: next
+    });
+    syncStateToCloud();
   });
 
   // Filter buttons
   document.querySelector('.filter-bar').addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
+    const prevFilter = state.activeFilter;
     state.activeFilter = btn.dataset.filter;
     document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
     saveState();
     renderVariants();
+    if (prevFilter !== state.activeFilter) {
+      trackEvent('filter_change', { filter: state.activeFilter });
+    }
   });
 
-  // Variant card actions (vote, map preview, empty state reset)
-  document.getElementById('variants-grid').addEventListener('click', (e) => {
+  // Variant card actions (vote, map preview, empty state reset, details toggle)
+  const variantsGrid = document.getElementById('variants-grid');
+  variantsGrid.addEventListener('click', (e) => {
     if (e.target.id === 'show-all-from-empty') {
       state.activeFilter = 'all';
       document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
       saveState();
       renderVariants();
+      trackEvent('filter_change', { filter: 'all' });
       return;
     }
 
     const voteBtn = e.target.closest('.vote-btn');
     if (voteBtn) {
       const { variant, vote } = voteBtn.dataset;
-      if (state.votes[variant] === vote) {
+      const prev = state.votes[variant] || '';
+      const next = prev === vote ? '' : vote;
+      if (!next) {
         delete state.votes[variant];
       } else {
-        state.votes[variant] = vote;
+        state.votes[variant] = next;
       }
+      const vObj = VARIANTS.find((v) => v.id === variant);
       saveState();
       renderTimelineOverview();
       renderVariants();
       renderPreferencesAndSummary();
+      trackEvent('variant_vote', {
+        variantId: variant,
+        rank: vObj ? vObj.rank : null,
+        title: vObj ? vObj.title : variant,
+        from: prev,
+        to: next
+      });
+      syncStateToCloud();
       return;
     }
 
     const mapBtn = e.target.closest('.btn-show-map');
     if (mapBtn) {
       const variantId = mapBtn.dataset.variant;
+      const vObj = VARIANTS.find((v) => v.id === variantId);
       renderMap(variantId);
       saveState();
       document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
       showToast('Route auf der Karte aktualisiert 🗺️');
+      trackEvent('map_view', {
+        variantId,
+        rank: vObj ? vObj.rank : null,
+        title: vObj ? vObj.shortLabel : variantId
+      });
+      syncStateToCloud();
     }
   });
+
+  // Track <details> drawer open/close (toggle event does not bubble, use capture)
+  variantsGrid.addEventListener('toggle', (e) => {
+    const detailsEl = e.target;
+    if (!detailsEl || !detailsEl.classList || !detailsEl.classList.contains('details-drawer')) return;
+    const card = detailsEl.closest('.variant-card');
+    if (!card) return;
+    const variantId = card.id.replace('card-', '');
+    const vObj = VARIANTS.find((v) => v.id === variantId);
+    trackEvent('details_toggle', {
+      variantId,
+      rank: vObj ? vObj.rank : null,
+      open: detailsEl.open
+    });
+  }, true);
 
   // Optional Reisestil pills (multi-select & single-select toggleable)
   document.getElementById('style-section').addEventListener('click', (e) => {
@@ -1025,62 +1273,88 @@ function setupEventListeners() {
     const key = group.dataset.styleKey;
     const isMulti = group.dataset.multi === 'true';
     const val = pill.dataset.value;
+    let action = 'selected';
 
     if (isMulti) {
       const list = Array.isArray(state.style[key]) ? [...state.style[key]] : [];
       const idx = list.indexOf(val);
       if (idx >= 0) {
         list.splice(idx, 1);
+        action = 'removed';
       } else {
         list.push(val);
+        action = 'selected';
       }
       state.style[key] = list;
     } else {
-      state.style[key] = state.style[key] === val ? '' : val;
+      const prev = state.style[key] || '';
+      if (prev === val) {
+        state.style[key] = '';
+        action = 'removed';
+      } else {
+        state.style[key] = val;
+        action = prev ? 'changed' : 'selected';
+      }
     }
     saveState();
     renderPreferencesAndSummary();
+    trackEvent('style_toggle', {
+      category: key,
+      action,
+      value: val,
+      current: state.style[key]
+    });
+    syncStateToCloud();
   });
 
-  // Comment textarea
-  document.getElementById('parent-comment').addEventListener('input', (e) => {
+  // Comment textarea (debounced + blur/pagehide flush)
+  const commentInput = document.getElementById('parent-comment');
+  commentInput.addEventListener('input', (e) => {
     state.comment = e.target.value;
     saveState();
     renderPreferencesAndSummary();
+    clearTimeout(commentDebounceTimer);
+    commentDebounceTimer = setTimeout(flushCommentTracking, 800);
+  });
+  commentInput.addEventListener('blur', () => {
+    clearTimeout(commentDebounceTimer);
+    flushCommentTracking();
+  });
+  window.addEventListener('pagehide', () => {
+    clearTimeout(commentDebounceTimer);
+    flushCommentTracking();
   });
 
-  // WhatsApp Send CTA
-  document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
-    const text = document.getElementById('whatsapp-preview-text').textContent;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(waUrl, '_blank', 'noopener');
-  });
-
-  // Copy summary button
-  document.getElementById('copy-summary-btn').addEventListener('click', async () => {
-    const text = document.getElementById('whatsapp-preview-text').textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('Text kopiert! Einfach in WhatsApp einfügen 📋');
-    } catch (err) {
-      const tmp = document.createElement('textarea');
-      tmp.value = text;
-      document.body.appendChild(tmp);
-      tmp.select();
-      document.execCommand('copy');
-      document.body.removeChild(tmp);
-      showToast('Text kopiert! Einfach in WhatsApp einfügen 📋');
-    }
+  // Confirm button
+  document.getElementById('confirm-btn').addEventListener('click', () => {
+    clearTimeout(commentDebounceTimer);
+    flushCommentTracking();
+    state.confirmedAt = new Date().toISOString();
+    saveState();
+    renderPreferencesAndSummary();
+    trackEvent('confirm_submit', {
+      votesCount: Object.keys(state.votes).length,
+      wishesCount: Object.keys(state.wishes).length,
+      totalPicks: countTotalPicks()
+    });
+    syncStateToCloud();
+    showToast('Auswahl gespeichert & bestätigt! 🎉');
   });
 
   // Reset button
-  document.getElementById('reset-all-btn').addEventListener('click', () => {
+  document.getElementById('reset-all-btn').addEventListener('click', async () => {
+    await trackEvent('user_reset', {
+      previousTotalPicks: countTotalPicks()
+    });
     state = {
       ...defaultState,
       wishes: {},
       votes: {},
-      style: { ...defaultState.style, accommodation: [], food: [] }
+      style: { ...defaultState.style, accommodation: [], food: [] },
+      confirmedAt: '',
+      resetEpochSeen: state.resetEpochSeen || 0
     };
+    lastTrackedComment = '';
     saveState();
     document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
     renderTimelineOverview();
@@ -1088,12 +1362,19 @@ function setupEventListeners() {
     renderMap(state.activeMapVariant);
     renderVariants();
     renderPreferencesAndSummary();
+    await syncStateToCloud();
     showToast('Auswahl zurückgesetzt ✨');
   });
 }
 
 // Init
 document.addEventListener('DOMContentLoaded', () => {
+  if (IS_PREVIEW) {
+    const ribbon = document.getElementById('preview-ribbon');
+    if (ribbon) ribbon.removeAttribute('hidden');
+    syncStatusLabel = '👀 Vorschau (kein Tracking)';
+  }
+
   document.querySelectorAll('.filter-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.filter === state.activeFilter);
   });
@@ -1105,4 +1386,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCheatSheet();
   renderPreferencesAndSummary();
   setupEventListeners();
+  setupSectionObservers();
+  hydrateFromCloudAndTrackOpen();
 });

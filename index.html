@@ -6,7 +6,7 @@
   <title>Eure Asien-Reise 2027 · Grober Zeitplan &amp; Ideen</title>
   <meta name="description" content="Grober 4-Wochen-Zeitplan, Routen &amp; Kosten für Muttis &amp; Papis Asien-Reise vom 17.01. bis 15.02.2027 (Da Nang, Singapur, Kuala Lumpur &amp; Brunei)." />
   <meta property="og:title" content="Eure Asien-Reise 2027 ✈️🌴 · Grober Zeitplan" />
-  <meta property="og:description" content="8 grobe 29-Nächte-Zeitpläne im Vergleich (17.01.–15.02.2027). Einfach reinschauen, Favoriten antippen &amp; per WhatsApp an Jurek schicken!" />
+  <meta property="og:description" content="8 grobe 29-Nächte-Zeitpläne im Vergleich (17.01.–15.02.2027). Einfach reinschauen &amp; antippen – alles wird automatisch für Jurek gespeichert!" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +14,10 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="preview-ribbon" class="preview-ribbon" hidden>
+    👀 Vorschau-Modus für Jurek aktiv – Klicks werden nicht getrackt
+  </div>
+
   <!-- Hero Section -->
   <header class="hero">
     <div class="container">
@@ -26,7 +30,7 @@
       </div>
       <p class="hero-intro">
         Hallo ihr zwei! Damit ihr euch sofort vorstellen könnt, <strong>wie sich die 4 Wochen ungefähr anfühlen</strong>, stehen hier die groben Zeitpläne ganz oben.
-        <strong>Alles hier ist komplett freiwillig</strong> – ihr müsst nicht jede Frage beantworten! Tippt einfach an, worauf ihr spontan Lust habt, und schickt mir eure Richtung per WhatsApp.
+        <strong>Alles wird automatisch gespeichert</strong> – ihr müsst nichts extra über WhatsApp schicken und auch nicht jede Frage beantworten! Tippt einfach an, worauf ihr spontan Lust habt.
       </p>
       <div class="hero-actions">
         <a href="#timeline-overview-section" class="btn btn-primary">Zu den Zeitplänen &amp; Routen ↓</a>
@@ -367,38 +371,39 @@
       </div>
     </section>
 
-    <!-- Step 4: Comment & WhatsApp Send Section -->
+    <!-- Step 4: Comment & Auto-Save Confirm Section -->
     <section id="send-section" class="section send-section">
       <div class="send-card">
         <div class="section-header">
-          <span class="section-eyebrow">Schritt 4 · Fertig!</span>
-          <h2>Eure Rückmeldung an Jurek</h2>
+          <span class="section-eyebrow">Schritt 4 · Alles wird automatisch gespeichert</span>
+          <h2>Alles wird automatisch gespeichert!</h2>
           <p class="section-sub">
-            Kein Stress – schickt mir einfach genau das, was ihr spontan angeklickt habt (auch 1–2 Klicks aus den 8 Zeitplänen reichen völlig!). Danach telefonieren wir einfach in Ruhe.
+            Ihr müsst mir nichts per WhatsApp schicken – jeder Klick und jede Notiz landet direkt sicher bei mir. Wenn ihr fertig seid, drückt einfach auf den grünen Knopf (oder macht die Seite einfach zu).
           </p>
         </div>
 
         <div class="comment-group">
-          <label for="parent-comment" class="pref-label">Noch Wünsche, Fragen oder Bauchgefühl? (optional)</label>
+          <label for="parent-comment" class="pref-label">Noch Wünsche, Fragen oder Bauchgefühl? (wird automatisch gespeichert)</label>
           <textarea id="parent-comment" rows="3" placeholder="Z.B. ‚Lieber kein Stress beim Kofferpacken‘, ‚Brunei interessiert uns total‘, ‚Gerne schönes Apartment am Strand‘ …"></textarea>
         </div>
 
-        <!-- Live Preview Box -->
+        <!-- Clean Summary Preview Box -->
         <div class="summary-preview-box">
           <div class="summary-preview-header">
-            <span>Vorschau eurer WhatsApp-Nachricht</span>
+            <span>Eure aktuelle Auswahl (automatisch gespeichert)</span>
             <span id="vote-counter-inline" class="vote-pill">0 von 8 Routen · alles freiwillig</span>
           </div>
-          <pre id="whatsapp-preview-text" class="whatsapp-preview"></pre>
+          <div id="clean-summary-list" class="clean-summary-list"></div>
         </div>
 
         <div class="send-cta-row">
-          <button id="send-whatsapp-btn" type="button" class="btn btn-whatsapp">
-            📲 Auswahl per WhatsApp an Jurek schicken
+          <button id="confirm-btn" type="button" class="btn btn-confirm">
+            ✅ Fertig! Meine Auswahl bestätigen
           </button>
-          <button id="copy-summary-btn" type="button" class="btn btn-outline">
-            📋 Text kopieren
-          </button>
+        </div>
+
+        <div id="confirm-banner" class="confirm-banner" hidden>
+          🎉 <strong>Danke Mama &amp; Papa!</strong> Eure Auswahl ist gespeichert – Jurek sieht alles sofort und meldet sich bald bei euch!
         </div>
 
         <div class="reset-row">
@@ -419,10 +424,10 @@
   <!-- Sticky Mobile Bottom Bar -->
   <div class="sticky-bottom-bar" id="sticky-bar">
     <div class="sticky-progress">
-      <span id="sticky-count-text">0 von 8 bewertet</span>
-      <span id="sticky-likes-text" class="sticky-likes">Noch keine Favoriten</span>
+      <span id="sticky-count-text">☁️ Automatisch gespeichert · 0 Angaben</span>
+      <span id="sticky-likes-text" class="sticky-likes">Einfach spontan antippen, was passt</span>
     </div>
-    <a href="#send-section" class="btn btn-whatsapp-sm">Per WhatsApp senden →</a>
+    <a href="#send-section" class="btn btn-confirm-sm">Zum Abschluss ↓</a>
   </div>
 
   <!-- Toast notification -->
