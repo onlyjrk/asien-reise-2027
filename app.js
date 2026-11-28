@@ -73,6 +73,7 @@ const VARIANTS = [
     id: 'v1',
     rank: 1,
     shortLabel: 'Erst Da Nang → KL → Brunei → Singapur',
+    flightsShort: '5 Flüge',
     badge: '⭐ Platz 1 · Am cleversten',
     badgeClass: 'badge-gold',
     title: 'Erst ankommen bei Jurek, dann die große Rundreise',
@@ -100,18 +101,19 @@ const VARIANTS = [
       'Insgesamt 4 Länderwechsel in 4 Wochen (aber alle Flüge unter 3 Std.)'
     ],
     schedule: [
-      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, kurz durchatmen & eine erste Nacht schlafen.' },
-      { dates: '18.–30. Jan', nights: 12, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Ankommen bei Jurek, Strand, Hoi An Lampions & entspannte Ausflüge – noch vor Tết!' },
-      { dates: '30. Jan – 4. Feb', nights: 5, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Petronas Towers, Batu Caves, leckeres Essen & bezahlbares Top-Hotel.' },
-      { dates: '4.–7. Feb', nights: 3, city: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Entspannte Oase genau über Tết/CNY: goldene Moscheen, Wasserdorf & Mangroven.' },
-      { dates: '7.–13. Feb', nights: 6, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Gardens by the Bay, Marina Bay & festliche Neujahrs-Lichter nach den Hauptfeiertagen.' },
-      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, kurz durchatmen & eine erste Nacht schlafen.' },
+      { dates: '18. – 30. Jan', nights: 12, city: 'Da Nang & Hoi An', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Ankommen bei Jurek, Strand, Hoi An Lampions & entspannte Ausflüge – noch vor Tết!' },
+      { dates: '30. Jan – 4. Feb', nights: 5, city: 'Kuala Lumpur', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Petronas Towers, Batu Caves, leckeres Essen & bezahlbares Top-Hotel.' },
+      { dates: '4. – 7. Feb', nights: 3, city: 'Brunei', shortCity: 'Brunei', code: 'BWN', colorKey: 'brunei', tetLabel: '🏮 über Tết (ruhig!)', vibe: 'Entspannte Oase genau über Tết/CNY: goldene Moscheen, Wasserdorf & Mangroven.' },
+      { dates: '7. – 13. Feb', nights: 6, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Gardens by the Bay, Marina Bay & festliche Neujahrs-Lichter nach den Hauptfeiertagen.' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
     ]
   },
   {
     id: 'v2',
     rank: 2,
-    shortLabel: 'Ab SGN: Singapur → Brunei → KL → Da Nang Finale',
+    shortLabel: 'Ab SGN: Singapur → Brunei → KL → Da Nang',
+    flightsShort: '5 Flüge',
     badge: '🥈 Platz 2 · Sofort gemeinsam starten',
     badgeClass: 'badge-teal',
     title: 'Jurek holt euch in Saigon ab → Erst Rundreise, Finale in Da Nang',
@@ -140,18 +142,19 @@ const VARIANTS = [
       'Jurek reist extra von Da Nang nach Saigon an'
     ],
     schedule: [
-      { dates: '17.–19. Jan', nights: 2, city: 'Saigon (Treffen mit Jurek)', code: 'SGN', colorKey: 'saigon', vibe: 'Jurek holt euch in Saigon ab – gemeinsamer Start bei leckerem Pho.' },
-      { dates: '19.–24. Jan', nights: 5, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direkt zusammen in die Traumstadt: Marina Bay, Botanischer Garten & Hawker-Food.' },
-      { dates: '24.–27. Jan', nights: 3, city: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Kurzer Sprung ins Sultanat: ruhige Bootsfahrt zu Nasenaffen & Prachtmoscheen.' },
-      { dates: '27. Jan – 1. Feb', nights: 5, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Großstadt-Mix aus Wolkenkratzern, Tempeln und bunten Märkten.' },
-      { dates: '1.–14. Feb', nights: 13, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: '2 volle Wochen ohne Kofferpacken bei Jurek – inkl. Tết-Stimmung (6.2.) in Hoi An!' },
-      { dates: '14.–15. Feb', nights: 1, city: 'Saigon (Abflug-Nacht)', code: 'SGN', colorKey: 'saigon', vibe: 'Letzte Nacht direkt vor dem Heimflug am 15.2.' }
+      { dates: '17. – 19. Jan', nights: 2, city: 'Saigon (Treffen mit Jurek)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Jurek holt euch in Saigon ab – gemeinsamer Start bei leckerem Pho.' },
+      { dates: '19. – 24. Jan', nights: 5, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direkt zusammen in die Traumstadt: Marina Bay, Botanischer Garten & Hawker-Food.' },
+      { dates: '24. – 27. Jan', nights: 3, city: 'Brunei', shortCity: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Kurzer Sprung ins Sultanat: ruhige Bootsfahrt zu Nasenaffen & Prachtmoscheen.' },
+      { dates: '27. Jan – 1. Feb', nights: 5, city: 'Kuala Lumpur', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Großstadt-Mix aus Wolkenkratzern, Tempeln und bunten Märkten.' },
+      { dates: '1. – 14. Feb', nights: 13, city: 'Da Nang & Hoi An', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', tetLabel: '🏮 Tết in Hoi An', vibe: '2 volle Wochen ohne Kofferpacken bei Jurek – inkl. Tết-Stimmung (6.2.) in Hoi An!' },
+      { dates: '14. – 15. Feb', nights: 1, city: 'Saigon (Abflug-Nacht)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Letzte Nacht direkt vor dem Heimflug am 15.2.' }
     ]
   },
   {
     id: 'v3',
     rank: 3,
     shortLabel: 'Ohne Brunei: Da Nang → KL → Singapur',
+    flightsShort: '4 Flüge',
     badge: '🥉 Platz 3 · Komfort-Trio (ohne Brunei)',
     badgeClass: 'badge-teal',
     title: 'Entspannt & nur 4 Flüge: Da Nang + Kuala Lumpur + Singapur',
@@ -178,17 +181,18 @@ const VARIANTS = [
       'Brunei fällt bei dieser Variante weg'
     ],
     schedule: [
-      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Nach dem Langstreckenflug eine ruhige Nacht zum Ankommen.' },
-      { dates: '18.–31. Jan', nights: 13, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Fast 2 Wochen Familienzeit, Strandspaziergänge, Hoi An & Tagesausflug nach Hue.' },
-      { dates: '31. Jan – 6. Feb', nights: 6, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Entspannte 6 Nächte für Stadt, Höhlen & vielleicht einen Ausflug nach Malakka.' },
-      { dates: '6.–13. Feb', nights: 7, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Eine volle Woche Weltstadt inkl. Neujahrs-Lichter & entspanntes Sightseeing ohne Hektik.' },
-      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Gemütlicher Ausklang vor dem Abflug nach Deutschland am 15.2.' }
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Nach dem Langstreckenflug eine ruhige Nacht zum Ankommen.' },
+      { dates: '18. – 31. Jan', nights: 13, city: 'Da Nang & Hoi An', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Fast 2 Wochen Familienzeit, Strandspaziergänge, Hoi An & Tagesausflug nach Hue.' },
+      { dates: '31. Jan – 6. Feb', nights: 6, city: 'Kuala Lumpur', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Entspannte 6 Nächte für Stadt, Höhlen & vielleicht einen Ausflug nach Malakka.' },
+      { dates: '6. – 13. Feb', nights: 7, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Eine volle Woche Weltstadt inkl. Neujahrs-Lichter & entspanntes Sightseeing ohne Hektik.' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Gemütlicher Ausklang vor dem Abflug nach Deutschland am 15.2.' }
     ]
   },
   {
     id: 'v4',
     rank: 4,
     shortLabel: 'Brunei zuerst → Singapur → KL → Da Nang',
+    flightsShort: '5 Flüge',
     badge: '4️⃣ Platz 4 · Direktflug-Geheimtipp',
     badgeClass: 'badge-neutral',
     title: 'Die Brunei-Direkt-Schleife ab Saigon',
@@ -216,18 +220,19 @@ const VARIANTS = [
       'Inlandsflug DAD→SGN am Ende rechtzeitig buchen'
     ],
     schedule: [
-      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Kurze Übernachtung nach Ankunft am 17.1.' },
-      { dates: '18.–21. Jan', nights: 3, city: 'Brunei (Royal Brunei direkt)', code: 'BWN', colorKey: 'brunei', vibe: 'Sanfter Jetlag-Start im extrem ruhigen Sultanat – direkt ab Saigon erreichbar!' },
-      { dates: '21.–26. Jan', nights: 5, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Kontrastprogramm pur: grüne Zukunftsgärten, Marina Bay & tolles Essen.' },
-      { dates: '26.–31. Jan', nights: 5, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Skyline, Chinatown & entspanntes Bummeln in Malaysia.' },
-      { dates: '31. Jan – 13. Feb', nights: 13, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Langes Strand- & Familien-Finale bei Jurek (inkl. Tết am 6.2. vor Ort).' },
-      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Sicherer Puffer vor dem Rückflug am 15.2.' }
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Kurze Übernachtung nach Ankunft am 17.1.' },
+      { dates: '18. – 21. Jan', nights: 3, city: 'Brunei (Royal Brunei direkt)', shortCity: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Sanfter Jetlag-Start im extrem ruhigen Sultanat – direkt ab Saigon erreichbar!' },
+      { dates: '21. – 26. Jan', nights: 5, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Kontrastprogramm pur: grüne Zukunftsgärten, Marina Bay & tolles Essen.' },
+      { dates: '26. – 31. Jan', nights: 5, city: 'Kuala Lumpur', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Skyline, Chinatown & entspanntes Bummeln in Malaysia.' },
+      { dates: '31. Jan – 13. Feb', nights: 13, city: 'Da Nang & Hoi An', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', tetLabel: '🏮 Tết vor Ort', vibe: 'Langes Strand- & Familien-Finale bei Jurek (inkl. Tết am 6.2. vor Ort).' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Sicherer Puffer vor dem Rückflug am 15.2.' }
     ]
   },
   {
     id: 'v5',
     rank: 5,
     shortLabel: 'Fast 3 Wochen Da Nang + 1 Woche Singapur',
+    flightsShort: '3 Flüge',
     badge: '5️⃣ Platz 5 · Maximal entspannt',
     badgeClass: 'badge-neutral',
     title: 'Da Nang & Singapur Spezial (ohne KL & Brunei)',
@@ -253,16 +258,17 @@ const VARIANTS = [
       'Malaysia und Brunei werden diesmal ausgelassen'
     ],
     schedule: [
-      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen, ausschlafen.' },
-      { dates: '18. Jan – 6. Feb', nights: 19, city: 'Da Nang / Hoi An / Hue', code: 'DAD', colorKey: 'danang', vibe: 'Fast 3 Wochen echtes Daheim-Gefühl bei Jurek mit vielen kleinen Ausflügen ohne Kofferstress.' },
-      { dates: '6.–13. Feb', nights: 7, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direktflug ab Da Nang in eine der spannendsten Städte der Welt – volle 7 Nächte.' },
-      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannte letzte Tage vor dem Heimflug am 15.2.' }
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen, ausschlafen.' },
+      { dates: '18. Jan – 6. Feb', nights: 19, city: 'Da Nang / Hoi An / Hue', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Fast 3 Wochen echtes Daheim-Gefühl bei Jurek mit vielen kleinen Ausflügen ohne Kofferstress.' },
+      { dates: '6. – 13. Feb', nights: 7, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Direktflug ab Da Nang in eine der spannendsten Städte der Welt – volle 7 Nächte.' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannte letzte Tage vor dem Heimflug am 15.2.' }
     ]
   },
   {
     id: 'v6',
     rank: 6,
     shortLabel: 'Alle 4 Ziele + Insel Penang / Langkawi',
+    flightsShort: '6 Strecken',
     badge: '6️⃣ Platz 6 · Entdecker-Tour',
     badgeClass: 'badge-neutral',
     title: 'Alle 4 Ziele + Bonus-Insel (Penang oder Langkawi)',
@@ -290,19 +296,20 @@ const VARIANTS = [
       'Straffes Programm – häufigeres Kofferpacken alle 3–5 Tage'
     ],
     schedule: [
-      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Erste Nacht nach der Anreise.' },
-      { dates: '18.–27. Jan', nights: 9, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Schöne erste Woche am Strand & in der Altstadt von Hoi An mit Jurek.' },
-      { dates: '27.–31. Jan', nights: 4, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Moderne Skyline, Tempel & Streetfood-Entdeckungen.' },
-      { dates: '31. Jan – 4. Feb', nights: 4, city: 'Penang / Langkawi (Bonus)', code: 'PEN', colorKey: 'bonus', vibe: 'Koloniales George Town & berühmtes Essen (oder entspannte Trauminsel Langkawi).' },
-      { dates: '4.–9. Feb', nights: 5, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Chinesisches Neujahr & Weltstadt-Flair in Marina Bay.' },
-      { dates: '9.–12. Feb', nights: 3, city: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Goldene Kuppeln, Wasserdorf & Regenwald-Bootstour.' },
-      { dates: '12.–15. Feb', nights: 3, city: 'Saigon (Abschluss)', code: 'SGN', colorKey: 'saigon', vibe: 'Royal Brunei direkt nach Saigon + Zeit für einen Mekong-Ausflug vor dem Heimflug.' }
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Erste Nacht nach der Anreise.' },
+      { dates: '18. – 27. Jan', nights: 9, city: 'Da Nang & Hoi An', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Schöne erste Woche am Strand & in der Altstadt von Hoi An mit Jurek.' },
+      { dates: '27. – 31. Jan', nights: 4, city: 'Kuala Lumpur', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Moderne Skyline, Tempel & Streetfood-Entdeckungen.' },
+      { dates: '31. Jan – 4. Feb', nights: 4, city: 'Penang / Langkawi (Bonus)', shortCity: 'Penang/Insel', code: 'PEN', colorKey: 'bonus', vibe: 'Koloniales George Town & berühmtes Essen (oder entspannte Trauminsel Langkawi).' },
+      { dates: '4. – 9. Feb', nights: 5, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Chinesisches Neujahr & Weltstadt-Flair in Marina Bay.' },
+      { dates: '9. – 12. Feb', nights: 3, city: 'Brunei', shortCity: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Goldene Kuppeln, Wasserdorf & Regenwald-Bootstour.' },
+      { dates: '12. – 15. Feb', nights: 3, city: 'Saigon (Abschluss)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Royal Brunei direkt nach Saigon + Zeit für einen Mekong-Ausflug vor dem Heimflug.' }
     ]
   },
   {
     id: 'v7',
     rank: 7,
     shortLabel: 'Da Nang (Koffer) → Leicht-Trip → Da Nang',
+    flightsShort: '5 Flüge (leicht)',
     badge: '7️⃣ Platz 7 · Da Nang als Basis (Handgepäck-Trick)',
     badgeClass: 'badge-neutral',
     title: 'Große Koffer bleiben bei Jurek – leicht weiterreisen!',
@@ -330,12 +337,12 @@ const VARIANTS = [
       'Rückflug Da Nang → Saigon ganz am Ende (nach Tết) wieder früh buchen'
     ],
     schedule: [
-      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Kurze Erholung nach dem Langstreckenflug.' },
-      { dates: '18.–26. Jan', nights: 8, city: 'Da Nang (Basis 1)', code: 'DAD', colorKey: 'danang', vibe: 'Erstmal ankommen – und alle großen Koffer bleiben bequem bei Jurek!' },
-      { dates: '26.–31. Jan', nights: 5, city: 'Kuala Lumpur (nur Handgepäck)', code: 'KUL', colorKey: 'kl', vibe: 'Federleicht fliegen ohne Gepäckband-Warten – Sightseeing & Shopping.' },
-      { dates: '31. Jan – 6. Feb', nights: 6, city: 'Singapur (+ optional Brunei)', code: 'SIN', colorKey: 'singapur', vibe: 'Entspannte 6 Nächte in Singapur (oder 3N Singapur + 3N Brunei).' },
-      { dates: '6.–13. Feb', nights: 7, city: 'Da Nang (Basis 2)', code: 'DAD', colorKey: 'danang', vibe: 'Zurück zu den großen Koffern: Wäsche waschen, Tết erleben & Kraft tanken.' },
-      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Ruhige letzte zwei Nächte vor dem Heimflug am 15.2.' }
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Kurze Erholung nach dem Langstreckenflug.' },
+      { dates: '18. – 26. Jan', nights: 8, city: 'Da Nang (Basis 1)', shortCity: 'Da Nang (1)', code: 'DAD', colorKey: 'danang', vibe: 'Erstmal ankommen – und alle großen Koffer bleiben bequem bei Jurek!' },
+      { dates: '26. – 31. Jan', nights: 5, city: 'Kuala Lumpur (nur Handgepäck)', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Federleicht fliegen ohne Gepäckband-Warten – Sightseeing & Shopping.' },
+      { dates: '31. Jan – 6. Feb', nights: 6, city: 'Singapur (+ optional Brunei)', shortCity: 'Singapur (+Brunei)', code: 'SIN', colorKey: 'singapur', vibe: 'Entspannte 6 Nächte in Singapur (oder 3N Singapur + 3N Brunei).' },
+      { dates: '6. – 13. Feb', nights: 7, city: 'Da Nang (Basis 2)', shortCity: 'Da Nang (2)', code: 'DAD', colorKey: 'danang', tetLabel: '🏮 Tết bei Jurek', vibe: 'Zurück zu den großen Koffern: Wäsche waschen, Tết erleben & Kraft tanken.' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ruhige letzte zwei Nächte vor dem Heimflug am 15.2.' }
     ]
   }
 ];
@@ -437,9 +444,10 @@ function renderTimelineOverview() {
     const vote = state.votes[v.id];
     const voteBadge = vote ? `<span class="overview-vote-pill">${voteIcons[vote]}</span>` : '';
 
+    // Sleek bar: no cramped codes, only clean numbers on >=5N blocks
     const segmentsHtml = v.schedule.map((seg) => {
       const pct = ((seg.nights / TOTAL_NIGHTS) * 100).toFixed(2);
-      const showLabel = seg.nights >= 3 ? `${seg.code} ${seg.nights}N` : (seg.nights >= 2 ? `${seg.nights}N` : '');
+      const showLabel = seg.nights >= 5 ? `${seg.nights}N` : '';
       return `
         <div class="gantt-seg seg-${seg.colorKey}"
              style="width: ${pct}%;"
@@ -449,16 +457,38 @@ function renderTimelineOverview() {
       `;
     }).join('');
 
+    // Plain-German readable stop chips (main stops + combined Saigon start/end)
+    const saigonNights = v.schedule.filter((s) => s.code === 'SGN').map((s) => `${s.nights}N`);
+    const mainStopsHtml = v.schedule
+      .filter((s) => s.code !== 'SGN')
+      .map((s) => `
+        <span class="overview-stop-chip">
+          <span class="stop-dot seg-${s.colorKey}" aria-hidden="true"></span>
+          ${s.shortCity} · <strong>${s.nights}N</strong>
+        </span>
+      `)
+      .join('');
+    const saigonChipHtml = saigonNights.length > 0
+      ? `<span class="overview-stop-muted">+ Saigon (${saigonNights.join(' & ')})</span>`
+      : '';
+
     return `
       <button type="button" class="overview-row ${v.rank <= 3 ? 'is-top-row' : ''}" data-jump-variant="${v.id}">
         <div class="overview-row-meta">
           <span class="overview-rank">Platz ${v.rank}</span>
           <span class="overview-title">${v.shortLabel}</span>
-          ${voteBadge}
+          <span class="overview-meta-right">
+            <span class="overview-flights">${v.flightsShort}</span>
+            ${voteBadge}
+          </span>
         </div>
         <div class="gantt-bar-wrap">
           <div class="gantt-bar">${segmentsHtml}</div>
           <span class="tet-marker-line" aria-hidden="true"></span>
+        </div>
+        <div class="overview-stops">
+          ${mainStopsHtml}
+          ${saigonChipHtml}
         </div>
       </button>
     `;
@@ -614,24 +644,23 @@ function renderVariants() {
     const cardVoteClass = vote === 'yes' ? 'voted-yes' : (vote === 'maybe' ? 'voted-maybe' : (vote === 'no' ? 'voted-no' : ''));
     const topClass = v.rank <= 3 ? 'is-top' : '';
 
-    const miniGanttHtml = v.schedule.map((seg) => {
-      const pct = ((seg.nights / TOTAL_NIGHTS) * 100).toFixed(2);
-      const label = seg.nights >= 4 ? `${seg.code} ${seg.nights}N` : (seg.nights >= 2 ? `${seg.nights}N` : '');
-      return `<div class="gantt-seg seg-${seg.colorKey}" style="width: ${pct}%;" title="${seg.dates}: ${seg.city}"><span>${label}</span></div>`;
-    }).join('');
-
-    const timelineStepsHtml = v.schedule.map((step) => `
-      <li class="timeline-step">
-        <span class="timeline-dot seg-${step.colorKey}" aria-hidden="true"></span>
-        <div class="timeline-step-body">
-          <div class="timeline-step-head">
-            <span class="timeline-date-badge">${step.dates} · ${step.nights}N</span>
-            <strong class="timeline-city-name">${step.city}</strong>
+    const scheduleRowsHtml = v.schedule.map((step) => {
+      const nightsLabel = step.nights === 1 ? '1 Nacht' : `${step.nights} Nächte`;
+      const tetHtml = step.tetLabel ? `<span class="tet-inline-pill">${step.tetLabel}</span>` : '';
+      return `
+        <li class="schedule-row border-${step.colorKey}">
+          <div class="schedule-row-top">
+            <div class="schedule-row-left">
+              <strong class="schedule-city">${step.city}</strong>
+              ${tetHtml}
+            </div>
+            <span class="nights-badge">${nightsLabel}</span>
           </div>
-          <p class="timeline-vibe">${step.vibe}</p>
-        </div>
-      </li>
-    `).join('');
+          <div class="schedule-row-dates">📅 ${step.dates}</div>
+          <p class="schedule-row-vibe">${step.vibe}</p>
+        </li>
+      `;
+    }).join('');
 
     return `
       <article class="variant-card ${topClass} ${cardVoteClass}" id="card-${v.id}">
@@ -642,24 +671,11 @@ function renderVariants() {
 
         <h3 class="variant-title">${v.title}</h3>
 
-        <!-- Proportional 29-Day Mini Bar -->
-        <div class="mini-gantt-wrapper" aria-label="Zeitliche Aufteilung der 29 Nächte">
-          <div class="mini-gantt-labels">
-            <span>17. Jan</span>
-            <span class="mini-tet-tag">🏮 6.2. Tết</span>
-            <span>15. Feb</span>
-          </div>
-          <div class="gantt-bar-wrap">
-            <div class="gantt-bar mini-bar">${miniGanttHtml}</div>
-            <span class="tet-marker-line" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <!-- Always-visible Grober Zeitplan -->
+        <!-- Always-visible Structured Stop-by-Stop Schedule -->
         <div class="card-timeline">
-          <div class="card-timeline-title">📅 Grober Zeitplan (17.01. – 15.02.)</div>
-          <ol class="card-timeline-list">
-            ${timelineStepsHtml}
+          <div class="card-timeline-title">📅 Grober Zeitplan (17.01. – 15.02. · 29 Nächte)</div>
+          <ol class="schedule-list">
+            ${scheduleRowsHtml}
           </ol>
         </div>
 
