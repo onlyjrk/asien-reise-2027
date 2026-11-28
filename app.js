@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'asien_reise_2027_v1';
+const STORAGE_KEY = 'asien_reise_2027_v3';
 
 const DESTINATIONS = [
   {
@@ -59,96 +59,99 @@ const FLIGHT_LEGS = {
   'BWN-SIN': { duration: '2h 10m', airlines: 'Royal Brunei / Singapore Air', price: '90–160 €' },
   'SIN-BWN': { duration: '2h 10m', airlines: 'Royal Brunei / Singapore Air', price: '90–160 €' },
   'SGN-BWN': { duration: '2h 05m', airlines: 'Royal Brunei (direkt)', price: '110–180 €' },
+  'BWN-SGN': { duration: '2h 05m', airlines: 'Royal Brunei (direkt)', price: '110–180 €' },
   'SGN-SIN': { duration: '2h 05m', airlines: 'Vietnam Airlines / Scoot / SQ', price: '70–135 €' },
   'SIN-SGN': { duration: '2h 05m', airlines: 'Vietnam Airlines / Scoot / SQ', price: '70–135 €' },
   'KUL-SIN': { duration: '1h 05m', airlines: 'AirAsia / Malaysia / Scoot (oder Bus)', price: '35–75 €' },
   'SIN-KUL': { duration: '1h 05m', airlines: 'AirAsia / Malaysia / Scoot (oder Bus)', price: '35–75 €' },
   'KUL-PEN': { duration: '1h 00m', airlines: 'AirAsia / Malaysia (oder Schnellzug 4h)', price: '30–60 €' },
-  'PEN-SIN': { duration: '1h 25m', airlines: 'Scoot / AirAsia', price: '45–90 €' },
-  'DAD-KUL/SIN': { duration: 'ca. 2h 50m', airlines: 'AirAsia / Vietnam Airlines', price: '70–140 €' },
-  'KUL/SIN-DAD': { duration: 'ca. 2h 50m', airlines: 'AirAsia / Vietnam Airlines', price: '70–140 €' }
+  'PEN-SIN': { duration: '1h 25m', airlines: 'Scoot / AirAsia', price: '45–90 €' }
 };
 
 const VARIANTS = [
   {
     id: 'v1',
     rank: 1,
+    shortLabel: 'Erst Da Nang → KL → Brunei → Singapur',
     badge: '⭐ Platz 1 · Am cleversten',
     badgeClass: 'badge-gold',
     title: 'Erst ankommen bei Jurek, dann die große Rundreise',
     tags: ['top', 'all4', 'brunei'],
-    flightsCount: '6 kurze Direktflüge',
+    flightsCount: '5 kurze Direktflüge',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
-      { label: 'Da Nang 11N', code: 'DAD', isBase: true },
+      { label: 'Da Nang 12N', code: 'DAD', isBase: true },
       { label: 'Kuala Lumpur 5N', code: 'KUL' },
       { label: 'Brunei 3N', code: 'BWN' },
-      { label: 'Singapur 5N', code: 'SIN' },
-      { label: 'Saigon 2N (+2N Puffer)', code: 'SGN' }
+      { label: 'Singapur 6N', code: 'SIN' },
+      { label: 'Saigon 2N', code: 'SGN' }
     ],
     mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-BWN', 'BWN-SIN', 'SIN-SGN'],
     pitch: 'Logistisch die klügste Route: Ihr startet nach dem Langstreckenflug ganz entspannt bei Jurek in Da Nang (noch vor Tết!) und verlasst Vietnam genau vor dem großen Feiertags-Trubel.',
     costTotal: 'ca. 3.400 – 4.400 € (für 2 Pers.)',
-    costDetail: 'Inlands-/Asienflüge ca. 360–560 € p.P. + ca. 2.400–3.200 € für Hotels & Essen (ohne Langstrecke).',
-    jurekOption: 'Perfekt flexibel: Jurek hat euch 11 Tage bei sich und kann spontan nach KL, Brunei oder Singapur mitfliegen.',
+    costDetail: 'Inlands-/Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.300 € für Hotels & Essen (ohne Langstrecke).',
+    jurekOption: 'Perfekt flexibel: Jurek hat euch 12 Tage bei sich und kann spontan nach KL, Brunei oder Singapur mitfliegen.',
     pros: [
-      'Nur Direktflüge – kein umständliches Umsteigen wegen Brunei',
+      'Nur 5 Direktflüge – kein umständliches Umsteigen wegen Brunei',
       'Umgeht hohe Vietnam-Inlandsflugpreise rund um Tết (6.2.)',
       'Klima- und Jetlag-Start ganz ruhig am Strand bei Jurek'
     ],
     cons: [
-      '6 einzelne Flüge (aber alle kurz: 1,5 bis 3 Std.)'
+      'Insgesamt 4 Länderwechsel in 4 Wochen (aber alle Flüge unter 3 Std.)'
     ],
-    timeline: [
-      '17.–18. Jan: Ankunft Saigon (1 Nacht ausruhen)',
-      '18.–29. Jan: 11 Nächte Da Nang / Hoi An / Hue mit Jurek',
-      '29. Jan – 3. Feb: 5 Nächte Kuala Lumpur (direkt ab DAD)',
-      '3.–6. Feb: 3 Nächte Brunei (Moscheen & Mangroven)',
-      '6.–11. Feb: 5 Nächte Singapur (Chinesisches Neujahr live erleben)',
-      '11.–15. Feb: 2–4 Nächte Puffer (Da Nang/Singapur) → Rückflug Saigon am 15.2.'
+    schedule: [
+      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, kurz durchatmen & eine erste Nacht schlafen.' },
+      { dates: '18.–30. Jan', nights: 12, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Ankommen bei Jurek, Strand, Hoi An Lampions & entspannte Ausflüge – noch vor Tết!' },
+      { dates: '30. Jan – 4. Feb', nights: 5, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Petronas Towers, Batu Caves, leckeres Essen & bezahlbares Top-Hotel.' },
+      { dates: '4.–7. Feb', nights: 3, city: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Entspannte Oase genau über Tết/CNY: goldene Moscheen, Wasserdorf & Mangroven.' },
+      { dates: '7.–13. Feb', nights: 6, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Gardens by the Bay, Marina Bay & festliche Neujahrs-Lichter nach den Hauptfeiertagen.' },
+      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
     ]
   },
   {
     id: 'v2',
     rank: 2,
+    shortLabel: 'Ab SGN: Singapur → Brunei → KL → Da Nang Finale',
     badge: '🥈 Platz 2 · Sofort gemeinsam starten',
     badgeClass: 'badge-teal',
     title: 'Jurek holt euch in Saigon ab → Erst Rundreise, Finale in Da Nang',
     tags: ['top', 'all4', 'brunei'],
-    flightsCount: '6 Direktflüge',
+    flightsCount: '5 Direktflüge',
     routeChips: [
-      { label: 'Saigon 1–2N', code: 'SGN' },
+      { label: 'Saigon 2N', code: 'SGN' },
       { label: 'Singapur 5N', code: 'SIN' },
       { label: 'Brunei 3N', code: 'BWN' },
       { label: 'Kuala Lumpur 5N', code: 'KUL' },
       { label: 'Da Nang 13N', code: 'DAD', isBase: true },
-      { label: 'Saigon 1–2N', code: 'SGN' }
+      { label: 'Saigon 1N', code: 'SGN' }
     ],
     mapLegs: ['SGN-SIN', 'SIN-BWN', 'BWN-KUL', 'KUL-DAD', 'DAD-SGN'],
     pitch: 'Jurek fliegt am 17.1. direkt nach Saigon. Ihr startet ab Tag 1 gemeinsam in die große Tour und verbringt die letzten 2 Wochen ganz ohne Kofferpacken in Da Nang.',
     costTotal: 'ca. 3.500 – 4.600 € (für 2 Pers.)',
-    costDetail: 'Asienflüge ca. 380–600 € p.P. + ca. 2.400–3.300 € für Hotels & Essen.',
+    costDetail: 'Asienflüge ca. 360–560 € p.P. + ca. 2.500–3.400 € für Hotels & Essen.',
     jurekOption: 'Ideal, wenn Jurek die komplette Rundreise mit euch macht – am Ende fliegt ihr zusammen nach Da Nang.',
     pros: [
       'Sofortiger gemeinsamer Start ab Saigon, wenn alle noch neugierig und fit sind',
       'Die letzten 13 Nächte am Stück entspannt in Da Nang ankommen & ausklingen lassen'
     ],
     cons: [
-      'Der Rückflug Da Nang → Saigon (ca. 13./14.2.) liegt nach Tết und sollte früh gebucht werden',
-      'Jurek muss extra von Da Nang nach Saigon anreisen'
+      'Direkt nach dem Langstreckenflug sofort weiter nach Singapur wäre zu stressig – daher braucht es 1–2 Ruhetage in Saigon',
+      'Der Rückflug Da Nang → Saigon (14.2.) liegt genau nach Tết und ist deutlich teurer als vor Tết (anders als bei Platz 1)',
+      'Jurek reist extra von Da Nang nach Saigon an'
     ],
-    timeline: [
-      '17.–19. Jan: Ankunft Saigon, Jurek stößt dazu (1–2 Nächte)',
-      '19.–24. Jan: 5 Nächte Singapur (direkt ab Saigon)',
-      '24.–27. Jan: 3 Nächte Brunei',
-      '27. Jan – 1. Feb: 5 Nächte Kuala Lumpur',
-      '1.–14. Feb: 13 Nächte Da Nang / Hoi An (inkl. Tết am 6.2. ruhig am Meer/Hoi An)',
-      '14.–15. Feb: Letzte Nacht Saigon → Heimflug am 15.2.'
+    schedule: [
+      { dates: '17.–19. Jan', nights: 2, city: 'Saigon (Treffen mit Jurek)', code: 'SGN', colorKey: 'saigon', vibe: 'Jurek holt euch in Saigon ab – gemeinsamer Start bei leckerem Pho.' },
+      { dates: '19.–24. Jan', nights: 5, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direkt zusammen in die Traumstadt: Marina Bay, Botanischer Garten & Hawker-Food.' },
+      { dates: '24.–27. Jan', nights: 3, city: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Kurzer Sprung ins Sultanat: ruhige Bootsfahrt zu Nasenaffen & Prachtmoscheen.' },
+      { dates: '27. Jan – 1. Feb', nights: 5, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Großstadt-Mix aus Wolkenkratzern, Tempeln und bunten Märkten.' },
+      { dates: '1.–14. Feb', nights: 13, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: '2 volle Wochen ohne Kofferpacken bei Jurek – inkl. Tết-Stimmung (6.2.) in Hoi An!' },
+      { dates: '14.–15. Feb', nights: 1, city: 'Saigon (Abflug-Nacht)', code: 'SGN', colorKey: 'saigon', vibe: 'Letzte Nacht direkt vor dem Heimflug am 15.2.' }
     ]
   },
   {
     id: 'v3',
     rank: 3,
+    shortLabel: 'Ohne Brunei: Da Nang → KL → Singapur',
     badge: '🥉 Platz 3 · Komfort-Trio (ohne Brunei)',
     badgeClass: 'badge-teal',
     title: 'Entspannt & nur 4 Flüge: Da Nang + Kuala Lumpur + Singapur',
@@ -162,7 +165,7 @@ const VARIANTS = [
       { label: 'Saigon 2N', code: 'SGN' }
     ],
     mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-SIN', 'SIN-SGN'],
-    pitch: 'Falls Brunei kein Muss ist, wird alles spürbar ruhiger: 2 Flüge weniger, längere Aufenthalte und trotzdem Weltstadt-Feeling in KL & Singapur.',
+    pitch: 'Falls Brunei kein Muss ist, wird alles spürbar ruhiger: längere Aufenthalte ohne Hektik und trotzdem Weltstadt-Feeling in KL & Singapur.',
     costTotal: 'ca. 3.100 – 4.100 € (für 2 Pers.)',
     costDetail: 'Asienflüge ca. 240–400 € p.P. + ca. 2.400–3.200 € für Hotels & Essen.',
     jurekOption: 'Jurek hat fast 2 Wochen in Da Nang mit euch und kann problemlos nach KL oder Singapur mitkommen.',
@@ -174,25 +177,26 @@ const VARIANTS = [
     cons: [
       'Brunei fällt bei dieser Variante weg'
     ],
-    timeline: [
-      '17.–18. Jan: Ankunft Saigon (1 Nacht)',
-      '18.–31. Jan: 13 Nächte Da Nang & Hoi An',
-      '31. Jan – 6. Feb: 6 Nächte Kuala Lumpur',
-      '6.–13. Feb: 7 Nächte Singapur (inkl. Neujahrs-Lichter & Feuerwerk)',
-      '13.–15. Feb: 2 Nächte Saigon → Abflug am 15.2.'
+    schedule: [
+      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Nach dem Langstreckenflug eine ruhige Nacht zum Ankommen.' },
+      { dates: '18.–31. Jan', nights: 13, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Fast 2 Wochen Familienzeit, Strandspaziergänge, Hoi An & Tagesausflug nach Hue.' },
+      { dates: '31. Jan – 6. Feb', nights: 6, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Entspannte 6 Nächte für Stadt, Höhlen & vielleicht einen Ausflug nach Malakka.' },
+      { dates: '6.–13. Feb', nights: 7, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Eine volle Woche Weltstadt inkl. Neujahrs-Lichter & entspanntes Sightseeing ohne Hektik.' },
+      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Gemütlicher Ausklang vor dem Abflug nach Deutschland am 15.2.' }
     ]
   },
   {
     id: 'v4',
     rank: 4,
+    shortLabel: 'Brunei zuerst → Singapur → KL → Da Nang',
     badge: '4️⃣ Platz 4 · Direktflug-Geheimtipp',
     badgeClass: 'badge-neutral',
     title: 'Die Brunei-Direkt-Schleife ab Saigon',
     tags: ['all4', 'brunei'],
-    flightsCount: '6 Direktflüge',
+    flightsCount: '5 Direktflüge',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
-      { label: 'Brunei 3N (Direktflug!)', code: 'BWN' },
+      { label: 'Brunei 3N', code: 'BWN' },
       { label: 'Singapur 5N', code: 'SIN' },
       { label: 'Kuala Lumpur 5N', code: 'KUL' },
       { label: 'Da Nang 13N', code: 'DAD', isBase: true },
@@ -201,7 +205,7 @@ const VARIANTS = [
     mapLegs: ['SGN-BWN', 'BWN-SIN', 'SIN-KUL', 'KUL-DAD', 'DAD-SGN'],
     pitch: 'Royal Brunei fliegt ab Saigon direkt nach Brunei! So hakt ihr den speziellsten Stopp gleich zu Beginn in Ruhe ab und steigert euch über Singapur/KL bis zum langen Da-Nang-Finale.',
     costTotal: 'ca. 3.600 – 4.700 € (für 2 Pers.)',
-    costDetail: 'Asienflüge ca. 400–620 € p.P. + ca. 2.500–3.400 € für Hotels & Essen.',
+    costDetail: 'Asienflüge ca. 380–590 € p.P. + ca. 2.500–3.400 € für Hotels & Essen.',
     jurekOption: 'Ihr macht Brunei (+ ggf. Singapur) zu zweit, Jurek stößt ab KL oder wartet entspannt in Da Nang auf euch.',
     pros: [
       'Ruhiger Jetlag-Start in einem extrem friedlichen Land',
@@ -211,26 +215,27 @@ const VARIANTS = [
       'Royal Brunei Direktflug SGN→BWN fliegt nicht täglich (Flugtag prüfen)',
       'Inlandsflug DAD→SGN am Ende rechtzeitig buchen'
     ],
-    timeline: [
-      '17.–18. Jan: Ankunft Saigon (1 Nacht)',
-      '18.–21. Jan: 3 Nächte Brunei (Royal Brunei Direktflug)',
-      '21.–26. Jan: 5 Nächte Singapur',
-      '26.–31. Jan: 5 Nächte Kuala Lumpur',
-      '31. Jan – 13. Feb: 13 Nächte Da Nang / Hoi An mit Jurek',
-      '13.–15. Feb: 2 Nächte Saigon → Heimflug'
+    schedule: [
+      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Kurze Übernachtung nach Ankunft am 17.1.' },
+      { dates: '18.–21. Jan', nights: 3, city: 'Brunei (Royal Brunei direkt)', code: 'BWN', colorKey: 'brunei', vibe: 'Sanfter Jetlag-Start im extrem ruhigen Sultanat – direkt ab Saigon erreichbar!' },
+      { dates: '21.–26. Jan', nights: 5, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Kontrastprogramm pur: grüne Zukunftsgärten, Marina Bay & tolles Essen.' },
+      { dates: '26.–31. Jan', nights: 5, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Skyline, Chinatown & entspanntes Bummeln in Malaysia.' },
+      { dates: '31. Jan – 13. Feb', nights: 13, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Langes Strand- & Familien-Finale bei Jurek (inkl. Tết am 6.2. vor Ort).' },
+      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Sicherer Puffer vor dem Rückflug am 15.2.' }
     ]
   },
   {
     id: 'v5',
     rank: 5,
+    shortLabel: 'Fast 3 Wochen Da Nang + 1 Woche Singapur',
     badge: '5️⃣ Platz 5 · Maximal entspannt',
     badgeClass: 'badge-neutral',
     title: 'Da Nang & Singapur Spezial (ohne KL & Brunei)',
     tags: ['relaxed'],
-    flightsCount: 'Nur 3 kurze Flüge',
+    flightsCount: 'Nur 3 Direktflüge',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
-      { label: 'Da Nang / Hoi An / Hue 19N', code: 'DAD', isBase: true },
+      { label: 'Da Nang / Hoi An 19N', code: 'DAD', isBase: true },
       { label: 'Singapur 7N', code: 'SIN' },
       { label: 'Saigon 2N', code: 'SGN' }
     ],
@@ -247,25 +252,26 @@ const VARIANTS = [
     cons: [
       'Malaysia und Brunei werden diesmal ausgelassen'
     ],
-    timeline: [
-      '17.–18. Jan: Ankunft Saigon (1 Nacht)',
-      '18. Jan – 6. Feb: 19 Nächte Da Nang (inkl. Ausflüge nach Hoi An & Hue)',
-      '6.–13. Feb: 7 Nächte Singapur (Vietnam Airlines fliegt DAD→SIN direkt!)',
-      '13.–15. Feb: 2 Nächte Saigon → Heimflug'
+    schedule: [
+      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen, ausschlafen.' },
+      { dates: '18. Jan – 6. Feb', nights: 19, city: 'Da Nang / Hoi An / Hue', code: 'DAD', colorKey: 'danang', vibe: 'Fast 3 Wochen echtes Daheim-Gefühl bei Jurek mit vielen kleinen Ausflügen ohne Kofferstress.' },
+      { dates: '6.–13. Feb', nights: 7, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direktflug ab Da Nang in eine der spannendsten Städte der Welt – volle 7 Nächte.' },
+      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannte letzte Tage vor dem Heimflug am 15.2.' }
     ]
   },
   {
     id: 'v6',
     rank: 6,
+    shortLabel: 'Alle 4 Ziele + Insel Penang / Langkawi',
     badge: '6️⃣ Platz 6 · Entdecker-Tour',
     badgeClass: 'badge-neutral',
     title: 'Alle 4 Ziele + Bonus-Insel (Penang oder Langkawi)',
     tags: ['all4', 'brunei'],
-    flightsCount: '6–7 Strecken',
+    flightsCount: '6 Strecken (5 Flüge + Zug/Flug)',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
       { label: 'Da Nang 9N', code: 'DAD', isBase: true },
-      { label: 'Kuala Lumpur 4N', code: 'KUL' },
+      { label: 'KL 4N', code: 'KUL' },
       { label: 'Penang 4N', code: 'PEN' },
       { label: 'Singapur 5N', code: 'SIN' },
       { label: 'Brunei 3N', code: 'BWN' },
@@ -283,28 +289,30 @@ const VARIANTS = [
     cons: [
       'Straffes Programm – häufigeres Kofferpacken alle 3–5 Tage'
     ],
-    timeline: [
-      '17.–18. Jan: Saigon (1 Nacht)',
-      '18.–27. Jan: 9 Nächte Da Nang & Hoi An',
-      '27.–31. Jan: 4 Nächte Kuala Lumpur',
-      '31. Jan – 4. Feb: 4 Nächte Penang (oder Langkawi)',
-      '4.–9. Feb: 5 Nächte Singapur',
-      '9.–12. Feb: 3 Nächte Brunei',
-      '12.–15. Feb: 3 Nächte Saigon (inkl. Mekong-Tagesausflug) → Abflug'
+    schedule: [
+      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Erste Nacht nach der Anreise.' },
+      { dates: '18.–27. Jan', nights: 9, city: 'Da Nang & Hoi An', code: 'DAD', colorKey: 'danang', vibe: 'Schöne erste Woche am Strand & in der Altstadt von Hoi An mit Jurek.' },
+      { dates: '27.–31. Jan', nights: 4, city: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Moderne Skyline, Tempel & Streetfood-Entdeckungen.' },
+      { dates: '31. Jan – 4. Feb', nights: 4, city: 'Penang / Langkawi (Bonus)', code: 'PEN', colorKey: 'bonus', vibe: 'Koloniales George Town & berühmtes Essen (oder entspannte Trauminsel Langkawi).' },
+      { dates: '4.–9. Feb', nights: 5, city: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Chinesisches Neujahr & Weltstadt-Flair in Marina Bay.' },
+      { dates: '9.–12. Feb', nights: 3, city: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Goldene Kuppeln, Wasserdorf & Regenwald-Bootstour.' },
+      { dates: '12.–15. Feb', nights: 3, city: 'Saigon (Abschluss)', code: 'SGN', colorKey: 'saigon', vibe: 'Royal Brunei direkt nach Saigon + Zeit für einen Mekong-Ausflug vor dem Heimflug.' }
     ]
   },
   {
     id: 'v7',
     rank: 7,
+    shortLabel: 'Da Nang (Koffer) → Leicht-Trip → Da Nang',
     badge: '7️⃣ Platz 7 · Da Nang als Basis (Handgepäck-Trick)',
     badgeClass: 'badge-neutral',
     title: 'Große Koffer bleiben bei Jurek – leicht weiterreisen!',
     tags: ['relaxed', 'brunei'],
-    flightsCount: '5–6 kurze Flüge (nur Handgepäck)',
+    flightsCount: '5 Direktflüge (nur Handgepäck)',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
       { label: 'Da Nang 8N', code: 'DAD', isBase: true },
-      { label: 'KL + Singapur (+ ggf. Brunei) 11N', code: 'SIN' },
+      { label: 'KL 5N', code: 'KUL' },
+      { label: 'Singapur (+Brunei) 6N', code: 'SIN' },
       { label: 'Da Nang 7N', code: 'DAD', isBase: true },
       { label: 'Saigon 2N', code: 'SGN' }
     ],
@@ -321,12 +329,13 @@ const VARIANTS = [
     cons: [
       'Rückflug Da Nang → Saigon ganz am Ende (nach Tết) wieder früh buchen'
     ],
-    timeline: [
-      '17.–18. Jan: Ankunft Saigon (1 Nacht)',
-      '18.–26. Jan: 8 Nächte Da Nang (große Koffer auspacken!)',
-      '26. Jan – 6. Feb: 11 Nächte nur mit Handgepäck durch KL & Singapur (oder + Brunei)',
-      '6.–13. Feb: 7 Nächte Da Nang (Wäsche waschen & entspannen)',
-      '13.–15. Feb: 2 Nächte Saigon → Heimflug am 15.2.'
+    schedule: [
+      { dates: '17.–18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', code: 'SGN', colorKey: 'saigon', vibe: 'Kurze Erholung nach dem Langstreckenflug.' },
+      { dates: '18.–26. Jan', nights: 8, city: 'Da Nang (Basis 1)', code: 'DAD', colorKey: 'danang', vibe: 'Erstmal ankommen – und alle großen Koffer bleiben bequem bei Jurek!' },
+      { dates: '26.–31. Jan', nights: 5, city: 'Kuala Lumpur (nur Handgepäck)', code: 'KUL', colorKey: 'kl', vibe: 'Federleicht fliegen ohne Gepäckband-Warten – Sightseeing & Shopping.' },
+      { dates: '31. Jan – 6. Feb', nights: 6, city: 'Singapur (+ optional Brunei)', code: 'SIN', colorKey: 'singapur', vibe: 'Entspannte 6 Nächte in Singapur (oder 3N Singapur + 3N Brunei).' },
+      { dates: '6.–13. Feb', nights: 7, city: 'Da Nang (Basis 2)', code: 'DAD', colorKey: 'danang', vibe: 'Zurück zu den großen Koffern: Wäsche waschen, Tết erleben & Kraft tanken.' },
+      { dates: '13.–15. Feb', nights: 2, city: 'Saigon (Puffer)', code: 'SGN', colorKey: 'saigon', vibe: 'Ruhige letzte zwei Nächte vor dem Heimflug am 15.2.' }
     ]
   }
 ];
@@ -350,12 +359,20 @@ const CITY_COSTS = [
   { city: '🇻🇳 Saigon (Kurzstopp)', note: '1–2 Nächte nahe Zentrum/Flughafen', price: '90–140 € / Tag' }
 ];
 
-// Application State
+const TOTAL_NIGHTS = 29;
+
+// Application State (all preferences start empty so nothing is forced!)
 const defaultState = {
-  wishes: {},       // { danang: 'must'|'like'|'skip', ... }
-  votes: {},        // { v1: 'yes'|'maybe'|'no', ... }
-  jurekPref: 'Da Nang + 1–2 Stopps',
-  pacePref: 'Ausgewogen',
+  wishes: {},
+  votes: {},
+  style: {
+    accommodation: [],
+    food: [],
+    pace: '',
+    packing: '',
+    jurek: '',
+    budget: ''
+  },
   comment: '',
   activeFilter: 'all',
   activeMapVariant: 'v1'
@@ -365,11 +382,30 @@ let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...defaultState };
-    return { ...defaultState, ...JSON.parse(raw) };
+    const rawV3 = localStorage.getItem(STORAGE_KEY);
+    if (rawV3) {
+      const parsed = JSON.parse(rawV3);
+      return {
+        ...defaultState,
+        ...parsed,
+        style: { ...defaultState.style, ...(parsed.style || {}) }
+      };
+    }
+    const rawLegacy = localStorage.getItem('asien_reise_2027_v2') || localStorage.getItem('asien_reise_2027_v1');
+    if (rawLegacy) {
+      const parsed = JSON.parse(rawLegacy);
+      return {
+        ...defaultState,
+        wishes: parsed.wishes || {},
+        votes: parsed.votes || {},
+        comment: parsed.comment || '',
+        activeFilter: parsed.activeFilter || 'all',
+        activeMapVariant: parsed.activeMapVariant || 'v1'
+      };
+    }
+    return { ...defaultState, style: { ...defaultState.style } };
   } catch (e) {
-    return { ...defaultState };
+    return { ...defaultState, style: { ...defaultState.style } };
   }
 }
 
@@ -377,7 +413,7 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
-    // Ignore private browsing quota errors
+    // Ignore storage quota issues
   }
 }
 
@@ -388,6 +424,45 @@ function showToast(msg) {
   el.classList.add('show');
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// Render 29-Day Timeline Overview Comparison
+function renderTimelineOverview() {
+  const listEl = document.getElementById('timeline-overview-list');
+  if (!listEl) return;
+
+  const voteIcons = { yes: '😍', maybe: '🤔', no: '👎' };
+
+  listEl.innerHTML = VARIANTS.map((v) => {
+    const vote = state.votes[v.id];
+    const voteBadge = vote ? `<span class="overview-vote-pill">${voteIcons[vote]}</span>` : '';
+
+    const segmentsHtml = v.schedule.map((seg) => {
+      const pct = ((seg.nights / TOTAL_NIGHTS) * 100).toFixed(2);
+      const showLabel = seg.nights >= 3 ? `${seg.code} ${seg.nights}N` : (seg.nights >= 2 ? `${seg.nights}N` : '');
+      return `
+        <div class="gantt-seg seg-${seg.colorKey}"
+             style="width: ${pct}%;"
+             title="${seg.dates}: ${seg.city} (${seg.nights} Nächte)">
+          <span>${showLabel}</span>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <button type="button" class="overview-row ${v.rank <= 3 ? 'is-top-row' : ''}" data-jump-variant="${v.id}">
+        <div class="overview-row-meta">
+          <span class="overview-rank">Platz ${v.rank}</span>
+          <span class="overview-title">${v.shortLabel}</span>
+          ${voteBadge}
+        </div>
+        <div class="gantt-bar-wrap">
+          <div class="gantt-bar">${segmentsHtml}</div>
+          <span class="tet-marker-line" aria-hidden="true"></span>
+        </div>
+      </button>
+    `;
+  }).join('');
 }
 
 // Render Destination Wish-Picker
@@ -430,7 +505,6 @@ function renderMap(variantId) {
     return `<span class="map-leg-chip">${leg.replace('-', ' → ')}${info ? ' (' + info.duration + ')' : ''}</span>`;
   }).join('');
 
-  // Collect used cities in this variant
   const usedCities = new Set();
   variant.mapLegs.forEach((leg) => {
     const [from, to] = leg.split('-');
@@ -438,7 +512,6 @@ function renderMap(variantId) {
     usedCities.add(to);
   });
 
-  // Build curved SVG flight arcs
   let arcsHtml = '';
   variant.mapLegs.forEach((leg, idx) => {
     const [fromCode, toCode] = leg.split('-');
@@ -449,13 +522,11 @@ function renderMap(variantId) {
     const dx = c2.x - c1.x;
     const dy = c2.y - c1.y;
     const dist = Math.hypot(dx, dy) || 1;
-    // Slight perpendicular curve offset so round-trips don't overlap identically
     const curveSign = idx % 2 === 0 ? 1 : -1;
     const offset = Math.min(48, dist * 0.22) * curveSign;
     const mx = (c1.x + c2.x) / 2 - (dy / dist) * offset;
     const my = (c1.y + c2.y) / 2 + (dx / dist) * offset;
 
-    // Quadratic bezier midpoint at t=0.5 for label placement
     const lx = 0.25 * c1.x + 0.5 * mx + 0.25 * c2.x;
     const ly = 0.25 * c1.y + 0.5 * my + 0.25 * c2.y;
     const info = FLIGHT_LEGS[leg];
@@ -480,7 +551,6 @@ function renderMap(variantId) {
   });
   arcsLayer.innerHTML = arcsHtml;
 
-  // Build City Pins
   let citiesHtml = '';
   Object.values(CITIES).forEach((city) => {
     const isActive = usedCities.has(city.code);
@@ -488,7 +558,6 @@ function renderMap(variantId) {
     const fill = city.isBase ? '#0F5C5C' : (isActive ? '#E06D53' : '#94A3B8');
     const opacity = isActive ? '1' : '0.45';
 
-    // Label placement offsets to avoid overlap around Malay peninsula
     let labelDx = 14;
     let labelDy = -2;
     let anchor = 'start';
@@ -516,21 +585,53 @@ function renderMap(variantId) {
   citiesLayer.innerHTML = citiesHtml;
 }
 
-// Render Variant Cards
+// Render Variant Cards (Timeline First!)
 function renderVariants() {
   const grid = document.getElementById('variants-grid');
   const filter = state.activeFilter || 'all';
-  const filtered = VARIANTS.filter((v) => filter === 'all' || v.tags.includes(filter));
+  const filtered = VARIANTS.filter((v) => {
+    if (filter === 'all') return true;
+    if (filter === 'favorites') {
+      const vote = state.votes[v.id];
+      return vote === 'yes' || vote === 'maybe';
+    }
+    return v.tags.includes(filter);
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-filter-state">
+        <p><strong>Noch keine Favoriten markiert!</strong></p>
+        <p>Tippt bei den Routen einfach auf „😍 Ja, cool!“ oder „🤔 Vielleicht“, dann erscheinen sie hier gesammelt.</p>
+        <button type="button" class="btn btn-primary" id="show-all-from-empty">Alle 7 Routen wieder anzeigen</button>
+      </div>
+    `;
+    return;
+  }
 
   grid.innerHTML = filtered.map((v) => {
     const vote = state.votes[v.id] || '';
     const cardVoteClass = vote === 'yes' ? 'voted-yes' : (vote === 'maybe' ? 'voted-maybe' : (vote === 'no' ? 'voted-no' : ''));
     const topClass = v.rank <= 3 ? 'is-top' : '';
 
-    const routeHtml = v.routeChips.map((chip, idx) => {
-      const arrow = idx < v.routeChips.length - 1 ? '<span class="route-arrow">→</span>' : '';
-      return `<span class="route-chip ${chip.isBase ? 'is-danang' : ''}">${chip.label}</span>${arrow}`;
+    const miniGanttHtml = v.schedule.map((seg) => {
+      const pct = ((seg.nights / TOTAL_NIGHTS) * 100).toFixed(2);
+      const label = seg.nights >= 4 ? `${seg.code} ${seg.nights}N` : (seg.nights >= 2 ? `${seg.nights}N` : '');
+      return `<div class="gantt-seg seg-${seg.colorKey}" style="width: ${pct}%;" title="${seg.dates}: ${seg.city}"><span>${label}</span></div>`;
     }).join('');
+
+    const timelineStepsHtml = v.schedule.map((step) => `
+      <li class="timeline-step">
+        <span class="timeline-dot seg-${step.colorKey}" aria-hidden="true"></span>
+        <div class="timeline-step-body">
+          <div class="timeline-step-head">
+            <span class="timeline-date-badge">${step.dates} · ${step.nights}N</span>
+            <strong class="timeline-city-name">${step.city}</strong>
+          </div>
+          <p class="timeline-vibe">${step.vibe}</p>
+        </div>
+      </li>
+    `).join('');
 
     return `
       <article class="variant-card ${topClass} ${cardVoteClass}" id="card-${v.id}">
@@ -541,8 +642,25 @@ function renderVariants() {
 
         <h3 class="variant-title">${v.title}</h3>
 
-        <div class="route-flow" aria-label="Reiseroute">
-          ${routeHtml}
+        <!-- Proportional 29-Day Mini Bar -->
+        <div class="mini-gantt-wrapper" aria-label="Zeitliche Aufteilung der 29 Nächte">
+          <div class="mini-gantt-labels">
+            <span>17. Jan</span>
+            <span class="mini-tet-tag">🏮 6.2. Tết</span>
+            <span>15. Feb</span>
+          </div>
+          <div class="gantt-bar-wrap">
+            <div class="gantt-bar mini-bar">${miniGanttHtml}</div>
+            <span class="tet-marker-line" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Always-visible Grober Zeitplan -->
+        <div class="card-timeline">
+          <div class="card-timeline-title">📅 Grober Zeitplan (17.01. – 15.02.)</div>
+          <ol class="card-timeline-list">
+            ${timelineStepsHtml}
+          </ol>
         </div>
 
         <p class="variant-pitch">${v.pitch}</p>
@@ -557,29 +675,21 @@ function renderVariants() {
           </div>
         </div>
 
-        <div class="pros-cons">
-          <ul class="pros-list">
-            ${v.pros.map((p) => `<li>${p}</li>`).join('')}
-          </ul>
-          <ul class="cons-list">
-            ${v.cons.map((c) => `<li>${c}</li>`).join('')}
-          </ul>
-        </div>
-
         <div class="card-utility-row">
           <button type="button" class="btn-utility btn-show-map" data-variant="${v.id}">
             🗺️ Auf Karte zeigen
           </button>
-          <button type="button" class="btn-utility btn-toggle-timeline" data-variant="${v.id}" aria-expanded="false">
-            📅 Grober Zeitplan ↓
-          </button>
-        </div>
-
-        <div class="timeline-drawer" id="timeline-${v.id}" hidden>
-          <strong>Ungefährer Ablauf (17.01. – 15.02.2027):</strong>
-          <ul class="timeline-list">
-            ${v.timeline.map((step) => `<li>${step}</li>`).join('')}
-          </ul>
+          <details class="details-drawer">
+            <summary class="btn-utility details-summary">✅ Vorteile &amp; Hinweise</summary>
+            <div class="details-content">
+              <ul class="pros-list">
+                ${v.pros.map((p) => `<li>${p}</li>`).join('')}
+              </ul>
+              <ul class="cons-list">
+                ${v.cons.map((c) => `<li>${c}</li>`).join('')}
+              </ul>
+            </div>
+          </details>
         </div>
 
         <div class="vote-row" role="group" aria-label="Bewertung für ${v.title}">
@@ -624,11 +734,19 @@ function renderCheatSheet() {
 
 // Render Preferences & Update Summary + Sticky Bar
 function renderPreferencesAndSummary() {
-  document.querySelectorAll('.pill-toggle[data-pref="jurek"]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.value === state.jurekPref);
-  });
-  document.querySelectorAll('.pill-toggle[data-pref="pace"]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.value === state.pacePref);
+  // Sync optional style pills
+  document.querySelectorAll('.style-pill-group').forEach((group) => {
+    const key = group.dataset.styleKey;
+    const isMulti = group.dataset.multi === 'true';
+    const current = state.style[key];
+    group.querySelectorAll('.style-pill').forEach((btn) => {
+      const val = btn.dataset.value;
+      const active = isMulti
+        ? Array.isArray(current) && current.includes(val)
+        : current === val;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
   });
 
   const commentEl = document.getElementById('parent-comment');
@@ -637,15 +755,34 @@ function renderPreferencesAndSummary() {
   }
 
   const votedCount = Object.keys(state.votes).length;
+  const wishCount = Object.keys(state.wishes).length;
+  const styleCount = ['accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
+    const val = state.style[key];
+    if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
+    return acc + (val ? 1 : 0);
+  }, 0);
+  const extraCount = wishCount + styleCount;
+
   const yesVariants = VARIANTS.filter((v) => state.votes[v.id] === 'yes');
   const maybeVariants = VARIANTS.filter((v) => state.votes[v.id] === 'maybe');
   const noVariants = VARIANTS.filter((v) => state.votes[v.id] === 'no');
 
-  document.getElementById('vote-counter-inline').textContent = `${votedCount} von ${VARIANTS.length} Routen bewertet`;
-  document.getElementById('sticky-count-text').textContent = `${votedCount} von ${VARIANTS.length} bewertet`;
-  document.getElementById('sticky-likes-text').textContent = yesVariants.length > 0
-    ? `Favoriten: ${yesVariants.map((v) => 'Platz ' + v.rank).join(', ')}`
-    : 'Noch keine Favoriten gewählt';
+  document.getElementById('vote-counter-inline').textContent =
+    `${votedCount} von ${VARIANTS.length} Routen · ${extraCount} weitere Angaben`;
+
+  const totalPicks = votedCount + extraCount + (state.comment && state.comment.trim() ? 1 : 0);
+  document.getElementById('sticky-count-text').textContent = totalPicks > 0
+    ? `${totalPicks} Angaben gewählt (alles freiwillig)`
+    : 'Noch nichts angetippt · alles freiwillig';
+
+  if (yesVariants.length > 0) {
+    document.getElementById('sticky-likes-text').textContent =
+      `Favoriten: ${yesVariants.map((v) => 'Platz ' + v.rank).join(', ')}`;
+  } else if (totalPicks > 0) {
+    document.getElementById('sticky-likes-text').textContent = 'Bereit zum Abschicken an Jurek';
+  } else {
+    document.getElementById('sticky-likes-text').textContent = 'Einfach spontan antippen, was passt';
+  }
 
   const summary = buildWhatsAppMessage(yesVariants, maybeVariants, noVariants);
   document.getElementById('whatsapp-preview-text').textContent = summary;
@@ -663,9 +800,11 @@ function buildWhatsAppMessage(yesVariants, maybeVariants, noVariants) {
     ''
   ];
 
-  // Destination wishes
+  let hasAnyContent = false;
+
   const pickedWishes = DESTINATIONS.filter((d) => state.wishes[d.id]);
   if (pickedWishes.length > 0) {
+    hasAnyContent = true;
     lines.push('*Unsere Ziele:*');
     pickedWishes.forEach((d) => {
       lines.push(`• ${d.name}: ${wishMap[state.wishes[d.id]]}`);
@@ -673,43 +812,95 @@ function buildWhatsAppMessage(yesVariants, maybeVariants, noVariants) {
     lines.push('');
   }
 
-  // Variant votes
   if (yesVariants.length > 0) {
-    lines.push('*😍 Das finden wir richtig cool:*');
+    hasAnyContent = true;
+    lines.push('*😍 Diese Zeitpläne finden wir richtig cool:*');
     yesVariants.forEach((v) => lines.push(`• Platz ${v.rank}: ${v.title}`));
     lines.push('');
   }
 
   if (maybeVariants.length > 0) {
+    hasAnyContent = true;
     lines.push('*🤔 Vielleicht / kommt drauf an:*');
     maybeVariants.forEach((v) => lines.push(`• Platz ${v.rank}: ${v.title}`));
     lines.push('');
   }
 
   if (noVariants.length > 0) {
+    hasAnyContent = true;
     lines.push('*👎 Eher nicht:*');
     noVariants.forEach((v) => lines.push(`• Platz ${v.rank}: ${v.title}`));
     lines.push('');
   }
 
-  if (yesVariants.length === 0 && maybeVariants.length === 0 && noVariants.length === 0) {
-    lines.push('_(Noch keine Route direkt angeklickt – wir wollen erstmal kurz quatschen!)_');
+  const styleLabels = [
+    { key: 'accommodation', label: 'Unterkunft' },
+    { key: 'food', label: 'Essen' },
+    { key: 'pace', label: 'Tempo' },
+    { key: 'packing', label: 'Flüge & Koffer' },
+    { key: 'jurek', label: 'Jurek dabei' },
+    { key: 'budget', label: 'Budget-Gefühl' }
+  ];
+
+  const answeredStyles = [];
+  styleLabels.forEach(({ key, label }) => {
+    const val = state.style[key];
+    if (Array.isArray(val) && val.length > 0) {
+      answeredStyles.push(`• ${label}: ${val.join(', ')}`);
+    } else if (typeof val === 'string' && val) {
+      answeredStyles.push(`• ${label}: ${val}`);
+    }
+  });
+
+  if (answeredStyles.length > 0) {
+    hasAnyContent = true;
+    lines.push('*✨ Unser Reisestil:*');
+    answeredStyles.forEach((l) => lines.push(l));
     lines.push('');
   }
-
-  lines.push(`*👋 Jurek soll mit:* ${state.jurekPref}`);
-  lines.push(`*⚖️ Reisetempo:* ${state.pacePref}`);
 
   if (state.comment && state.comment.trim()) {
-    lines.push('');
+    hasAnyContent = true;
     lines.push(`*💬 Notiz:* ${state.comment.trim()}`);
+    lines.push('');
   }
 
-  return lines.join('\n');
+  if (!hasAnyContent) {
+    lines.push('_(Wir haben erstmal nur reingeschaut und quatschen am besten kurz zusammen!)_');
+  }
+
+  return lines.join('\n').trim();
+}
+
+function jumpToVariantCard(variantId) {
+  if (state.activeFilter !== 'all') {
+    state.activeFilter = 'all';
+    document.querySelectorAll('.filter-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.filter === 'all');
+    });
+    renderVariants();
+  }
+  renderMap(variantId);
+  saveState();
+
+  const card = document.getElementById(`card-${variantId}`);
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    card.classList.remove('card-highlight-pulse');
+    void card.offsetWidth;
+    card.classList.add('card-highlight-pulse');
+  }
 }
 
 // Event Listeners
 function setupEventListeners() {
+  // Timeline overview row clicks
+  document.getElementById('timeline-overview-list').addEventListener('click', (e) => {
+    const row = e.target.closest('.overview-row');
+    if (!row) return;
+    jumpToVariantCard(row.dataset.jumpVariant);
+  });
+
   // Destination wishes
   document.getElementById('destination-grid').addEventListener('click', (e) => {
     const btn = e.target.closest('.wish-btn');
@@ -732,8 +923,16 @@ function setupEventListeners() {
     renderVariants();
   });
 
-  // Variant card actions (vote, map preview, timeline toggle)
+  // Variant card actions (vote, map preview, empty state reset)
   document.getElementById('variants-grid').addEventListener('click', (e) => {
+    if (e.target.id === 'show-all-from-empty') {
+      state.activeFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+      saveState();
+      renderVariants();
+      return;
+    }
+
     const voteBtn = e.target.closest('.vote-btn');
     if (voteBtn) {
       const { variant, vote } = voteBtn.dataset;
@@ -743,6 +942,7 @@ function setupEventListeners() {
         state.votes[variant] = vote;
       }
       saveState();
+      renderTimelineOverview();
       renderVariants();
       renderPreferencesAndSummary();
       return;
@@ -755,34 +955,31 @@ function setupEventListeners() {
       saveState();
       document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
       showToast('Route auf der Karte aktualisiert 🗺️');
-      return;
-    }
-
-    const timelineBtn = e.target.closest('.btn-toggle-timeline');
-    if (timelineBtn) {
-      const variantId = timelineBtn.dataset.variant;
-      const drawer = document.getElementById(`timeline-${variantId}`);
-      if (!drawer) return;
-      const isHidden = drawer.hasAttribute('hidden');
-      if (isHidden) {
-        drawer.removeAttribute('hidden');
-        timelineBtn.setAttribute('aria-expanded', 'true');
-        timelineBtn.textContent = '📅 Zeitplan schließen ↑';
-      } else {
-        drawer.setAttribute('hidden', '');
-        timelineBtn.setAttribute('aria-expanded', 'false');
-        timelineBtn.textContent = '📅 Grober Zeitplan ↓';
-      }
     }
   });
 
-  // Preference pills
-  document.getElementById('send-section').addEventListener('click', (e) => {
-    const pill = e.target.closest('.pill-toggle');
+  // Optional Reisestil pills (multi-select & single-select toggleable)
+  document.getElementById('style-section').addEventListener('click', (e) => {
+    const pill = e.target.closest('.style-pill');
     if (!pill) return;
-    const { pref, value } = pill.dataset;
-    if (pref === 'jurek') state.jurekPref = value;
-    if (pref === 'pace') state.pacePref = value;
+    const group = pill.closest('.style-pill-group');
+    if (!group) return;
+    const key = group.dataset.styleKey;
+    const isMulti = group.dataset.multi === 'true';
+    const val = pill.dataset.value;
+
+    if (isMulti) {
+      const list = Array.isArray(state.style[key]) ? [...state.style[key]] : [];
+      const idx = list.indexOf(val);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.push(val);
+      }
+      state.style[key] = list;
+    } else {
+      state.style[key] = state.style[key] === val ? '' : val;
+    }
     saveState();
     renderPreferencesAndSummary();
   });
@@ -808,7 +1005,6 @@ function setupEventListeners() {
       await navigator.clipboard.writeText(text);
       showToast('Text kopiert! Einfach in WhatsApp einfügen 📋');
     } catch (err) {
-      // Fallback
       const tmp = document.createElement('textarea');
       tmp.value = text;
       document.body.appendChild(tmp);
@@ -821,8 +1017,15 @@ function setupEventListeners() {
 
   // Reset button
   document.getElementById('reset-all-btn').addEventListener('click', () => {
-    state = { ...defaultState, wishes: {}, votes: {} };
+    state = {
+      ...defaultState,
+      wishes: {},
+      votes: {},
+      style: { ...defaultState.style, accommodation: [], food: [] }
+    };
     saveState();
+    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+    renderTimelineOverview();
     renderDestinations();
     renderMap(state.activeMapVariant);
     renderVariants();
@@ -833,11 +1036,11 @@ function setupEventListeners() {
 
 // Init
 document.addEventListener('DOMContentLoaded', () => {
-  // Restore active filter button state
   document.querySelectorAll('.filter-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.filter === state.activeFilter);
   });
 
+  renderTimelineOverview();
   renderDestinations();
   renderMap(state.activeMapVariant || 'v1');
   renderVariants();
