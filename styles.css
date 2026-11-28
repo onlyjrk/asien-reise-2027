@@ -1091,6 +1091,19 @@ h1, h2, h3 {
   gap: 12px;
 }
 
+.style-card-featured {
+  grid-column: 1 / -1;
+  background: #F4FAF9;
+  border: 2px solid #9ECAC6;
+}
+
+.style-card-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
 .style-card-head {
   display: flex;
   flex-wrap: wrap;

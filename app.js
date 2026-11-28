@@ -413,6 +413,7 @@ const defaultState = {
   wishes: {},
   votes: {},
   style: {
+    danangStay: '',
     accommodation: [],
     food: [],
     pace: '',
@@ -812,7 +813,7 @@ function renderPreferencesAndSummary() {
 
   const votedCount = Object.keys(state.votes).length;
   const wishCount = Object.keys(state.wishes).length;
-  const styleCount = ['accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
+  const styleCount = ['danangStay', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
     const val = state.style[key];
     if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
     return acc + (val ? 1 : 0);
@@ -890,7 +891,8 @@ function buildWhatsAppMessage(yesVariants, maybeVariants, noVariants) {
   }
 
   const styleLabels = [
-    { key: 'accommodation', label: 'Unterkunft' },
+    { key: 'danangStay', label: 'Da Nang (Wohnen & Essen)' },
+    { key: 'accommodation', label: 'Unterkunft unterwegs' },
     { key: 'food', label: 'Essen' },
     { key: 'pace', label: 'Tempo' },
     { key: 'packing', label: 'Flüge & Koffer' },
