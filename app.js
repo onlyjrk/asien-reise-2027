@@ -4,6 +4,7 @@ const DB_ROOT_URL = 'https://project-59534210-07c5-48a0-938-default-rtdb.europe-
 const STORAGE_KEY = PERSON_KEY === 'mutti' ? 'asien_reise_2027_v4' : `asien_reise_2027_v4_${PERSON_KEY}`;
 const TRACKER_DB_URL = PERSON_KEY === 'mutti' ? DB_ROOT_URL : `${DB_ROOT_URL}/persons/${PERSON_KEY}`;
 const IS_PREVIEW = typeof window !== 'undefined' && window.location && new URLSearchParams(window.location.search).get('preview') === '1';
+const IS_BOT = (typeof navigator !== 'undefined' && Boolean(navigator.webdriver)) || (typeof window !== 'undefined' && window.innerHeight > 3000);
 const SESSION_ID = `sess_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 
 const DESTINATIONS = [
@@ -420,6 +421,7 @@ const defaultState = {
   votes: {},
   style: {
     danangStay: '',
+    hotelMeals: '',
     accommodation: [],
     food: [],
     pace: '',
@@ -430,7 +432,7 @@ const defaultState = {
   comment: '',
   confirmedAt: '',
   resetEpochSeen: 0,
-  activeFilter: 'all',
+  activeFilter: 'top',
   activeMapVariant: 'v0'
 };
 
@@ -492,7 +494,7 @@ function setSyncStatus(label) {
 }
 
 async function trackEvent(type, payload = {}) {
-  if (IS_PREVIEW || typeof fetch !== 'function') return;
+  if (IS_PREVIEW || IS_BOT || typeof fetch !== 'function') return;
   try {
     const body = {
       type,
@@ -514,7 +516,7 @@ async function trackEvent(type, payload = {}) {
 }
 
 async function patchCloud(subpath, payload) {
-  if (IS_PREVIEW || typeof fetch !== 'function') return;
+  if (IS_PREVIEW || IS_BOT || typeof fetch !== 'function') return;
   setSyncStatus('Speichere…');
   try {
     const path = subpath ? `/current/${subpath}.json` : '/current.json';
@@ -555,7 +557,7 @@ async function patchCloud(subpath, payload) {
 }
 
 async function replaceCloudOnReset() {
-  if (IS_PREVIEW || typeof fetch !== 'function') return;
+  if (IS_PREVIEW || IS_BOT || typeof fetch !== 'function') return;
   setSyncStatus('Speichere…');
   try {
     const snapshot = {
@@ -586,7 +588,7 @@ async function replaceCloudOnReset() {
 }
 
 async function hydrateFromCloudAndTrackOpen() {
-  if (IS_PREVIEW) return;
+  if (IS_PREVIEW || IS_BOT) return;
   try {
     const [metaRes, curRes] = await Promise.all([
       fetch(`${TRACKER_DB_URL}/meta.json`),
@@ -715,6 +717,7 @@ function renderTimelineOverview() {
         <div class="overview-stops">
           ${mainStopsHtml}
           ${saigonChipHtml}
+          <span class="overview-tap-hint">Antippen →</span>
         </div>
       </button>
     `;
@@ -844,7 +847,7 @@ function renderMap(variantId) {
 // Render Variant Cards (Timeline First!)
 function renderVariants() {
   const grid = document.getElementById('variants-grid');
-  const filter = state.activeFilter || 'all';
+  const filter = state.activeFilter || 'top';
   const filtered = VARIANTS.filter((v) => {
     if (filter === 'all') return true;
     if (filter === 'favorites') {
@@ -865,7 +868,7 @@ function renderVariants() {
     return;
   }
 
-  grid.innerHTML = filtered.map((v) => {
+  const cardsHtml = filtered.map((v) => {
     const vote = state.votes[v.id] || '';
     const cardVoteClass = vote === 'yes' ? 'voted-yes' : (vote === 'maybe' ? 'voted-maybe' : (vote === 'no' ? 'voted-no' : ''));
     const topClass = v.rank <= 3 ? 'is-top' : '';
@@ -934,6 +937,7 @@ function renderVariants() {
           </details>
         </div>
 
+        <div class="vote-prompt">👆 Gefällt euch diese Route? Einfach antippen:</div>
         <div class="vote-row" role="group" aria-label="Bewertung für ${v.title}">
           <button type="button" class="vote-btn ${vote === 'yes' ? 'active-yes' : ''}" data-variant="${v.id}" data-vote="yes">
             😍 Ja, cool!
@@ -948,6 +952,11 @@ function renderVariants() {
       </article>
     `;
   }).join('');
+
+  const showMoreHtml = filter === 'top'
+    ? `<div class="show-more-wrap"><button type="button" class="btn btn-outline btn-show-all-variants" id="btn-show-all-variants">➕ Alle 5 weiteren Routen-Ideen anzeigen (Platz 4–8)</button></div>`
+    : '';
+  grid.innerHTML = cardsHtml + showMoreHtml;
 }
 
 // Render Cheat Sheet Tables
@@ -977,7 +986,7 @@ function renderCheatSheet() {
 function countTotalPicks() {
   const votedCount = Object.keys(state.votes).length;
   const wishCount = Object.keys(state.wishes).length;
-  const styleCount = ['danangStay', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
+  const styleCount = ['danangStay', 'hotelMeals', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
     const val = state.style[key];
     if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
     return acc + (val ? 1 : 0);
@@ -1009,7 +1018,7 @@ function renderPreferencesAndSummary() {
 
   const votedCount = Object.keys(state.votes).length;
   const wishCount = Object.keys(state.wishes).length;
-  const styleCount = ['danangStay', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
+  const styleCount = ['danangStay', 'hotelMeals', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
     const val = state.style[key];
     if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
     return acc + (val ? 1 : 0);
@@ -1089,6 +1098,7 @@ function buildCleanSummaryHtml(yesVariants, maybeVariants, noVariants) {
 
   const styleLabels = [
     { key: 'danangStay', label: 'Da Nang (Wohnen & Essen)' },
+    { key: 'hotelMeals', label: 'Hotel-Verpflegung' },
     { key: 'accommodation', label: 'Unterkunft unterwegs' },
     { key: 'food', label: 'Essen' },
     { key: 'pace', label: 'Tempo' },
@@ -1157,7 +1167,7 @@ function flushCommentTracking() {
 }
 
 function setupSectionObservers() {
-  if (IS_PREVIEW || typeof IntersectionObserver === 'undefined') return;
+  if (IS_PREVIEW || IS_BOT || typeof IntersectionObserver === 'undefined') return;
   const seen = new Set();
   const sections = [
     { selector: '.hero', name: 'Hero (Start)' },
@@ -1242,7 +1252,7 @@ function setupEventListeners() {
   // Variant card actions (vote, map preview, empty state reset, details toggle)
   const variantsGrid = document.getElementById('variants-grid');
   variantsGrid.addEventListener('click', (e) => {
-    if (e.target.id === 'show-all-from-empty') {
+    if (e.target.id === 'show-all-from-empty' || e.target.id === 'btn-show-all-variants') {
       state.activeFilter = 'all';
       document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
       saveState();
