@@ -205,7 +205,7 @@ const VARIANTS = [
     badge: '4️⃣ Platz 4 · Komfort-Trio (ohne Brunei)',
     badgeClass: 'badge-neutral',
     title: 'Entspannt & nur 4 Flüge: Da Nang + Kuala Lumpur + Singapur',
-    tags: ['top', 'relaxed'],
+    tags: ['relaxed'],
     flightsCount: 'Nur 4 Direktflüge',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
