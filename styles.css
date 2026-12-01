@@ -290,6 +290,11 @@ h1, h2, h3 {
   border-color: #F0D28C;
 }
 
+.info-status-update {
+  background: #F0FDF4;
+  border: 1.5px solid #86EFAC;
+}
+
 .info-saigon {
   background: #F4F6FA;
   border-color: #CBD5E1;

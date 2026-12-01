@@ -97,7 +97,7 @@ const VARIANTS = [
     mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-BWN', 'BWN-SIN', 'SIN-SGN'],
     pitch: 'Jureks persönlicher Lieblingsvorschlag: Erst eine entspannte Woche in Da Nang ankommen, dann fliegt Jurek eine volle Woche mit euch nach Kuala Lumpur. Danach fliegt Jurek wieder heim – und ihr habt fast 2 Wochen komplett freie Hand für Brunei, Singapur (oder eine Insel)!',
     costTotal: 'ca. 3.500 – 4.500 € (für 2 Pers.)',
-    costDetail: 'Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.400 € für Hotels & Essen (KL ist sehr bezahlbar!).',
+    costDetail: 'Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.400 € für Hotels & Essen (KL ist sehr bezahlbar!). Spar-Tipp: Mit 4 statt 7 Nächten Singapur auch nahe an 3.000 € machbar.',
     jurekOption: 'Genau 2 gemeinsame Wochen: erst 8 Tage Da Nang, dann 7 Tage zusammen in Kuala Lumpur – danach fliegt Jurek am 2.2. entspannt nach Da Nang zurück (noch vor Tết!).',
     pros: [
       'Zwei volle gemeinsame Wochen (Da Nang + KL) ohne Stress',
@@ -117,11 +117,49 @@ const VARIANTS = [
     ]
   },
   {
-    id: 'v1',
+    id: 'v_budget',
     rank: 2,
+    shortLabel: '💚 Unter 3.000 €: Da Nang + 1 Wo. KL (mit Jurek) + Singapur kompakt',
+    flightsShort: '4 Flüge',
+    badge: '💚 Platz 2 · Budget-Sieger unter 3.000 €',
+    badgeClass: 'badge-teal',
+    title: 'Preis-Leistungs-Sieger unter 3.000 €: Hotels mit Frühstück + 1 Woche KL mit Jurek!',
+    tags: ['top', 'relaxed'],
+    flightsCount: 'Nur 4 Direktflüge',
+    routeChips: [
+      { label: 'Saigon 1N', code: 'SGN' },
+      { label: 'Da Nang 15N', code: 'DAD', isBase: true },
+      { label: 'KL 7N (mit Jurek)', code: 'KUL' },
+      { label: 'Singapur 4N', code: 'SIN' },
+      { label: 'Saigon 2N', code: 'SGN' }
+    ],
+    mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-SIN', 'SIN-SGN'],
+    pitch: 'Speziell auf euren Wunsch (schöne Hotels mit Frühstück & unter 3.000 € für beide!) zugeschnitten: Viel günstige Zeit in Da Nang & KL, plus 4 knackige Tage für alle Singapur-Highlights – spart ca. 800 € gegenüber 7 Nächten Singapur!',
+    costTotal: 'ca. 2.500 – 2.950 € (für 2 Pers.)',
+    costDetail: '4 günstige Flüge ca. 210–320 € p.P. + ca. 2.050–2.350 € für schöne 3★/4★ Hotels mit Frühstück & Essen.',
+    jurekOption: 'Perfekt entspannt: 2 Wochen gemeinsam in Da Nang + 1 Woche zusammen in Kuala Lumpur – danach genießt ihr 4 Tage Singapur ganz entspannt zu zweit.',
+    pros: [
+      'Bleibt realistisch unter 3.000 € für 2 Personen (inkl. schöne Hotels mit Frühstück!)',
+      'Nur 4 kurze Flüge (KL → Singapur dauert nur 1 Std. oder per Luxusbus)',
+      'Eine volle gemeinsame Woche mit Jurek in Kuala Lumpur'
+    ],
+    cons: [
+      'Brunei fällt für das Budget-Ziel weg; Singapur ist kompakt (4 Nächte reichen aber super für alle Highlights!)'
+    ],
+    schedule: [
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & erste Nacht ausschlafen.' },
+      { dates: '18. Jan – 2. Feb', nights: 15, city: 'Da Nang & Hoi An (Hotel mit Frühstück)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: '2 volle Wochen schönes Strandhotel mit Frühstück bei Jurek – günstig & entspannt vor Tết!' },
+      { dates: '2. – 9. Feb', nights: 7, city: 'Kuala Lumpur (1 Woche mit Jurek!)', shortCity: 'KL (mit Jurek)', code: 'KUL', colorKey: 'kl', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Top 4★ Hotel mit Frühstück & Pool zum kleinen Preis – gemeinsam KL & Neujahrs-Lichter erleben!' },
+      { dates: '9. – 13. Feb', nights: 4, city: 'Singapur kompakt (alle Highlights)', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: '4 knackige Nächte für Marina Bay, Gardens by the Bay & Chinatown – spart ~800 € gegenüber 7 Nächten!' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
+    ]
+  },
+  {
+    id: 'v1',
+    rank: 3,
     shortLabel: 'Länger Da Nang → KL → Brunei → Singapur',
     flightsShort: '5 Flüge',
-    badge: '🥈 Platz 2 · Am cleversten (länger Da Nang)',
+    badge: '🥉 Platz 3 · Am cleversten (mit Brunei)',
     badgeClass: 'badge-teal',
     title: 'Erst länger bei Jurek ankommen, dann die große Rundreise',
     tags: ['top', 'all4', 'brunei'],
@@ -158,13 +196,13 @@ const VARIANTS = [
   },
   {
     id: 'v2',
-    rank: 3,
+    rank: 4,
     shortLabel: 'Ab SGN: Singapur → Brunei → KL → Da Nang',
     flightsShort: '5 Flüge',
-    badge: '🥉 Platz 3 · Sofort gemeinsam starten',
-    badgeClass: 'badge-teal',
+    badge: '4️⃣ Platz 4 · Sofort gemeinsam starten',
+    badgeClass: 'badge-neutral',
     title: 'Jurek holt euch in Saigon ab → Erst Rundreise, Finale in Da Nang',
-    tags: ['top', 'all4', 'brunei'],
+    tags: ['all4', 'brunei'],
     flightsCount: '5 Direktflüge',
     routeChips: [
       { label: 'Saigon 2N', code: 'SGN' },
@@ -199,10 +237,10 @@ const VARIANTS = [
   },
   {
     id: 'v3',
-    rank: 4,
+    rank: 5,
     shortLabel: 'Ohne Brunei: Da Nang → KL → Singapur',
     flightsShort: '4 Flüge',
-    badge: '4️⃣ Platz 4 · Komfort-Trio (ohne Brunei)',
+    badge: '5️⃣ Platz 5 · Komfort-Trio (ohne Brunei)',
     badgeClass: 'badge-neutral',
     title: 'Entspannt & nur 4 Flüge: Da Nang + Kuala Lumpur + Singapur',
     tags: ['relaxed'],
@@ -237,10 +275,10 @@ const VARIANTS = [
   },
   {
     id: 'v4',
-    rank: 5,
+    rank: 6,
     shortLabel: 'Brunei zuerst → Singapur → KL → Da Nang',
     flightsShort: '5 Flüge',
-    badge: '5️⃣ Platz 5 · Direktflug-Geheimtipp',
+    badge: '6️⃣ Platz 6 · Direktflug-Geheimtipp',
     badgeClass: 'badge-neutral',
     title: 'Die Brunei-Direkt-Schleife ab Saigon',
     tags: ['all4', 'brunei'],
@@ -277,10 +315,10 @@ const VARIANTS = [
   },
   {
     id: 'v5',
-    rank: 6,
+    rank: 7,
     shortLabel: 'Fast 3 Wochen Da Nang + 1 Woche Singapur',
     flightsShort: '3 Flüge',
-    badge: '6️⃣ Platz 6 · Maximal entspannt',
+    badge: '7️⃣ Platz 7 · Maximal entspannt',
     badgeClass: 'badge-neutral',
     title: 'Da Nang & Singapur Spezial (ohne KL & Brunei)',
     tags: ['relaxed'],
@@ -313,10 +351,10 @@ const VARIANTS = [
   },
   {
     id: 'v6',
-    rank: 7,
+    rank: 8,
     shortLabel: 'Alle 4 Ziele + Insel Penang / Langkawi',
     flightsShort: '6 Strecken',
-    badge: '7️⃣ Platz 7 · Entdecker-Tour',
+    badge: '8️⃣ Platz 8 · Entdecker-Tour',
     badgeClass: 'badge-neutral',
     title: 'Alle 4 Ziele + Bonus-Insel (Penang oder Langkawi)',
     tags: ['all4', 'brunei'],
@@ -354,10 +392,10 @@ const VARIANTS = [
   },
   {
     id: 'v7',
-    rank: 8,
+    rank: 9,
     shortLabel: 'Da Nang (Koffer) → Leicht-Trip → Da Nang',
     flightsShort: '5 Flüge (leicht)',
-    badge: '8️⃣ Platz 8 · Da Nang als Basis (Handgepäck-Trick)',
+    badge: '9️⃣ Platz 9 · Da Nang als Basis (Handgepäck-Trick)',
     badgeClass: 'badge-neutral',
     title: 'Große Koffer bleiben bei Jurek – leicht weiterreisen!',
     tags: ['relaxed', 'brunei'],
@@ -862,7 +900,7 @@ function renderVariants() {
       <div class="empty-filter-state">
         <p><strong>Noch keine Favoriten markiert!</strong></p>
         <p>Tippt bei den Routen einfach auf „😍 Ja, cool!“ oder „🤔 Vielleicht“, dann erscheinen sie hier gesammelt.</p>
-        <button type="button" class="btn btn-primary" id="show-all-from-empty">Alle 8 Routen wieder anzeigen</button>
+        <button type="button" class="btn btn-primary" id="show-all-from-empty">Alle 9 Routen wieder anzeigen</button>
       </div>
     `;
     return;
@@ -954,7 +992,7 @@ function renderVariants() {
   }).join('');
 
   const showMoreHtml = filter === 'top'
-    ? `<div class="show-more-wrap"><button type="button" class="btn btn-outline btn-show-all-variants" id="btn-show-all-variants">➕ Alle 5 weiteren Routen-Ideen anzeigen (Platz 4–8)</button></div>`
+    ? `<div class="show-more-wrap"><button type="button" class="btn btn-outline btn-show-all-variants" id="btn-show-all-variants">➕ Alle 6 weiteren Routen-Ideen anzeigen (Platz 4–9)</button></div>`
     : '';
   grid.innerHTML = cardsHtml + showMoreHtml;
 }
@@ -1173,7 +1211,7 @@ function setupSectionObservers() {
     { selector: '.hero', name: 'Hero (Start)' },
     { selector: '.info-banner', name: 'Wichtige Infos (Tết/Saigon/Wetter)' },
     { selector: '#timeline-overview-section', name: 'Schritt 1: Zeitplan-Vergleich' },
-    { selector: '#variants-section', name: 'Schritt 2: 8 Routen-Karten' },
+    { selector: '#variants-section', name: 'Schritt 2: 9 Routen-Karten' },
     { selector: '#map-section', name: 'Flugkarte' },
     { selector: '#wishlist-section', name: 'Schritt 3: Städte-Wünsche' },
     { selector: '#style-section', name: 'Reisestil & Da Nang Wohnen' },
