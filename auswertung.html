@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <style>
     body {
       padding-bottom: 40px;
@@ -573,6 +573,14 @@
       if (t === 'hotel_photo_click') {
         return {
           title: `📷 Hotel-Fotos angeschaut: ${ev.hotelName || ev.hotelId || ''}`,
+          detail: '',
+          cls: '',
+          isAction: true
+        };
+      }
+      if (t === 'hotel_map_click') {
+        return {
+          title: `📍 Hotel-Lage auf Karte angeschaut: ${ev.hotelName || ev.hotelId || ''}`,
           detail: '',
           cls: '',
           isAction: true

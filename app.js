@@ -55,14 +55,20 @@ const CITY_HOTELS = {
         id: 'sala',
         name: 'Sala Danang Beach Hotel',
         stars: '4★+',
+        rating: '4,5 / 5',
         badge: '⭐ Preis-Leistungs-Tipp am Strand',
         floors: '25 Etagen',
         pool: 'Rooftop-Infinity-Pool (25. Stock)',
         price: 'ca. 50–85 € / Nacht',
+        stayEstimate: '≈ 450 – 765 € für 9 Nächte (2 Pers.)',
         meals: 'Frühstück inkl.',
         location: 'Direkt am My-Khe-Strand',
+        address: '36 Lam Hoanh St, Phuoc My, Son Tra, Da Nang',
+        nearby: '1 Min. zum My-Khe-Strand · viele Cafés & lokale Lokale direkt nebenan',
         desc: 'Sehr beliebtes Strand-Hochhaus direkt gegenüber vom Sand mit Rooftop-Pool auf der 25. Etage, schönem Meerblick aus den oberen Zimmern & starkem Frühstücksbuffet.',
         janNote: 'Offener Rooftop-Pool – im Januar am schönsten in der Mittagssonne.',
+        image: 'assets/hotels/sala.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sala+Danang+Beach+Hotel+36+Lam+Hoanh+Da+Nang',
         photoUrl: 'https://www.google.com/search?q=Sala+Danang+Beach+Hotel+Rooftop+Pool',
         value: 'Sala Danang Beach Hotel (25 Etagen, Strand)'
       },
@@ -70,14 +76,20 @@ const CITY_HOTELS = {
         id: 'haian',
         name: 'HAIAN Beach Hotel & Spa',
         stars: '4★',
+        rating: '4,4 / 5',
         badge: '💚 Besonders budgetfreundlich',
         floors: '22 Etagen',
         pool: 'Rooftop-Infinity-Pool (22. Stock)',
         price: 'ca. 45–80 € / Nacht',
+        stayEstimate: '≈ 405 – 720 € für 9 Nächte (2 Pers.)',
         meals: 'Frühstück inkl.',
         location: 'Direkt am My-Khe-Strand',
+        address: '278 Vo Nguyen Giap St, My Khe Beach, Da Nang',
+        nearby: 'Direkt an der Strandpromenade · 5 Min. Grab zu Jureks Viertel & Nachtmärkten',
         desc: 'Passt super zu eurem Budget-Ziel unter 3.000 €: Hochhaus direkt am Meer mit Infinity-Pool & Skybar auf dem Dach und großem Frühstück.',
         janNote: 'Top Preis-Leistung für 8–9 Nächte im Hochhaus direkt am Meer.',
+        image: 'assets/hotels/haian.webp',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=HAIAN+Beach+Hotel+Spa+278+Vo+Nguyen+Giap+Da+Nang',
         photoUrl: 'https://www.google.com/search?q=HAIAN+Beach+Hotel+Spa+Da+Nang+Rooftop+Pool',
         value: 'HAIAN Beach Hotel & Spa (22 Etagen, Budget-Tipp)'
       },
@@ -85,14 +97,20 @@ const CITY_HOTELS = {
         id: 'melia',
         name: 'Meliá Vinpearl Danang Riverfront',
         stars: '5★',
+        rating: '4,9 / 5',
         badge: '🌡️ Januar-Tipp: Beheizter Pool!',
         floors: '36 Etagen',
         pool: 'Beheizter Indoor-Pool + Außenpool',
         price: 'ca. 55–95 € / Nacht',
+        stayEstimate: '≈ 495 – 855 € für 9 Nächte (2 Pers.)',
         meals: 'Frühstück buchbar',
         location: 'Han-Fluss (Drachenbrücke)',
+        address: '341 Tran Hung Dao St, Han River, Da Nang',
+        nearby: 'Direkt an der Drachenbrücke & Fluss-Promenade · ca. 8 Min. per Grab zum Strand',
         desc: 'Eines der höchsten Hotels der Stadt (36 Stockwerke): aus den oberen Etagen hat man einen riesigen Blick über Fluss, Brücken & Meer.',
         janNote: 'Riesen-Plus im Januar: garantiert warm schwimmen im beheizten Indoor-Pool (ca. 5–10 Min. per Grab zum Strand).',
+        image: 'assets/hotels/melia.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Melia+Vinpearl+Danang+Riverfront+341+Tran+Hung+Dao',
         photoUrl: 'https://www.google.com/search?q=Melia+Vinpearl+Danang+Riverfront+Pool',
         value: 'Meliá Vinpearl Riverfront (36 Etagen, beheizter Pool)'
       },
@@ -100,14 +118,20 @@ const CITY_HOTELS = {
         id: 'peninsula',
         name: 'Peninsula Hotel Danang',
         stars: '5★',
+        rating: '4,6 / 5',
         badge: '✨ Modernes 5★-Strandhochhaus',
         floors: '27–28 Etagen',
         pool: 'Rooftop-Infinity-Pool (27. Stock)',
         price: 'ca. 65–110 € / Nacht',
+        stayEstimate: '≈ 585 – 990 € für 9 Nächte (2 Pers.)',
         meals: 'Frühstück inkl.',
         location: 'My-Khe-Strand / Son-Tra-Blick',
+        address: '84 Vo Nguyen Giap St, Son Tra, Da Nang',
+        nearby: 'Direkt am Strand · ruhiger Blick auf Son-Tra-Halbinsel & Lady Buddha',
         desc: 'Schickes 5-Sterne-Hochhaus direkt am Strand mit Blick bis zur grünen Halbinsel Son Tra & großer Lady-Buddha-Statue, geräumige obere Zimmer.',
         janNote: 'Etwas ruhigere Strandlage, tolle Aussicht aus den oberen Stockwerken.',
+        image: 'assets/hotels/peninsula.webp',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Peninsula+Hotel+Danang+84+Vo+Nguyen+Giap',
         photoUrl: 'https://www.google.com/search?q=Peninsula+Hotel+Danang+Rooftop+Pool',
         value: 'Peninsula Hotel Danang (27 Etagen, 5★ Strand)'
       },
@@ -115,14 +139,20 @@ const CITY_HOTELS = {
         id: 'sheraton',
         name: 'Four Points by Sheraton Danang',
         stars: '5★ Marriott',
+        rating: '4,5 / 5',
         badge: '🏙️ Höchstes Strand-Hochhaus (36. Stock!)',
         floors: '36 Etagen',
         pool: 'Rooftop-Pool (36. Stock) + Spa/Whirlpool',
         price: 'ca. 85–135 € / Nacht',
+        stayEstimate: '≈ 765 – 1.215 € für 9 Nächte (2 Pers.)',
         meals: 'Frühstück buchbar',
         location: 'Direkt am My-Khe-Strand',
+        address: '118–120 Vo Nguyen Giap St, Phuoc My, Da Nang',
+        nearby: 'Direkt am Strand · 10 Min. Grab in die Innenstadt & zu Restaurants',
         desc: 'Das höchste internationale Strandhotel in Da Nang (Marriott, 36 Stockwerke) für maximale Höhe, Balkon-Meerblick und Panorama-Bar ganz oben.',
         janNote: 'Etwas teurer; neben dem spektakulären 36.-Stock-Pool gibt es drinnen Whirlpool & Sauna.',
+        image: 'assets/hotels/sheraton.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Four+Points+by+Sheraton+Danang+118+Vo+Nguyen+Giap',
         photoUrl: 'https://www.google.com/search?q=Four+Points+by+Sheraton+Danang+Rooftop+Pool',
         value: 'Four Points by Sheraton (36 Etagen, höchstes Strandhotel)'
       }
@@ -137,14 +167,20 @@ const CITY_HOTELS = {
         id: 'sleeping_lion',
         name: 'Sleeping Lion Suites',
         stars: '4★',
+        rating: '4,2 / 5',
         badge: '💚 Preis-Leistungs-Knaller',
         floors: '37+ Etagen',
         pool: 'Infinity-Pool im 37. Stock',
         price: 'ca. 45–80 € / Nacht',
+        stayEstimate: '≈ 315 – 560 € für 7 Nächte (2 Pers.)',
         meals: 'Frühstück buchbar',
         location: 'Bukit Bintang (nah an Jalan Alor Streetfood)',
+        address: '5 Jalan Walter Granier, Bukit Bintang, 55100 KL',
+        nearby: '5 Min. zu Fuß zur Streetfood-Meile Jalan Alor & Pavilion Mall',
         desc: 'Modernes Hochhaus mitten in Bukit Bintang mit riesigem Skyline-Pool auf der 37. Etage – nur wenige Gehminuten zur berühmten Streetfood-Meile Jalan Alor.',
         janNote: 'Ganzjährig warm am Rooftop-Pool – ideal zum Nachmittags-Chillen nach dem Sightseeing!',
+        image: 'assets/hotels/sleeping_lion.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sleeping+Lion+Suites+5+Jalan+Walter+Granier+Kuala+Lumpur',
         photoUrl: 'https://www.google.com/search?q=Sleeping+Lion+Suites+Kuala+Lumpur+Infinity+Pool',
         value: 'Sleeping Lion Suites KL (37. Stock Pool, Budget-Hit)'
       },
@@ -152,14 +188,20 @@ const CITY_HOTELS = {
         id: 'capri_kl',
         name: 'Capri by Fraser, Bukit Bintang',
         stars: '4★+',
+        rating: '4,4 / 5',
         badge: '🏙️ 41. Stock Skyline-Pool',
         floors: '41+ Etagen',
-        pool: 'Rooftop-Infinity-Pool (41. Stock)',
+        pool: 'Salzwasser-Infinity-Pool (41. Stock)',
         price: 'ca. 80–120 € / Nacht',
+        stayEstimate: '≈ 560 – 840 € für 7 Nächte (2 Pers.)',
         meals: 'Frühstück buchbar',
         location: 'Bukit Bintang (Zentrum)',
+        address: '160 Jalan Imbi, Bukit Bintang, 55100 KL',
+        nearby: 'Mitten in Bukit Bintang · 5–8 Min. zu Fuß zu Malls, MRT & Streetfood',
         desc: 'Elegantes Hochhaus mit schön geräumigen Zimmern/Studios, sehr gutem Frühstücksbuffet und weitem Skyline-Blick vom 41. Stock.',
         janNote: 'Super bequem für eine ganze Woche in KL – viel Komfort & zentral gelegen.',
+        image: 'assets/hotels/capri_kl.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Capri+by+Fraser+Bukit+Bintang+160+Jalan+Imbi+Kuala+Lumpur',
         photoUrl: 'https://www.google.com/search?q=Capri+by+Fraser+Bukit+Bintang+Rooftop+Pool',
         value: 'Capri by Fraser KL (41. Stock Pool, Bukit Bintang)'
       },
@@ -167,14 +209,20 @@ const CITY_HOTELS = {
         id: 'face_suites',
         name: 'The Face Suites / Platinum (KLCC)',
         stars: '5★',
+        rating: '4,4 / 5',
         badge: '🌟 51. Stock Petronas-Blick!',
         floors: '51 Etagen',
-        pool: 'Berühmter Infinity-Pool (51. Stock!)',
+        pool: '38m Infinity-Pool (51. Stock, Petronas-Blick!)',
         price: 'ca. 60–100 € / Nacht',
+        stayEstimate: '≈ 420 – 700 € für 7 Nächte (2 Pers.)',
         meals: 'Frühstück optional / Cafés nebenan',
         location: 'KLCC (nah an den Petronas Towers)',
+        address: '1020 Jalan Sultan Ismail, KLCC, 50250 KL',
+        nearby: 'ca. 10 Min. zu Fuß / 5 Min. Grab zu den Petronas Towers & KLCC Park',
         desc: 'Einer der berühmtesten Wolkenkratzer-Pools der Welt im 51. Stock – beim Schwimmen schaut man direkt auf die Petronas Towers & den KL Tower.',
         janNote: 'Bei der Buchung auf „mit Frühstück“ achten (oder ganz entspannt nebenan frühstücken).',
+        image: 'assets/hotels/face_suites.webp',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Face+Suites+1020+Jalan+Sultan+Ismail+Kuala+Lumpur',
         photoUrl: 'https://www.google.com/search?q=The+Face+Suites+Kuala+Lumpur+51+Floor+Pool',
         value: 'The Face Suites KL (51. Stock, Petronas-Blick)'
       }
@@ -189,14 +237,20 @@ const CITY_HOTELS = {
         id: 'mercure_bugis',
         name: 'Mercure Singapore Bugis',
         stars: '4★',
+        rating: '4,2 / 5',
         badge: '⭐ Preis-Leistungs-Tipp + Hawker-Food',
         floors: 'Hochhaus / Sky Deck',
         pool: 'Rooftop-Infinity-Pool (7. Stock)',
         price: 'ca. 150–210 € / Nacht',
+        stayEstimate: '≈ 600 – 1.050 € für 4–5 Nächte (2 Pers.)',
         meals: 'Frühstück buchbar',
         location: 'Bugis (3 U-Bahn-Stationen & Albert Hawker)',
+        address: '122 Middle Road, Bugis, Singapur 188973',
+        nearby: '3–5 Min. zu 3 U-Bahn-Linien & direkt beim Albert Centre Hawker-Streetfood',
         desc: 'Schickes 4★-Hotel im lebendigen Bugis-Viertel, nur 3–5 Gehminuten zu 3 U-Bahn-Linien und direkt beim bekannten Albert Centre Hawker Streetfood.',
         janNote: 'Perfekt für euren Mix: morgens per U-Bahn los, nachmittags an den Dachpool, abends Streetfood!',
+        image: 'assets/hotels/mercure_bugis.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mercure+Singapore+Bugis+122+Middle+Road+Singapore',
         photoUrl: 'https://www.google.com/search?q=Mercure+Singapore+Bugis+Rooftop+Pool',
         value: 'Mercure Singapore Bugis (Rooftop-Pool, Hawker-Nähe)'
       },
@@ -204,14 +258,20 @@ const CITY_HOTELS = {
         id: 'ibis_albert',
         name: 'ibis Styles Singapore Albert',
         stars: '3★+',
+        rating: '4,0 / 5',
         badge: '💚 Budget-Retter für Singapur',
-        floors: 'Stadthotel mit Dachpool',
-        pool: 'Rooftop-Pool',
+        floors: 'Stadthotel (Pool 4. Stock)',
+        pool: 'Außenpool (4. Stock)',
         price: 'ca. 110–160 € / Nacht',
+        stayEstimate: '≈ 440 – 800 € für 4–5 Nächte (2 Pers.)',
         meals: 'Frühstück buchbar',
         location: 'Rochor MRT / Bugis & Little India',
+        address: '175 Albert Street, Bugis/Rochor, Singapur 189970',
+        nearby: '2 Min. zur Rochor MRT · Bugis Street & Little India direkt vor der Tür',
         desc: 'Freundliches Mittelklasse-Hotel direkt an der U-Bahn Rochor – hält Singapur super im Budget-Rahmen mit tollem Streetfood direkt vor der Tür.',
-        janNote: 'Zimmer sind Singapur-typisch kompakt, dafür unschlagbarer Preis inkl. Dachpool & Lage!',
+        janNote: 'Zimmer sind Singapur-typisch kompakt, dafür unschlagbarer Preis inkl. Pool & Lage!',
+        image: 'assets/hotels/ibis_albert.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=ibis+Styles+Singapore+Albert+175+Albert+Street+Singapore',
         photoUrl: 'https://www.google.com/search?q=ibis+Styles+Singapore+Albert+Rooftop+Pool',
         value: 'ibis Styles Albert SG (Budget-Retter, Dachpool)'
       },
@@ -219,14 +279,20 @@ const CITY_HOTELS = {
         id: 'jen_orchard',
         name: 'JEN Singapore Orchardgateway (Shangri-La)',
         stars: '4★+',
+        rating: '4,4 / 5',
         badge: '🏙️ 47m Traum-Skyline-Pool!',
         floors: '20 Etagen (Orchard Road)',
-        pool: '47m Rooftop-Infinity-Pool (360°-Blick)',
+        pool: '47m Rooftop-Infinity-Pool (19. Stock)',
         price: 'ca. 200–260 € / Nacht',
+        stayEstimate: '≈ 800 – 1.300 € für 4–5 Nächte (2 Pers.)',
         meals: 'Top-Frühstücksbuffet buchbar',
         location: 'Orchard Road (direkter U-Bahn-Zugang)',
+        address: '277 Orchard Road, Somerset, Singapur 238858',
+        nearby: 'Direkter Indoor-Zugang zur Somerset MRT · 1 Stopp zum Newton Hawker Center',
         desc: 'Modernes Shangri-La-Hotel auf der 20. Etage mit einem spektakulären 47-Meter-Infinity-Pool über ganz Singapur und direktem Zugang zur U-Bahn Somerset.',
         janNote: 'Etwas teurer, aber für 4–5 Nächte ein echtes Urlaubs-Highlight zum Nachmittags-Chillen!',
+        image: 'assets/hotels/jen_orchard.jpg',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=JEN+Singapore+Orchardgateway+277+Orchard+Road+Singapore',
         photoUrl: 'https://www.google.com/search?q=JEN+Singapore+Orchardgateway+Rooftop+Pool',
         value: 'JEN Orchardgateway SG (47m Skyline-Pool, Shangri-La)'
       }
@@ -1065,27 +1131,43 @@ function renderDanangHotels() {
     const picked = pickedList.includes(h.value);
     return `
       <article class="hotel-card ${picked ? 'hotel-card-picked' : ''}">
-        <div class="hotel-card-top">
-          <span class="priority-badge badge-teal">${h.badge}</span>
-          <span class="hotel-stars">${h.stars}</span>
+        <div class="hotel-photo-wrap">
+          <img src="${h.image}" alt="${h.name} – ${h.pool}" class="hotel-photo" decoding="async" />
+          <span class="hotel-photo-badge">${h.stars}</span>
+          <span class="hotel-photo-rating">⭐ ${h.rating}</span>
         </div>
-        <h3>${h.name}</h3>
-        <div class="hotel-location">📍 ${h.location}</div>
-        <div class="hotel-specs">
-          <span class="hotel-spec-chip">🏢 ${h.floors}</span>
-          <span class="hotel-spec-chip">🏊 ${h.pool}</span>
-          <span class="hotel-spec-chip">🥐 ${h.meals}</span>
-          <span class="hotel-spec-chip">💶 ${h.price}</span>
-        </div>
-        <p class="hotel-desc">${h.desc}</p>
-        <div class="hotel-jan-note"><strong>${noteHeading}</strong> ${h.janNote}</div>
-        <div class="hotel-actions">
-          <button type="button" class="style-pill hotel-pick-btn ${picked ? 'active' : ''}" data-value="${h.value}" aria-pressed="${picked ? 'true' : 'false'}">
-            ${picked ? '❤️ Als Favorit gemerkt' : '🤍 Gefällt mir!'}
-          </button>
-          <a href="${h.photoUrl}" target="_blank" rel="noopener" class="btn-utility hotel-photo-link" data-hotel-id="${h.id}" data-hotel-name="${h.name}">
-            📷 Fotos ansehen ↗
-          </a>
+        <div class="hotel-card-body">
+          <div class="hotel-card-top">
+            <span class="priority-badge badge-teal">${h.badge}</span>
+          </div>
+          <h3>${h.name}</h3>
+          <div class="hotel-address-box">
+            <div>📍 <strong>Wo:</strong> ${h.address}</div>
+            <div>🚶 ${h.nearby}</div>
+          </div>
+          <div class="hotel-price-box">
+            <div>💶 ${h.price} · ${h.meals}</div>
+            <strong>${h.stayEstimate}</strong>
+          </div>
+          <div class="hotel-specs">
+            <span class="hotel-spec-chip">🏢 ${h.floors}</span>
+            <span class="hotel-spec-chip">🏊 ${h.pool}</span>
+          </div>
+          <p class="hotel-desc">${h.desc}</p>
+          <div class="hotel-jan-note"><strong>${noteHeading}</strong> ${h.janNote}</div>
+          <div class="hotel-actions">
+            <button type="button" class="style-pill hotel-pick-btn ${picked ? 'active' : ''}" data-value="${h.value}" aria-pressed="${picked ? 'true' : 'false'}">
+              ${picked ? '❤️ Als Favorit gemerkt' : '🤍 Gefällt mir!'}
+            </button>
+            <div class="hotel-secondary-links">
+              <a href="${h.mapsUrl}" target="_blank" rel="noopener" class="btn-utility hotel-map-link" data-hotel-id="${h.id}" data-hotel-name="${h.name}">
+                📍 Karte ↗
+              </a>
+              <a href="${h.photoUrl}" target="_blank" rel="noopener" class="btn-utility hotel-photo-link" data-hotel-id="${h.id}" data-hotel-name="${h.name}">
+                📷 Mehr Fotos ↗
+              </a>
+            </div>
+          </div>
         </div>
       </article>
     `;
@@ -1703,6 +1785,15 @@ function setupEventListeners() {
         renderPreferencesAndSummary();
         trackEvent('hotel_tab_switch', { city: nextCity });
       }
+      return;
+    }
+
+    const mapLink = e.target.closest('.hotel-map-link');
+    if (mapLink) {
+      trackEvent('hotel_map_click', {
+        hotelId: mapLink.dataset.hotelId || '',
+        hotelName: mapLink.dataset.hotelName || ''
+      });
       return;
     }
 
