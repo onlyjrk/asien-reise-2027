@@ -45,6 +45,84 @@ const DESTINATIONS = [
   }
 ];
 
+const DANANG_HOTELS = [
+  {
+    id: 'sala',
+    name: 'Sala Danang Beach Hotel',
+    stars: '4★+',
+    badge: '⭐ Preis-Leistungs-Tipp am Strand',
+    floors: '25 Etagen',
+    pool: 'Rooftop-Infinity-Pool (25. Stock)',
+    price: 'ca. 50–85 € / Nacht',
+    meals: 'Frühstück inkl.',
+    location: 'Direkt am My-Khe-Strand',
+    desc: 'Sehr beliebtes Strand-Hochhaus direkt gegenüber vom Sand mit Rooftop-Pool auf der 25. Etage, schönem Meerblick aus den oberen Zimmern & starkem Frühstücksbuffet.',
+    janNote: 'Offener Rooftop-Pool – im Januar am schönsten in der Mittagssonne.',
+    photoUrl: 'https://www.google.com/search?q=Sala+Danang+Beach+Hotel+Rooftop+Pool',
+    value: 'Sala Danang Beach Hotel (25 Etagen, Strand)'
+  },
+  {
+    id: 'haian',
+    name: 'HAIAN Beach Hotel & Spa',
+    stars: '4★',
+    badge: '💚 Besonders budgetfreundlich',
+    floors: '22 Etagen',
+    pool: 'Rooftop-Infinity-Pool (22. Stock)',
+    price: 'ca. 45–80 € / Nacht',
+    meals: 'Frühstück inkl.',
+    location: 'Direkt am My-Khe-Strand',
+    desc: 'Passt super zu eurem Budget-Ziel unter 3.000 €: Hochhaus direkt am Meer mit Infinity-Pool & Skybar auf dem Dach und großem Frühstück.',
+    janNote: 'Top Preis-Leistung für 8–9 Nächte im Hochhaus direkt am Meer.',
+    photoUrl: 'https://www.google.com/search?q=HAIAN+Beach+Hotel+Spa+Da+Nang+Rooftop+Pool',
+    value: 'HAIAN Beach Hotel & Spa (22 Etagen, Budget-Tipp)'
+  },
+  {
+    id: 'melia',
+    name: 'Meliá Vinpearl Danang Riverfront',
+    stars: '5★',
+    badge: '🌡️ Januar-Tipp: Beheizter Pool!',
+    floors: '36 Etagen',
+    pool: 'Beheizter Indoor-Pool + Außenpool',
+    price: 'ca. 55–95 € / Nacht',
+    meals: 'Frühstück buchbar',
+    location: 'Han-Fluss (Drachenbrücke)',
+    desc: 'Eines der höchsten Hotels der Stadt (36 Stockwerke): aus den oberen Etagen hat man einen riesigen Blick über Fluss, Brücken & Meer.',
+    janNote: 'Riesen-Plus im Januar: garantiert warm schwimmen im beheizten Indoor-Pool (ca. 5–10 Min. per Grab zum Strand).',
+    photoUrl: 'https://www.google.com/search?q=Melia+Vinpearl+Danang+Riverfront+Pool',
+    value: 'Meliá Vinpearl Riverfront (36 Etagen, beheizter Pool)'
+  },
+  {
+    id: 'peninsula',
+    name: 'Peninsula Hotel Danang',
+    stars: '5★',
+    badge: '✨ Modernes 5★-Strandhochhaus',
+    floors: '27–28 Etagen',
+    pool: 'Rooftop-Infinity-Pool (27. Stock)',
+    price: 'ca. 65–110 € / Nacht',
+    meals: 'Frühstück inkl.',
+    location: 'My-Khe-Strand / Son-Tra-Blick',
+    desc: 'Schickes 5-Sterne-Hochhaus direkt am Strand mit Blick bis zur grünen Halbinsel Son Tra & großer Lady-Buddha-Statue, geräumige obere Zimmer.',
+    janNote: 'Etwas ruhigere Strandlage, tolle Aussicht aus den oberen Stockwerken.',
+    photoUrl: 'https://www.google.com/search?q=Peninsula+Hotel+Danang+Rooftop+Pool',
+    value: 'Peninsula Hotel Danang (27 Etagen, 5★ Strand)'
+  },
+  {
+    id: 'sheraton',
+    name: 'Four Points by Sheraton Danang',
+    stars: '5★ Marriott',
+    badge: '🏙️ Höchstes Strand-Hochhaus (36. Stock!)',
+    floors: '36 Etagen',
+    pool: 'Rooftop-Pool (36. Stock) + Spa/Whirlpool',
+    price: 'ca. 85–135 € / Nacht',
+    meals: 'Frühstück buchbar',
+    location: 'Direkt am My-Khe-Strand',
+    desc: 'Das höchste internationale Strandhotel in Da Nang (Marriott, 36 Stockwerke) für maximale Höhe, Balkon-Meerblick und Panorama-Bar ganz oben.',
+    janNote: 'Etwas teurer; neben dem spektakulären 36.-Stock-Pool gibt es drinnen Whirlpool & Sauna.',
+    photoUrl: 'https://www.google.com/search?q=Four+Points+by+Sheraton+Danang+Rooftop+Pool',
+    value: 'Four Points by Sheraton (36 Etagen, höchstes Strandhotel)'
+  }
+];
+
 const CITIES = {
   DAD: { code: 'DAD', name: 'Da Nang', x: 445, y: 128, isBase: true, sub: 'Bei Jurek' },
   SGN: { code: 'SGN', name: 'Saigon', x: 392, y: 245, isBase: false, sub: 'Start/Ziel' },
@@ -109,7 +187,7 @@ const VARIANTS = [
       'Für Brunei/Singapur am Ende seid ihr zu zweit unterwegs (aber Singapur & Brunei sind extrem sicher & einfach zu bereisen)'
     ],
     schedule: [
-      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & erste Nacht ausschlafen.' },
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & ausschlafen — oder bei Mittags-Landung direkt weiter nach Da Nang (+1 Nacht am Meer, siehe Info-Box oben!).' },
       { dates: '18. – 26. Jan', nights: 8, city: 'Da Nang & Hoi An (mit Jurek)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Gute Woche ganz ruhig ankommen bei Jurek: Strand, Hoi An & Ausflüge – noch vor Tết!' },
       { dates: '26. Jan – 2. Feb', nights: 7, city: 'Kuala Lumpur (1 Woche mit Jurek!)', shortCity: 'KL (mit Jurek)', code: 'KUL', colorKey: 'kl', vibe: 'Gemeinsam 1 Woche KL genießen, essen & anschauen – danach fliegt Jurek am 2.2. zurück nach Da Nang.' },
       { dates: '2. – 6. Feb', nights: 4, city: 'Eure Wahl: z. B. Brunei (oder Penang)', shortCity: 'Brunei / frei', code: 'BWN', colorKey: 'brunei', vibe: 'Ab hier seid ihr komplett frei! Z. B. 3–4 Nächte ins ruhige Brunei oder auf eine Insel in Malaysia.' },
@@ -149,7 +227,7 @@ const VARIANTS = [
       'Brunei fällt für das Budget-Ziel weg; Singapur ist kompakt (4 Nächte reichen aber super für alle Highlights und sparen ~700–900 €!)'
     ],
     schedule: [
-      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & erste Nacht ausschlafen.' },
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & ausschlafen — oder bei Mittags-Landung direkt weiter nach Da Nang (+1 Nacht am Meer, siehe Info-Box oben!).' },
       { dates: '18. – 27. Jan', nights: 9, city: 'Da Nang & Hoi An (Hotel mit Frühstück)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Mit Saigon zusammen genau 10 Nächte Vietnam zum Start – schönes Strandhotel mit Frühstück bei Jurek!' },
       { dates: '27. Jan – 3. Feb', nights: 7, city: 'Kuala Lumpur (1 Woche mit Jurek!)', shortCity: 'KL (mit Jurek)', code: 'KUL', colorKey: 'kl', vibe: 'Top 4★ Hotel mit Frühstück & Pool zum kleinen Preis – gemeinsam 1 Woche KL genießen, dann fliegt Jurek am 3.2. vor Tết heim.' },
       { dates: '3. – 9. Feb', nights: 6, city: 'Penang oder Strandinsel Langkawi', shortCity: 'Penang/Insel', code: 'PEN', colorKey: 'bonus', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Bequem per modernem ETS-Zug (4 Std.) oder Kurzhop ab KL: koloniales George Town, Streetfood & günstige Top-Hotels über Neujahr!' },
@@ -190,7 +268,7 @@ const VARIANTS = [
       'Royal Brunei Direktflug Brunei → Saigon fliegt nicht jeden Tag – Flugtag vorab kurz abstimmen'
     ],
     schedule: [
-      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, kurz durchatmen & eine erste Nacht schlafen.' },
+      { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & ausschlafen — oder bei Mittags-Landung direkt weiter nach Da Nang (+1 Nacht am Meer, siehe Info-Box oben!).' },
       { dates: '18. – 27. Jan', nights: 9, city: 'Da Nang & Hoi An (bei Jurek)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Zusammen mit Saigon genau 10 Nächte Vietnam zum Start: Strand, Hoi An Lampions & Ausflüge – noch vor Tết!' },
       { dates: '27. Jan – 1. Feb', nights: 5, city: 'Singapur (noch vor Neujahr!)', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direktflug ab Da Nang (2h 50m): Marina Bay, Gardens by the Bay & Streetfood – vor den teuren CNY-Tagen!' },
       { dates: '1. – 9. Feb', nights: 8, city: 'Kuala Lumpur (🚆 mit dem Zug ab Singapur!)', shortCity: 'KL (🚆 Zug)', code: 'KUL', colorKey: 'kl', tetLabel: '🏮 Neujahr (CNY)', vibe: '5-Min.-Grenzshuttle + moderner ETS-Schnellzug direkt ins Zentrum (~20 € p.P.)! 1 Woche mit Jurek + Ausflug Malakka & Neujahrs-Lichter.' },
@@ -460,12 +538,26 @@ const CITY_COSTS = [
 ];
 
 const TOTAL_NIGHTS = 29;
+const STYLE_KEYS = [
+  'arrivalTransfer',
+  'danangHotels',
+  'danangStay',
+  'hotelMeals',
+  'accommodation',
+  'food',
+  'pace',
+  'packing',
+  'jurek',
+  'budget'
+];
 
 // Application State (all preferences start empty so nothing is forced!)
 const defaultState = {
   wishes: {},
   votes: {},
   style: {
+    arrivalTransfer: '',
+    danangHotels: [],
     danangStay: '',
     hotelMeals: '',
     accommodation: [],
@@ -481,6 +573,10 @@ const defaultState = {
   activeFilter: 'top',
   activeMapVariant: 'v0'
 };
+
+function createEmptyStyle() {
+  return { ...defaultState.style, danangHotels: [], accommodation: [], food: [] };
+}
 
 let state = loadState();
 let lastTrackedComment = state.comment || '';
@@ -505,17 +601,17 @@ function loadState() {
       return {
         ...defaultState,
         ...parsed,
-        style: { ...defaultState.style, ...(parsed.style || {}) }
+        style: { ...createEmptyStyle(), ...(parsed.style || {}) }
       };
     }
     return {
       ...defaultState,
-      style: { ...defaultState.style, accommodation: [], food: [] }
+      style: createEmptyStyle()
     };
   } catch (e) {
     return {
       ...defaultState,
-      style: { ...defaultState.style, accommodation: [], food: [] }
+      style: createEmptyStyle()
     };
   }
 }
@@ -609,7 +705,7 @@ async function replaceCloudOnReset() {
     const snapshot = {
       wishes: {},
       votes: {},
-      style: { ...defaultState.style, accommodation: [], food: [] },
+      style: createEmptyStyle(),
       comment: '',
       confirmedAt: '',
       activeMapVariant: state.activeMapVariant || 'v0',
@@ -648,7 +744,7 @@ async function hydrateFromCloudAndTrackOpen() {
         ...defaultState,
         wishes: {},
         votes: {},
-        style: { ...defaultState.style, accommodation: [], food: [] },
+        style: createEmptyStyle(),
         resetEpochSeen: meta.resetEpoch
       };
       lastTrackedComment = '';
@@ -666,7 +762,7 @@ async function hydrateFromCloudAndTrackOpen() {
           ...state,
           wishes: cloudCurrent.wishes || {},
           votes: cloudCurrent.votes || {},
-          style: { ...defaultState.style, ...(cloudCurrent.style || {}) },
+          style: { ...createEmptyStyle(), ...(cloudCurrent.style || {}) },
           comment: cloudCurrent.comment || '',
           confirmedAt: cloudCurrent.confirmedAt || '',
           activeMapVariant: cloudCurrent.activeMapVariant || state.activeMapVariant
@@ -681,6 +777,7 @@ async function hydrateFromCloudAndTrackOpen() {
     });
     renderTimelineOverview();
     renderDestinations();
+    renderDanangHotels();
     renderMap(state.activeMapVariant || 'v0');
     renderVariants();
     renderPreferencesAndSummary();
@@ -788,6 +885,43 @@ function renderDestinations() {
           <button type="button" class="wish-btn ${current === 'must' ? 'active-must' : ''}" data-dest="${dest.id}" data-wish="must">💚 Muss rein</button>
           <button type="button" class="wish-btn ${current === 'like' ? 'active-like' : ''}" data-dest="${dest.id}" data-wish="like">👍 Gerne</button>
           <button type="button" class="wish-btn ${current === 'skip' ? 'active-skip' : ''}" data-dest="${dest.id}" data-wish="skip">✖️ Muss nicht</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// Render Curated High-Rise Hotels in Da Nang
+function renderDanangHotels() {
+  const grid = document.getElementById('danang-hotels-grid');
+  if (!grid) return;
+  const pickedList = Array.isArray(state.style.danangHotels) ? state.style.danangHotels : [];
+
+  grid.innerHTML = DANANG_HOTELS.map((h) => {
+    const picked = pickedList.includes(h.value);
+    return `
+      <article class="hotel-card ${picked ? 'hotel-card-picked' : ''}">
+        <div class="hotel-card-top">
+          <span class="priority-badge badge-teal">${h.badge}</span>
+          <span class="hotel-stars">${h.stars}</span>
+        </div>
+        <h3>${h.name}</h3>
+        <div class="hotel-location">📍 ${h.location}</div>
+        <div class="hotel-specs">
+          <span class="hotel-spec-chip">🏢 ${h.floors}</span>
+          <span class="hotel-spec-chip">🏊 ${h.pool}</span>
+          <span class="hotel-spec-chip">🥐 ${h.meals}</span>
+          <span class="hotel-spec-chip">💶 ${h.price}</span>
+        </div>
+        <p class="hotel-desc">${h.desc}</p>
+        <div class="hotel-jan-note">❄️ <strong>Januar-Hinweis:</strong> ${h.janNote}</div>
+        <div class="hotel-actions">
+          <button type="button" class="style-pill hotel-pick-btn ${picked ? 'active' : ''}" data-value="${h.value}" aria-pressed="${picked ? 'true' : 'false'}">
+            ${picked ? '❤️ Als Favorit gemerkt' : '🤍 Gefällt mir!'}
+          </button>
+          <a href="${h.photoUrl}" target="_blank" rel="noopener" class="btn-utility hotel-photo-link" data-hotel-id="${h.id}" data-hotel-name="${h.name}">
+            📷 Fotos ansehen ↗
+          </a>
         </div>
       </article>
     `;
@@ -1041,21 +1175,24 @@ function renderCheatSheet() {
   `).join('');
 }
 
-function countTotalPicks() {
-  const votedCount = Object.keys(state.votes).length;
-  const wishCount = Object.keys(state.wishes).length;
-  const styleCount = ['danangStay', 'hotelMeals', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
+function countStylePicks() {
+  return STYLE_KEYS.reduce((acc, key) => {
     const val = state.style[key];
     if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
     return acc + (val ? 1 : 0);
   }, 0);
-  return votedCount + wishCount + styleCount + (state.comment && state.comment.trim() ? 1 : 0);
+}
+
+function countTotalPicks() {
+  const votedCount = Object.keys(state.votes).length;
+  const wishCount = Object.keys(state.wishes).length;
+  return votedCount + wishCount + countStylePicks() + (state.comment && state.comment.trim() ? 1 : 0);
 }
 
 // Render Preferences & Update Summary + Sticky Bar
 function renderPreferencesAndSummary() {
-  // Sync optional style pills
-  document.querySelectorAll('.style-pill-group').forEach((group) => {
+  // Sync optional style pills & hotel favorites across the page
+  document.querySelectorAll('[data-style-key]').forEach((group) => {
     const key = group.dataset.styleKey;
     const isMulti = group.dataset.multi === 'true';
     const current = state.style[key];
@@ -1066,6 +1203,11 @@ function renderPreferencesAndSummary() {
         : current === val;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (btn.classList.contains('hotel-pick-btn')) {
+        btn.textContent = active ? '❤️ Als Favorit gemerkt' : '🤍 Gefällt mir!';
+        const card = btn.closest('.hotel-card');
+        if (card) card.classList.toggle('hotel-card-picked', active);
+      }
     });
   });
 
@@ -1076,12 +1218,7 @@ function renderPreferencesAndSummary() {
 
   const votedCount = Object.keys(state.votes).length;
   const wishCount = Object.keys(state.wishes).length;
-  const styleCount = ['danangStay', 'hotelMeals', 'accommodation', 'food', 'pace', 'packing', 'jurek', 'budget'].reduce((acc, key) => {
-    const val = state.style[key];
-    if (Array.isArray(val)) return acc + (val.length > 0 ? 1 : 0);
-    return acc + (val ? 1 : 0);
-  }, 0);
-  const extraCount = wishCount + styleCount;
+  const extraCount = wishCount + countStylePicks();
 
   const yesVariants = VARIANTS.filter((v) => state.votes[v.id] === 'yes');
   const maybeVariants = VARIANTS.filter((v) => state.votes[v.id] === 'maybe');
@@ -1155,6 +1292,8 @@ function buildCleanSummaryHtml(yesVariants, maybeVariants, noVariants) {
   }
 
   const styleLabels = [
+    { key: 'arrivalTransfer', label: 'Ankunft 17.1. (Weiterflug)' },
+    { key: 'danangHotels', label: 'Da Nang Hotel-Favoriten' },
     { key: 'danangStay', label: 'Da Nang (Wohnen & Essen)' },
     { key: 'hotelMeals', label: 'Hotel-Verpflegung' },
     { key: 'accommodation', label: 'Unterkunft unterwegs' },
@@ -1230,9 +1369,11 @@ function setupSectionObservers() {
   const sections = [
     { selector: '.hero', name: 'Hero (Start)' },
     { selector: '.info-banner', name: 'Wichtige Infos (Tết/Saigon/Wetter)' },
+    { selector: '#arrival-transfer-card', name: 'Ankunft 17.1.: Direkt weiterfliegen?' },
     { selector: '#timeline-overview-section', name: 'Schritt 1: Zeitplan-Vergleich' },
     { selector: '#variants-section', name: 'Schritt 2: 9 Routen-Karten' },
     { selector: '#map-section', name: 'Flugkarte' },
+    { selector: '#danang-hotels-section', name: 'Da Nang Hochhaus-Hotels' },
     { selector: '#wishlist-section', name: 'Schritt 3: Städte-Wünsche' },
     { selector: '#style-section', name: 'Reisestil & Da Nang Wohnen' },
     { selector: '#cheatsheet-section', name: 'Flug- & Kosten-Übersicht' },
@@ -1377,11 +1518,20 @@ function setupEventListeners() {
     });
   }, true);
 
-  // Optional Reisestil pills (multi-select & single-select toggleable)
-  document.getElementById('style-section').addEventListener('click', (e) => {
+  // Optional pills (arrival transfer, Da Nang hotel favorites & Reisestil) + hotel photo clicks
+  document.addEventListener('click', (e) => {
+    const photoLink = e.target.closest('.hotel-photo-link');
+    if (photoLink) {
+      trackEvent('hotel_photo_click', {
+        hotelId: photoLink.dataset.hotelId || '',
+        hotelName: photoLink.dataset.hotelName || ''
+      });
+      return;
+    }
+
     const pill = e.target.closest('.style-pill');
     if (!pill) return;
-    const group = pill.closest('.style-pill-group');
+    const group = pill.closest('[data-style-key]');
     if (!group) return;
     const key = group.dataset.styleKey;
     const isMulti = group.dataset.multi === 'true';
@@ -1463,7 +1613,7 @@ function setupEventListeners() {
       ...defaultState,
       wishes: {},
       votes: {},
-      style: { ...defaultState.style, accommodation: [], food: [] },
+      style: createEmptyStyle(),
       confirmedAt: '',
       resetEpochSeen: state.resetEpochSeen || 0
     };
@@ -1472,6 +1622,7 @@ function setupEventListeners() {
     document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
     renderTimelineOverview();
     renderDestinations();
+    renderDanangHotels();
     renderMap(state.activeMapVariant);
     renderVariants();
     renderPreferencesAndSummary();
@@ -1506,6 +1657,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderTimelineOverview();
   renderDestinations();
+  renderDanangHotels();
   renderMap(state.activeMapVariant || 'v0');
   renderVariants();
   renderCheatSheet();
