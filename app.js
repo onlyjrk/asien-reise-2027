@@ -48,7 +48,7 @@ const DESTINATIONS = [
 const CITIES = {
   DAD: { code: 'DAD', name: 'Da Nang', x: 445, y: 128, isBase: true, sub: 'Bei Jurek' },
   SGN: { code: 'SGN', name: 'Saigon', x: 392, y: 245, isBase: false, sub: 'Start/Ziel' },
-  PEN: { code: 'PEN', name: 'Penang', x: 215, y: 382, isBase: false, sub: 'Optional' },
+  PEN: { code: 'PEN', name: 'Penang', x: 215, y: 382, isBase: false, sub: 'Malaysia (Insel)' },
   KUL: { code: 'KUL', name: 'Kuala Lumpur', x: 256, y: 425, isBase: false, sub: 'Malaysia' },
   SIN: { code: 'SIN', name: 'Singapur', x: 298, y: 472, isBase: false, sub: 'Stadtstaat' },
   BWN: { code: 'BWN', name: 'Brunei', x: 618, y: 348, isBase: false, sub: 'Borneo' }
@@ -71,7 +71,8 @@ const FLIGHT_LEGS = {
   'SIN-SGN': { duration: '2h 05m', airlines: 'Vietnam Airlines / Scoot / SQ', price: '70–135 €' },
   'KUL-SIN': { duration: '1h 05m', airlines: 'AirAsia / Malaysia / Scoot (oder Bus)', price: '35–75 €' },
   'SIN-KUL': { duration: '1h 05m', airlines: 'AirAsia / Malaysia / Scoot (oder Bus)', price: '35–75 €' },
-  'KUL-PEN': { duration: '1h 00m', airlines: 'AirAsia / Malaysia (oder Schnellzug 4h)', price: '30–60 €' },
+  'SIN-KUL-TRAIN': { duration: '~5h Zug', mapDuration: '🚆 ~5h', airlines: '5-Min.-Grenzshuttle + ETS-Schnellzug', price: '18–25 €', isTrain: true },
+  'KUL-PEN': { duration: '1h / 🚆 4h', airlines: 'AirAsia / Malaysia (oder ETS-Zug 4h)', price: '15–60 €' },
   'PEN-SIN': { duration: '1h 25m', airlines: 'Scoot / AirAsia', price: '45–90 €' }
 };
 
@@ -79,11 +80,11 @@ const VARIANTS = [
   {
     id: 'v0',
     rank: 1,
-    shortLabel: '1 Wo. Da Nang + 1 Wo. KL (mit Jurek!) → dann frei',
+    shortLabel: 'Start 9N Vietnam + 1 Wo. KL (mit Jurek!) → dann frei',
     flightsShort: '5 Flüge',
     badge: '🌟 Jureks Vorschlag · Platz 1',
     badgeClass: 'badge-gold',
-    title: 'Jureks Idee: 1 Woche Da Nang + 1 Woche Kuala Lumpur zusammen – danach seid ihr frei!',
+    title: 'Jureks Idee: 9 Nächte Vietnam zum Start + 1 Woche KL zusammen – danach seid ihr frei!',
     tags: ['top', 'all4', 'brunei'],
     flightsCount: '5 kurze Direktflüge',
     routeChips: [
@@ -95,12 +96,12 @@ const VARIANTS = [
       { label: 'Saigon 2N', code: 'SGN' }
     ],
     mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-BWN', 'BWN-SIN', 'SIN-SGN'],
-    pitch: 'Jureks persönlicher Lieblingsvorschlag: Erst eine entspannte Woche in Da Nang ankommen, dann fliegt Jurek eine volle Woche mit euch nach Kuala Lumpur. Danach fliegt Jurek wieder heim – und ihr habt fast 2 Wochen komplett freie Hand für Brunei, Singapur (oder eine Insel)!',
+    pitch: 'Passt direkt zu eurem Wunsch (erste Woche bis 10 Tage in Vietnam): Erst 1 Nacht Saigon + 8 Nächte entspannt bei Jurek in Da Nang ankommen, dann fliegt Jurek eine volle Woche mit euch nach Kuala Lumpur. Danach fliegt Jurek wieder heim – und ihr habt fast 2 Wochen komplett freie Hand für Brunei, Singapur (oder eine Insel)!',
     costTotal: 'ca. 3.500 – 4.500 € (für 2 Pers.)',
     costDetail: 'Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.400 € für Hotels & Essen (KL ist sehr bezahlbar!). Spar-Tipp: Mit 4 statt 7 Nächten Singapur auch nahe an 3.000 € machbar.',
     jurekOption: 'Genau 2 gemeinsame Wochen: erst 8 Tage Da Nang, dann 7 Tage zusammen in Kuala Lumpur – danach fliegt Jurek am 2.2. entspannt nach Da Nang zurück (noch vor Tết!).',
     pros: [
-      'Zwei volle gemeinsame Wochen (Da Nang + KL) ohne Stress',
+      'Genau 9 Nächte Vietnam zum Start (17.–26. Jan), danach 1 volle Woche KL mit Jurek',
       'Kuala Lumpur ist ideal zum gemeinsamen Entdecken & preislich top',
       'Danach 13 Tage maximale Freiheit für euch (z. B. Brunei + Singapur – Singapur ist zu zweit kinderleicht!)'
     ],
@@ -119,37 +120,39 @@ const VARIANTS = [
   {
     id: 'v_budget',
     rank: 2,
-    shortLabel: '💚 Unter 3.000 €: Da Nang + 1 Wo. KL (mit Jurek) + Singapur kompakt',
-    flightsShort: '4 Flüge',
+    shortLabel: '💚 Unter 3.000 €: 10N Vietnam → 1 Wo. KL (mit Jurek) → Penang → Singapur kompakt',
+    flightsShort: '4 Flüge + Zug',
     badge: '💚 Platz 2 · Budget-Sieger unter 3.000 €',
     badgeClass: 'badge-teal',
-    title: 'Preis-Leistungs-Sieger unter 3.000 €: Hotels mit Frühstück + 1 Woche KL mit Jurek!',
+    title: 'Unter 3.000 €: 10 Nächte Vietnam zum Start + 1 Woche KL mit Jurek + Penang & Singapur kompakt!',
     tags: ['top', 'relaxed'],
-    flightsCount: 'Nur 4 Direktflüge',
+    flightsCount: '4 Direktflüge + Zug/Kurzhop',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
-      { label: 'Da Nang 15N', code: 'DAD', isBase: true },
+      { label: 'Da Nang 9N', code: 'DAD', isBase: true },
       { label: 'KL 7N (mit Jurek)', code: 'KUL' },
+      { label: 'Penang / Insel 6N', code: 'PEN' },
       { label: 'Singapur 4N', code: 'SIN' },
       { label: 'Saigon 2N', code: 'SGN' }
     ],
-    mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-SIN', 'SIN-SGN'],
-    pitch: 'Speziell auf euren Wunsch (schöne Hotels mit Frühstück & unter 3.000 € für beide!) zugeschnitten: Viel günstige Zeit in Da Nang & KL, plus 4 knackige Tage für alle Singapur-Highlights – spart ca. 800 € gegenüber 7 Nächten Singapur!',
-    costTotal: 'ca. 2.500 – 2.950 € (für 2 Pers.)',
-    costDetail: '4 günstige Flüge ca. 210–320 € p.P. + ca. 2.050–2.350 € für schöne 3★/4★ Hotels mit Frühstück & Essen.',
-    jurekOption: 'Perfekt entspannt: 2 Wochen gemeinsam in Da Nang + 1 Woche zusammen in Kuala Lumpur – danach genießt ihr 4 Tage Singapur ganz entspannt zu zweit.',
+    mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-PEN', 'PEN-SIN', 'SIN-SGN'],
+    pitch: 'Verbindet alle drei Wünsche auf einmal: genau 10 Nächte Vietnam zum Start (17.–27. Jan), schöne Hotels mit Frühstück und realistisch unter 3.000 € für euch beide! Nach der gemeinsamen Woche in KL fahrt ihr günstig per Schnellzug (oder 1h-Flug) nach Penang/Langkawi und erlebt danach 4 knackige Tage alle Singapur-Highlights.',
+    costTotal: 'ca. 2.600 – 2.980 € (für 2 Pers.)',
+    costDetail: '4 günstige Flüge + Zug KL→Penang ca. 230–370 € p.P. + ca. 2.100–2.350 € für schöne 3★/4★ Hotels mit Frühstück & Essen.',
+    jurekOption: 'Perfekt eingeteilt: Erst 9 Nächte bei Jurek in Da Nang + 7 Nächte zusammen in Kuala Lumpur – am 3.2. fliegt Jurek entspannt vor Tết heim, und ihr genießt Penang & Singapur zu zweit.',
     pros: [
+      'Genau 10 Nächte Vietnam zum Start (17.–27. Jan) & danach 1 volle Woche KL mit Jurek',
       'Bleibt realistisch unter 3.000 € für 2 Personen (inkl. schöne Hotels mit Frühstück!)',
-      'Nur 4 kurze Flüge (KL → Singapur dauert nur 1 Std. oder per Luxusbus)',
-      'Eine volle gemeinsame Woche mit Jurek in Kuala Lumpur'
+      'Penang / Langkawi ist über Neujahr super bezahlbar und entspannt per Schnellzug (4 Std.) ab KL erreichbar'
     ],
     cons: [
-      'Brunei fällt für das Budget-Ziel weg; Singapur ist kompakt (4 Nächte reichen aber super für alle Highlights!)'
+      'Brunei fällt für das Budget-Ziel weg; Singapur ist kompakt (4 Nächte reichen aber super für alle Highlights und sparen ~700–900 €!)'
     ],
     schedule: [
       { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, duschen & erste Nacht ausschlafen.' },
-      { dates: '18. Jan – 2. Feb', nights: 15, city: 'Da Nang & Hoi An (Hotel mit Frühstück)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: '2 volle Wochen schönes Strandhotel mit Frühstück bei Jurek – günstig & entspannt vor Tết!' },
-      { dates: '2. – 9. Feb', nights: 7, city: 'Kuala Lumpur (1 Woche mit Jurek!)', shortCity: 'KL (mit Jurek)', code: 'KUL', colorKey: 'kl', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Top 4★ Hotel mit Frühstück & Pool zum kleinen Preis – gemeinsam KL & Neujahrs-Lichter erleben!' },
+      { dates: '18. – 27. Jan', nights: 9, city: 'Da Nang & Hoi An (Hotel mit Frühstück)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Mit Saigon zusammen genau 10 Nächte Vietnam zum Start – schönes Strandhotel mit Frühstück bei Jurek!' },
+      { dates: '27. Jan – 3. Feb', nights: 7, city: 'Kuala Lumpur (1 Woche mit Jurek!)', shortCity: 'KL (mit Jurek)', code: 'KUL', colorKey: 'kl', vibe: 'Top 4★ Hotel mit Frühstück & Pool zum kleinen Preis – gemeinsam 1 Woche KL genießen, dann fliegt Jurek am 3.2. vor Tết heim.' },
+      { dates: '3. – 9. Feb', nights: 6, city: 'Penang oder Strandinsel Langkawi', shortCity: 'Penang/Insel', code: 'PEN', colorKey: 'bonus', tetLabel: '🏮 Neujahr (CNY)', vibe: 'Bequem per modernem ETS-Zug (4 Std.) oder Kurzhop ab KL: koloniales George Town, Streetfood & günstige Top-Hotels über Neujahr!' },
       { dates: '9. – 13. Feb', nights: 4, city: 'Singapur kompakt (alle Highlights)', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: '4 knackige Nächte für Marina Bay, Gardens by the Bay & Chinatown – spart ~800 € gegenüber 7 Nächten!' },
       { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
     ]
@@ -157,41 +160,42 @@ const VARIANTS = [
   {
     id: 'v1',
     rank: 3,
-    shortLabel: 'Länger Da Nang → KL → Brunei → Singapur',
-    flightsShort: '5 Flüge',
-    badge: '🥉 Platz 3 · Am cleversten (mit Brunei)',
+    shortLabel: '🚆 Zug-Kombi: 10N Vietnam → Singapur → Zug nach KL → Brunei',
+    flightsShort: '4 Flüge + Zug',
+    badge: '🚆 Platz 3 · Mit Zug Singapur → KL + Brunei',
     badgeClass: 'badge-teal',
-    title: 'Erst länger bei Jurek ankommen, dann die große Rundreise',
-    tags: ['top', 'all4', 'brunei'],
-    flightsCount: '5 kurze Direktflüge',
+    title: '10 Nächte Vietnam → Singapur → mit dem Zug rüber nach KL → und dann Brunei!',
+    tags: ['top', 'all4', 'brunei', 'relaxed'],
+    flightsCount: 'Nur 4 Direktflüge + 1 Zugfahrt',
     routeChips: [
       { label: 'Saigon 1N', code: 'SGN' },
-      { label: 'Da Nang 12N', code: 'DAD', isBase: true },
-      { label: 'Kuala Lumpur 5N', code: 'KUL' },
-      { label: 'Brunei 3N', code: 'BWN' },
-      { label: 'Singapur 6N', code: 'SIN' },
+      { label: 'Da Nang 9N', code: 'DAD', isBase: true },
+      { label: 'Singapur 5N', code: 'SIN' },
+      { label: 'KL 8N per Zug', code: 'KUL' },
+      { label: 'Brunei 4N', code: 'BWN' },
       { label: 'Saigon 2N', code: 'SGN' }
     ],
-    mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-BWN', 'BWN-SIN', 'SIN-SGN'],
-    pitch: 'Logistisch die klügste Route: Ihr startet nach dem Langstreckenflug ganz entspannt bei Jurek in Da Nang (noch vor Tết!) und verlasst Vietnam genau vor dem großen Feiertags-Trubel.',
-    costTotal: 'ca. 3.400 – 4.400 € (für 2 Pers.)',
-    costDetail: 'Inlands-/Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.300 € für Hotels & Essen (ohne Langstrecke).',
-    jurekOption: 'Perfekt flexibel: Jurek hat euch 12 Tage bei sich und kann spontan nach KL, Brunei oder Singapur mitfliegen.',
+    mapLegs: ['SGN-DAD', 'DAD-SIN', 'SIN-KUL-TRAIN', 'KUL-BWN', 'BWN-SGN'],
+    pitch: 'Die superclevere Zug-Schleife für alle 4 Ziele mit nur 4 Flügen: Erst 10 Nächte in Vietnam starten (17.–27. Jan), dann noch VOR den teuren Neujahrs-Tagen nach Singapur! Von dort fahrt ihr ganz entspannt mit dem Zug rüber nach Kuala Lumpur (~18–25 € p.P., null Flughafen-Stress), weiter direkt ins ruhige Brunei und per Royal Brunei Direktflug zurück nach Saigon.',
+    costTotal: 'ca. 3.100 – 3.950 € (für 2 Pers.)',
+    costDetail: 'Nur 4 Flüge + Zug (~20 € p.P.) ca. 320–500 € p.P. + ca. 2.250–2.950 € für schöne Hotels mit Frühstück & Essen (Singapur noch vor Neujahr günstiger!).',
+    jurekOption: 'Erst 9 Nächte zusammen in Da Nang, und danach kann Jurek einfach für eure Woche in Kuala Lumpur dazustoßen (oder ihr genießt Singapur, KL & Brunei ganz entspannt zu zweit).',
     pros: [
-      'Nur 5 Direktflüge – kein umständliches Umsteigen wegen Brunei',
-      'Umgeht hohe Vietnam-Inlandsflugpreise rund um Tết (6.2.)',
-      'Klima- und Jetlag-Start ganz ruhig am Strand bei Jurek'
+      'Genau 10 Nächte Vietnam zum Start (17.–27. Jan) & alle 4 Wunschziele mit nur 4 Flügen!',
+      'Singapur noch vor Chinesisch Neujahr (günstigere Hotels!), dann entspannt mit modernem ETS-Zug + 5-Min.-Grenzshuttle nach KL',
+      'Günstiger Direktflug KL → Brunei (~55–100 €) und Royal Brunei Direktflug Brunei → Saigon'
     ],
     cons: [
-      'Insgesamt 4 Länderwechsel in 4 Wochen (aber alle Flüge unter 3 Std.)'
+      'Zug Singapur → KL besteht aus 5-Min.-Grenzshuttle nach Johor Bahru (ab Feb 2027 evtl. schon der neue RTS Link!) + direktem ETS-Schnellzug (gesamt ca. 4,5–5 Std., früh buchen)',
+      'Royal Brunei Direktflug Brunei → Saigon fliegt nicht jeden Tag – Flugtag vorab kurz abstimmen'
     ],
     schedule: [
       { dates: '17. – 18. Jan', nights: 1, city: 'Saigon (Kurzstopp)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Ankommen, kurz durchatmen & eine erste Nacht schlafen.' },
-      { dates: '18. – 30. Jan', nights: 12, city: 'Da Nang & Hoi An', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Ankommen bei Jurek, Strand, Hoi An Lampions & entspannte Ausflüge – noch vor Tết!' },
-      { dates: '30. Jan – 4. Feb', nights: 5, city: 'Kuala Lumpur', shortCity: 'Kuala Lumpur', code: 'KUL', colorKey: 'kl', vibe: 'Petronas Towers, Batu Caves, leckeres Essen & bezahlbares Top-Hotel.' },
-      { dates: '4. – 7. Feb', nights: 3, city: 'Brunei', shortCity: 'Brunei', code: 'BWN', colorKey: 'brunei', tetLabel: '🏮 über Tết (ruhig!)', vibe: 'Entspannte Oase genau über Tết/CNY: goldene Moscheen, Wasserdorf & Mangroven.' },
-      { dates: '7. – 13. Feb', nights: 6, city: 'Singapur', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Gardens by the Bay, Marina Bay & festliche Neujahrs-Lichter nach den Hauptfeiertagen.' },
-      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Entspannter Puffer vor dem Rückflug nach Deutschland am 15.2.' }
+      { dates: '18. – 27. Jan', nights: 9, city: 'Da Nang & Hoi An (bei Jurek)', shortCity: 'Da Nang', code: 'DAD', colorKey: 'danang', vibe: 'Zusammen mit Saigon genau 10 Nächte Vietnam zum Start: Strand, Hoi An Lampions & Ausflüge – noch vor Tết!' },
+      { dates: '27. Jan – 1. Feb', nights: 5, city: 'Singapur (noch vor Neujahr!)', shortCity: 'Singapur', code: 'SIN', colorKey: 'singapur', vibe: 'Direktflug ab Da Nang (2h 50m): Marina Bay, Gardens by the Bay & Streetfood – vor den teuren CNY-Tagen!' },
+      { dates: '1. – 9. Feb', nights: 8, city: 'Kuala Lumpur (🚆 mit dem Zug ab Singapur!)', shortCity: 'KL (🚆 Zug)', code: 'KUL', colorKey: 'kl', tetLabel: '🏮 Neujahr (CNY)', vibe: '5-Min.-Grenzshuttle + moderner ETS-Schnellzug direkt ins Zentrum (~20 € p.P.)! 1 Woche mit Jurek + Ausflug Malakka & Neujahrs-Lichter.' },
+      { dates: '9. – 13. Feb', nights: 4, city: 'Brunei (ruhiges Finale)', shortCity: 'Brunei', code: 'BWN', colorKey: 'brunei', vibe: 'Günstiger Direktflug ab KL (2h 20m): goldene Moscheen, Wasserdorf Kampong Ayer & entspannte Mangroven-Tour.' },
+      { dates: '13. – 15. Feb', nights: 2, city: 'Saigon (Puffer)', shortCity: 'Saigon', code: 'SGN', colorKey: 'saigon', vibe: 'Royal Brunei Direktflug ab Brunei (2h 05m) – sicherer Puffer vor dem Rückflug nach Deutschland am 15.2.' }
     ]
   },
   {
@@ -436,7 +440,10 @@ const CHEATSHEET_FLIGHTS = [
   { route: 'Saigon ↔ Da Nang', time: '1h 25m', airlines: 'Vietnam Airlines, VietJet', price: '45–95 € (Tết höher)' },
   { route: 'Da Nang ↔ Kuala Lumpur', time: '2h 55m', airlines: 'AirAsia, Malaysia Airlines', price: '65–120 €' },
   { route: 'Da Nang ↔ Singapur', time: '2h 50m', airlines: 'Vietnam Airlines, SQ, Scoot', price: '85–155 €' },
-  { route: 'Kuala Lumpur ↔ Singapur', time: '1h 05m', airlines: 'AirAsia, Scoot (od. Bus)', price: '35–75 €' },
+  { route: 'Singapur ↔ Kuala Lumpur (🚆 Zug)', time: '~4,5–5 Std.', airlines: '5-Min.-Shuttle + ETS-Zug', price: '18–25 €' },
+  { route: 'Kuala Lumpur ↔ Singapur (Flug)', time: '1h 05m', airlines: 'AirAsia, Scoot (od. Bus)', price: '35–75 €' },
+  { route: 'Kuala Lumpur ↔ Penang', time: '1h (Zug 4h)', airlines: 'AirAsia, ETS-Schnellzug', price: '15–60 €' },
+  { route: 'Penang ↔ Singapur', time: '1h 25m', airlines: 'Scoot, AirAsia', price: '45–90 €' },
   { route: 'Kuala Lumpur ↔ Brunei', time: '2h 20m', airlines: 'AirAsia, Royal Brunei', price: '55–110 €' },
   { route: 'Singapur ↔ Brunei', time: '2h 10m', airlines: 'Royal Brunei, Singapore Air', price: '90–160 €' },
   { route: 'Saigon ↔ Brunei', time: '2h 05m', airlines: 'Royal Brunei (direkt)', price: '110–180 €' },
@@ -446,6 +453,7 @@ const CHEATSHEET_FLIGHTS = [
 const CITY_COSTS = [
   { city: '🇻🇳 Da Nang & Hoi An', note: 'Gutes Strandhotel + tolles Essen', price: '80–130 € / Tag' },
   { city: '🇲🇾 Kuala Lumpur', note: 'Top 4★/5★ Hotels sehr bezahlbar', price: '100–160 € / Tag' },
+  { city: '🇲🇾 Penang / Langkawi', note: 'Günstige Top-Hotels + bestes Streetfood', price: '70–115 € / Tag' },
   { city: '🇧🇳 Brunei', note: 'Ruhiges Hotel + Ausflüge (2–3N)', price: '120–170 € / Tag' },
   { city: '🇸🇬 Singapur', note: 'Deutlich teurer bei Hotels, Essen günstig im Hawker', price: '220–320 € / Tag' },
   { city: '🇻🇳 Saigon (Kurzstopp)', note: '1–2 Nächte nahe Zentrum/Flughafen', price: '90–140 € / Tag' }
@@ -798,8 +806,10 @@ function renderMap(variantId) {
 
   labelEl.textContent = `Aktive Karte: Platz ${variant.rank} · ${variant.title}`;
   chipsEl.innerHTML = variant.mapLegs.map((leg) => {
+    const [fromCode, toCode] = leg.split('-');
     const info = FLIGHT_LEGS[leg];
-    return `<span class="map-leg-chip">${leg.replace('-', ' → ')}${info ? ' (' + info.duration + ')' : ''}</span>`;
+    const prefix = info && info.isTrain ? '🚆 ' : '';
+    return `<span class="map-leg-chip">${prefix}${fromCode} → ${toCode}${info ? ' (' + info.duration + ')' : ''}</span>`;
   }).join('');
 
   const usedCities = new Set();
@@ -827,23 +837,33 @@ function renderMap(variantId) {
     const lx = 0.25 * c1.x + 0.5 * mx + 0.25 * c2.x;
     const ly = 0.25 * c1.y + 0.5 * my + 0.25 * c2.y;
     const info = FLIGHT_LEGS[leg];
+    const isTrain = Boolean(info && info.isTrain);
 
     arcsHtml += `
       <path d="M ${c1.x} ${c1.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${c2.x} ${c2.y}"
             fill="none"
-            stroke="#E06D53"
-            stroke-width="3"
-            stroke-dasharray="7 5"
+            stroke="${isTrain ? '#0F5C5C' : '#E06D53'}"
+            stroke-width="${isTrain ? '3.2' : '3'}"
+            ${isTrain ? '' : 'stroke-dasharray="7 5"'}
             stroke-linecap="round"
-            marker-end="url(#arrowHead)" />
+            marker-end="url(#${isTrain ? 'arrowHeadTrain' : 'arrowHead'})" />
     `;
     if (info) {
-      arcsHtml += `
-        <g transform="translate(${lx.toFixed(1)}, ${ly.toFixed(1)})">
-          <rect x="-25" y="-11" width="50" height="20" rx="10" class="map-duration-bg" />
-          <text x="0" y="3" text-anchor="middle" class="map-duration-text">${info.duration}</text>
-        </g>
-      `;
+      if (isTrain) {
+        arcsHtml += `
+          <g transform="translate(${lx.toFixed(1)}, ${ly.toFixed(1)})">
+            <rect x="-28" y="-11" width="56" height="20" rx="10" class="map-duration-bg-train" />
+            <text x="0" y="3" text-anchor="middle" class="map-duration-text-train">${info.mapDuration || info.duration}</text>
+          </g>
+        `;
+      } else {
+        arcsHtml += `
+          <g transform="translate(${lx.toFixed(1)}, ${ly.toFixed(1)})">
+            <rect x="-25" y="-11" width="50" height="20" rx="10" class="map-duration-bg" />
+            <text x="0" y="3" text-anchor="middle" class="map-duration-text">${info.duration}</text>
+          </g>
+        `;
+      }
     }
   });
   arcsLayer.innerHTML = arcsHtml;

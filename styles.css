@@ -1330,6 +1330,19 @@ h1, h2, h3 {
   fill: #B9442A;
 }
 
+.map-duration-bg-train {
+  fill: #F0FDF9;
+  stroke: #0F5C5C;
+  stroke-width: 1.6;
+}
+
+.map-duration-text-train {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #0F5C5C;
+}
+
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1363,6 +1376,11 @@ h1, h2, h3 {
   background: var(--coral);
   vertical-align: middle;
   margin-right: 5px;
+  border-radius: 2px;
+}
+
+.legend-line-train {
+  background: var(--teal);
   border-radius: 2px;
 }
 
