@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <style>
     body {
       padding-bottom: 40px;
@@ -437,7 +437,14 @@
 
     const STYLE_CATEGORY_LABELS = {
       arrivalTransfer: 'Ankunft 17.1. (Direkt weiter vs. Saigon)',
+      bruneiVsIsland: 'Weiche: Brunei vs. Insel',
+      sinKulTransport: 'Singapur ↔ KL (Zug vs. Flug)',
+      singaporeDays: 'Nächte in Singapur',
+      hotelPriority: 'Hotel-Prioritäten (Hochhaus & Pool)',
+      danangTrips: 'Ausflüge in Da Nang',
       danangHotels: 'Da Nang Hochhaus-Hotels',
+      klHotels: 'Kuala Lumpur Hotel-Favoriten',
+      singapurHotels: 'Singapur Hotel-Favoriten',
       danangStay: 'Da Nang (Wohnen & Essen)',
       hotelMeals: 'Hotel-Verpflegung',
       accommodation: 'Unterkunft unterwegs',
@@ -566,6 +573,15 @@
       if (t === 'hotel_photo_click') {
         return {
           title: `📷 Hotel-Fotos angeschaut: ${ev.hotelName || ev.hotelId || ''}`,
+          detail: '',
+          cls: '',
+          isAction: true
+        };
+      }
+      if (t === 'hotel_tab_switch') {
+        const cityMap = { danang: '🇻🇳 Da Nang', kl: '🇲🇾 Kuala Lumpur', singapur: '🇸🇬 Singapur' };
+        return {
+          title: `🏨 Hotel-Tab gewechselt: ${cityMap[ev.city] || ev.city || ''}`,
           detail: '',
           cls: '',
           isAction: true

@@ -45,83 +45,195 @@ const DESTINATIONS = [
   }
 ];
 
-const DANANG_HOTELS = [
-  {
-    id: 'sala',
-    name: 'Sala Danang Beach Hotel',
-    stars: '4★+',
-    badge: '⭐ Preis-Leistungs-Tipp am Strand',
-    floors: '25 Etagen',
-    pool: 'Rooftop-Infinity-Pool (25. Stock)',
-    price: 'ca. 50–85 € / Nacht',
-    meals: 'Frühstück inkl.',
-    location: 'Direkt am My-Khe-Strand',
-    desc: 'Sehr beliebtes Strand-Hochhaus direkt gegenüber vom Sand mit Rooftop-Pool auf der 25. Etage, schönem Meerblick aus den oberen Zimmern & starkem Frühstücksbuffet.',
-    janNote: 'Offener Rooftop-Pool – im Januar am schönsten in der Mittagssonne.',
-    photoUrl: 'https://www.google.com/search?q=Sala+Danang+Beach+Hotel+Rooftop+Pool',
-    value: 'Sala Danang Beach Hotel (25 Etagen, Strand)'
+const CITY_HOTELS = {
+  danang: {
+    styleKey: 'danangHotels',
+    tabLabel: '🇻🇳 Da Nang',
+    tip: '<strong>❄️ Januar-Tipp zum Pool in Da Nang:</strong> Im Januar hat Da Nang angenehme <strong>20–25&nbsp;°C</strong>. Die offenen Rooftop-Pools hoch oben bieten eine Traum-Aussicht (perfekt in der Mittagssonne), können bei Wind aber frisch sein – beim <strong>Meliá Vinpearl (36 Etagen)</strong> gibt es zusätzlich einen <strong>beheizten Indoor-Pool</strong>!',
+    hotels: [
+      {
+        id: 'sala',
+        name: 'Sala Danang Beach Hotel',
+        stars: '4★+',
+        badge: '⭐ Preis-Leistungs-Tipp am Strand',
+        floors: '25 Etagen',
+        pool: 'Rooftop-Infinity-Pool (25. Stock)',
+        price: 'ca. 50–85 € / Nacht',
+        meals: 'Frühstück inkl.',
+        location: 'Direkt am My-Khe-Strand',
+        desc: 'Sehr beliebtes Strand-Hochhaus direkt gegenüber vom Sand mit Rooftop-Pool auf der 25. Etage, schönem Meerblick aus den oberen Zimmern & starkem Frühstücksbuffet.',
+        janNote: 'Offener Rooftop-Pool – im Januar am schönsten in der Mittagssonne.',
+        photoUrl: 'https://www.google.com/search?q=Sala+Danang+Beach+Hotel+Rooftop+Pool',
+        value: 'Sala Danang Beach Hotel (25 Etagen, Strand)'
+      },
+      {
+        id: 'haian',
+        name: 'HAIAN Beach Hotel & Spa',
+        stars: '4★',
+        badge: '💚 Besonders budgetfreundlich',
+        floors: '22 Etagen',
+        pool: 'Rooftop-Infinity-Pool (22. Stock)',
+        price: 'ca. 45–80 € / Nacht',
+        meals: 'Frühstück inkl.',
+        location: 'Direkt am My-Khe-Strand',
+        desc: 'Passt super zu eurem Budget-Ziel unter 3.000 €: Hochhaus direkt am Meer mit Infinity-Pool & Skybar auf dem Dach und großem Frühstück.',
+        janNote: 'Top Preis-Leistung für 8–9 Nächte im Hochhaus direkt am Meer.',
+        photoUrl: 'https://www.google.com/search?q=HAIAN+Beach+Hotel+Spa+Da+Nang+Rooftop+Pool',
+        value: 'HAIAN Beach Hotel & Spa (22 Etagen, Budget-Tipp)'
+      },
+      {
+        id: 'melia',
+        name: 'Meliá Vinpearl Danang Riverfront',
+        stars: '5★',
+        badge: '🌡️ Januar-Tipp: Beheizter Pool!',
+        floors: '36 Etagen',
+        pool: 'Beheizter Indoor-Pool + Außenpool',
+        price: 'ca. 55–95 € / Nacht',
+        meals: 'Frühstück buchbar',
+        location: 'Han-Fluss (Drachenbrücke)',
+        desc: 'Eines der höchsten Hotels der Stadt (36 Stockwerke): aus den oberen Etagen hat man einen riesigen Blick über Fluss, Brücken & Meer.',
+        janNote: 'Riesen-Plus im Januar: garantiert warm schwimmen im beheizten Indoor-Pool (ca. 5–10 Min. per Grab zum Strand).',
+        photoUrl: 'https://www.google.com/search?q=Melia+Vinpearl+Danang+Riverfront+Pool',
+        value: 'Meliá Vinpearl Riverfront (36 Etagen, beheizter Pool)'
+      },
+      {
+        id: 'peninsula',
+        name: 'Peninsula Hotel Danang',
+        stars: '5★',
+        badge: '✨ Modernes 5★-Strandhochhaus',
+        floors: '27–28 Etagen',
+        pool: 'Rooftop-Infinity-Pool (27. Stock)',
+        price: 'ca. 65–110 € / Nacht',
+        meals: 'Frühstück inkl.',
+        location: 'My-Khe-Strand / Son-Tra-Blick',
+        desc: 'Schickes 5-Sterne-Hochhaus direkt am Strand mit Blick bis zur grünen Halbinsel Son Tra & großer Lady-Buddha-Statue, geräumige obere Zimmer.',
+        janNote: 'Etwas ruhigere Strandlage, tolle Aussicht aus den oberen Stockwerken.',
+        photoUrl: 'https://www.google.com/search?q=Peninsula+Hotel+Danang+Rooftop+Pool',
+        value: 'Peninsula Hotel Danang (27 Etagen, 5★ Strand)'
+      },
+      {
+        id: 'sheraton',
+        name: 'Four Points by Sheraton Danang',
+        stars: '5★ Marriott',
+        badge: '🏙️ Höchstes Strand-Hochhaus (36. Stock!)',
+        floors: '36 Etagen',
+        pool: 'Rooftop-Pool (36. Stock) + Spa/Whirlpool',
+        price: 'ca. 85–135 € / Nacht',
+        meals: 'Frühstück buchbar',
+        location: 'Direkt am My-Khe-Strand',
+        desc: 'Das höchste internationale Strandhotel in Da Nang (Marriott, 36 Stockwerke) für maximale Höhe, Balkon-Meerblick und Panorama-Bar ganz oben.',
+        janNote: 'Etwas teurer; neben dem spektakulären 36.-Stock-Pool gibt es drinnen Whirlpool & Sauna.',
+        photoUrl: 'https://www.google.com/search?q=Four+Points+by+Sheraton+Danang+Rooftop+Pool',
+        value: 'Four Points by Sheraton (36 Etagen, höchstes Strandhotel)'
+      }
+    ]
   },
-  {
-    id: 'haian',
-    name: 'HAIAN Beach Hotel & Spa',
-    stars: '4★',
-    badge: '💚 Besonders budgetfreundlich',
-    floors: '22 Etagen',
-    pool: 'Rooftop-Infinity-Pool (22. Stock)',
-    price: 'ca. 45–80 € / Nacht',
-    meals: 'Frühstück inkl.',
-    location: 'Direkt am My-Khe-Strand',
-    desc: 'Passt super zu eurem Budget-Ziel unter 3.000 €: Hochhaus direkt am Meer mit Infinity-Pool & Skybar auf dem Dach und großem Frühstück.',
-    janNote: 'Top Preis-Leistung für 8–9 Nächte im Hochhaus direkt am Meer.',
-    photoUrl: 'https://www.google.com/search?q=HAIAN+Beach+Hotel+Spa+Da+Nang+Rooftop+Pool',
-    value: 'HAIAN Beach Hotel & Spa (22 Etagen, Budget-Tipp)'
+  kl: {
+    styleKey: 'klHotels',
+    tabLabel: '🇲🇾 Kuala Lumpur',
+    tip: '<strong>🔥 KL-Tipp (Hochhaus-Paradies &amp; Streetfood):</strong> In Kuala Lumpur herrschen <strong>28–32&nbsp;°C</strong> – perfekt zum Nachmittags-Chillen am Rooftop-Pool hoch über den Wolkenkratzern! Abends ist das beste Streetfood (z.&nbsp;B. Jalan Alor) direkt um die Ecke.',
+    hotels: [
+      {
+        id: 'sleeping_lion',
+        name: 'Sleeping Lion Suites',
+        stars: '4★',
+        badge: '💚 Preis-Leistungs-Knaller',
+        floors: '37+ Etagen',
+        pool: 'Infinity-Pool im 37. Stock',
+        price: 'ca. 45–80 € / Nacht',
+        meals: 'Frühstück buchbar',
+        location: 'Bukit Bintang (nah an Jalan Alor Streetfood)',
+        desc: 'Modernes Hochhaus mitten in Bukit Bintang mit riesigem Skyline-Pool auf der 37. Etage – nur wenige Gehminuten zur berühmten Streetfood-Meile Jalan Alor.',
+        janNote: 'Ganzjährig warm am Rooftop-Pool – ideal zum Nachmittags-Chillen nach dem Sightseeing!',
+        photoUrl: 'https://www.google.com/search?q=Sleeping+Lion+Suites+Kuala+Lumpur+Infinity+Pool',
+        value: 'Sleeping Lion Suites KL (37. Stock Pool, Budget-Hit)'
+      },
+      {
+        id: 'capri_kl',
+        name: 'Capri by Fraser, Bukit Bintang',
+        stars: '4★+',
+        badge: '🏙️ 41. Stock Skyline-Pool',
+        floors: '41+ Etagen',
+        pool: 'Rooftop-Infinity-Pool (41. Stock)',
+        price: 'ca. 80–120 € / Nacht',
+        meals: 'Frühstück buchbar',
+        location: 'Bukit Bintang (Zentrum)',
+        desc: 'Elegantes Hochhaus mit schön geräumigen Zimmern/Studios, sehr gutem Frühstücksbuffet und weitem Skyline-Blick vom 41. Stock.',
+        janNote: 'Super bequem für eine ganze Woche in KL – viel Komfort & zentral gelegen.',
+        photoUrl: 'https://www.google.com/search?q=Capri+by+Fraser+Bukit+Bintang+Rooftop+Pool',
+        value: 'Capri by Fraser KL (41. Stock Pool, Bukit Bintang)'
+      },
+      {
+        id: 'face_suites',
+        name: 'The Face Suites / Platinum (KLCC)',
+        stars: '5★',
+        badge: '🌟 51. Stock Petronas-Blick!',
+        floors: '51 Etagen',
+        pool: 'Berühmter Infinity-Pool (51. Stock!)',
+        price: 'ca. 60–100 € / Nacht',
+        meals: 'Frühstück optional / Cafés nebenan',
+        location: 'KLCC (nah an den Petronas Towers)',
+        desc: 'Einer der berühmtesten Wolkenkratzer-Pools der Welt im 51. Stock – beim Schwimmen schaut man direkt auf die Petronas Towers & den KL Tower.',
+        janNote: 'Bei der Buchung auf „mit Frühstück“ achten (oder ganz entspannt nebenan frühstücken).',
+        photoUrl: 'https://www.google.com/search?q=The+Face+Suites+Kuala+Lumpur+51+Floor+Pool',
+        value: 'The Face Suites KL (51. Stock, Petronas-Blick)'
+      }
+    ]
   },
-  {
-    id: 'melia',
-    name: 'Meliá Vinpearl Danang Riverfront',
-    stars: '5★',
-    badge: '🌡️ Januar-Tipp: Beheizter Pool!',
-    floors: '36 Etagen',
-    pool: 'Beheizter Indoor-Pool + Außenpool',
-    price: 'ca. 55–95 € / Nacht',
-    meals: 'Frühstück buchbar',
-    location: 'Han-Fluss (Drachenbrücke)',
-    desc: 'Eines der höchsten Hotels der Stadt (36 Stockwerke): aus den oberen Etagen hat man einen riesigen Blick über Fluss, Brücken & Meer.',
-    janNote: 'Riesen-Plus im Januar: garantiert warm schwimmen im beheizten Indoor-Pool (ca. 5–10 Min. per Grab zum Strand).',
-    photoUrl: 'https://www.google.com/search?q=Melia+Vinpearl+Danang+Riverfront+Pool',
-    value: 'Meliá Vinpearl Riverfront (36 Etagen, beheizter Pool)'
-  },
-  {
-    id: 'peninsula',
-    name: 'Peninsula Hotel Danang',
-    stars: '5★',
-    badge: '✨ Modernes 5★-Strandhochhaus',
-    floors: '27–28 Etagen',
-    pool: 'Rooftop-Infinity-Pool (27. Stock)',
-    price: 'ca. 65–110 € / Nacht',
-    meals: 'Frühstück inkl.',
-    location: 'My-Khe-Strand / Son-Tra-Blick',
-    desc: 'Schickes 5-Sterne-Hochhaus direkt am Strand mit Blick bis zur grünen Halbinsel Son Tra & großer Lady-Buddha-Statue, geräumige obere Zimmer.',
-    janNote: 'Etwas ruhigere Strandlage, tolle Aussicht aus den oberen Stockwerken.',
-    photoUrl: 'https://www.google.com/search?q=Peninsula+Hotel+Danang+Rooftop+Pool',
-    value: 'Peninsula Hotel Danang (27 Etagen, 5★ Strand)'
-  },
-  {
-    id: 'sheraton',
-    name: 'Four Points by Sheraton Danang',
-    stars: '5★ Marriott',
-    badge: '🏙️ Höchstes Strand-Hochhaus (36. Stock!)',
-    floors: '36 Etagen',
-    pool: 'Rooftop-Pool (36. Stock) + Spa/Whirlpool',
-    price: 'ca. 85–135 € / Nacht',
-    meals: 'Frühstück buchbar',
-    location: 'Direkt am My-Khe-Strand',
-    desc: 'Das höchste internationale Strandhotel in Da Nang (Marriott, 36 Stockwerke) für maximale Höhe, Balkon-Meerblick und Panorama-Bar ganz oben.',
-    janNote: 'Etwas teurer; neben dem spektakulären 36.-Stock-Pool gibt es drinnen Whirlpool & Sauna.',
-    photoUrl: 'https://www.google.com/search?q=Four+Points+by+Sheraton+Danang+Rooftop+Pool',
-    value: 'Four Points by Sheraton (36 Etagen, höchstes Strandhotel)'
+  singapur: {
+    styleKey: 'singapurHotels',
+    tabLabel: '🇸🇬 Singapur',
+    tip: '<strong>🍜 Singapur-Tipp (Pool + Hawker-Streetfood):</strong> Hotels kosten in Singapur etwas mehr, dafür gibt es direkt vor der Tür berühmte <strong>Hawker Center</strong> mit super Streetfood für nur 4–8&nbsp;€ pro Portion – perfekt passend zu eurem Wunsch!',
+    hotels: [
+      {
+        id: 'mercure_bugis',
+        name: 'Mercure Singapore Bugis',
+        stars: '4★',
+        badge: '⭐ Preis-Leistungs-Tipp + Hawker-Food',
+        floors: 'Hochhaus / Sky Deck',
+        pool: 'Rooftop-Infinity-Pool (7. Stock)',
+        price: 'ca. 150–210 € / Nacht',
+        meals: 'Frühstück buchbar',
+        location: 'Bugis (3 U-Bahn-Stationen & Albert Hawker)',
+        desc: 'Schickes 4★-Hotel im lebendigen Bugis-Viertel, nur 3–5 Gehminuten zu 3 U-Bahn-Linien und direkt beim bekannten Albert Centre Hawker Streetfood.',
+        janNote: 'Perfekt für euren Mix: morgens per U-Bahn los, nachmittags an den Dachpool, abends Streetfood!',
+        photoUrl: 'https://www.google.com/search?q=Mercure+Singapore+Bugis+Rooftop+Pool',
+        value: 'Mercure Singapore Bugis (Rooftop-Pool, Hawker-Nähe)'
+      },
+      {
+        id: 'ibis_albert',
+        name: 'ibis Styles Singapore Albert',
+        stars: '3★+',
+        badge: '💚 Budget-Retter für Singapur',
+        floors: 'Stadthotel mit Dachpool',
+        pool: 'Rooftop-Pool',
+        price: 'ca. 110–160 € / Nacht',
+        meals: 'Frühstück buchbar',
+        location: 'Rochor MRT / Bugis & Little India',
+        desc: 'Freundliches Mittelklasse-Hotel direkt an der U-Bahn Rochor – hält Singapur super im Budget-Rahmen mit tollem Streetfood direkt vor der Tür.',
+        janNote: 'Zimmer sind Singapur-typisch kompakt, dafür unschlagbarer Preis inkl. Dachpool & Lage!',
+        photoUrl: 'https://www.google.com/search?q=ibis+Styles+Singapore+Albert+Rooftop+Pool',
+        value: 'ibis Styles Albert SG (Budget-Retter, Dachpool)'
+      },
+      {
+        id: 'jen_orchard',
+        name: 'JEN Singapore Orchardgateway (Shangri-La)',
+        stars: '4★+',
+        badge: '🏙️ 47m Traum-Skyline-Pool!',
+        floors: '20 Etagen (Orchard Road)',
+        pool: '47m Rooftop-Infinity-Pool (360°-Blick)',
+        price: 'ca. 200–260 € / Nacht',
+        meals: 'Top-Frühstücksbuffet buchbar',
+        location: 'Orchard Road (direkter U-Bahn-Zugang)',
+        desc: 'Modernes Shangri-La-Hotel auf der 20. Etage mit einem spektakulären 47-Meter-Infinity-Pool über ganz Singapur und direktem Zugang zur U-Bahn Somerset.',
+        janNote: 'Etwas teurer, aber für 4–5 Nächte ein echtes Urlaubs-Highlight zum Nachmittags-Chillen!',
+        photoUrl: 'https://www.google.com/search?q=JEN+Singapore+Orchardgateway+Rooftop+Pool',
+        value: 'JEN Orchardgateway SG (47m Skyline-Pool, Shangri-La)'
+      }
+    ]
   }
-];
+};
+const DANANG_HOTELS = CITY_HOTELS.danang.hotels;
 
 const CITIES = {
   DAD: { code: 'DAD', name: 'Da Nang', x: 445, y: 128, isBase: true, sub: 'Bei Jurek' },
@@ -175,8 +287,8 @@ const VARIANTS = [
     ],
     mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-BWN', 'BWN-SIN', 'SIN-SGN'],
     pitch: 'Passt direkt zu eurem Wunsch (erste Woche bis 10 Tage in Vietnam): Erst 1 Nacht Saigon + 8 Nächte entspannt bei Jurek in Da Nang ankommen, dann fliegt Jurek eine volle Woche mit euch nach Kuala Lumpur. Danach fliegt Jurek wieder heim – und ihr habt fast 2 Wochen komplett freie Hand für Brunei, Singapur (oder eine Insel)!',
-    costTotal: 'ca. 3.500 – 4.500 € (für 2 Pers.)',
-    costDetail: 'Asienflüge ca. 330–530 € p.P. + ca. 2.500–3.400 € für Hotels & Essen (KL ist sehr bezahlbar!). Spar-Tipp: Mit 4 statt 7 Nächten Singapur auch nahe an 3.000 € machbar.',
+    costTotal: 'ca. 3.300 – 4.300 € (für 2 Pers.)',
+    costDetail: 'Asienflüge ca. 330–530 € p.P. + ca. 2.350–3.200 € für schöne Hochhaus-Hotels mit Frühstück & leckeres Streetfood (KL/Da Nang nachmittags perfekt am Pool!).',
     jurekOption: 'Genau 2 gemeinsame Wochen: erst 8 Tage Da Nang, dann 7 Tage zusammen in Kuala Lumpur – danach fliegt Jurek am 2.2. entspannt nach Da Nang zurück (noch vor Tết!).',
     pros: [
       'Genau 9 Nächte Vietnam zum Start (17.–26. Jan), danach 1 volle Woche KL mit Jurek',
@@ -215,8 +327,8 @@ const VARIANTS = [
     ],
     mapLegs: ['SGN-DAD', 'DAD-KUL', 'KUL-PEN', 'PEN-SIN', 'SIN-SGN'],
     pitch: 'Verbindet alle drei Wünsche auf einmal: genau 10 Nächte Vietnam zum Start (17.–27. Jan), schöne Hotels mit Frühstück und realistisch unter 3.000 € für euch beide! Nach der gemeinsamen Woche in KL fahrt ihr günstig per Schnellzug (oder 1h-Flug) nach Penang/Langkawi und erlebt danach 4 knackige Tage alle Singapur-Highlights.',
-    costTotal: 'ca. 2.600 – 2.980 € (für 2 Pers.)',
-    costDetail: '4 günstige Flüge + Zug KL→Penang ca. 230–370 € p.P. + ca. 2.100–2.350 € für schöne 3★/4★ Hotels mit Frühstück & Essen.',
+    costTotal: 'ca. 2.550 – 2.950 € (für 2 Pers.)',
+    costDetail: '4 günstige Flüge + Zug KL→Penang ca. 230–370 € p.P. + ca. 2.050–2.300 € für schöne Hotels (nur Frühstück + günstiges Streetfood & Hawker Centers).',
     jurekOption: 'Perfekt eingeteilt: Erst 9 Nächte bei Jurek in Da Nang + 7 Nächte zusammen in Kuala Lumpur – am 3.2. fliegt Jurek entspannt vor Tết heim, und ihr genießt Penang & Singapur zu zweit.',
     pros: [
       'Genau 10 Nächte Vietnam zum Start (17.–27. Jan) & danach 1 volle Woche KL mit Jurek',
@@ -254,9 +366,9 @@ const VARIANTS = [
       { label: 'Saigon 2N', code: 'SGN' }
     ],
     mapLegs: ['SGN-DAD', 'DAD-SIN', 'SIN-KUL-TRAIN', 'KUL-BWN', 'BWN-SGN'],
-    pitch: 'Die superclevere Zug-Schleife für alle 4 Ziele mit nur 4 Flügen: Erst 10 Nächte in Vietnam starten (17.–27. Jan), dann noch VOR den teuren Neujahrs-Tagen nach Singapur! Von dort fahrt ihr ganz entspannt mit dem Zug rüber nach Kuala Lumpur (~18–25 € p.P., null Flughafen-Stress), weiter direkt ins ruhige Brunei und per Royal Brunei Direktflug zurück nach Saigon.',
-    costTotal: 'ca. 3.100 – 3.950 € (für 2 Pers.)',
-    costDetail: 'Nur 4 Flüge + Zug (~20 € p.P.) ca. 320–500 € p.P. + ca. 2.250–2.950 € für schöne Hotels mit Frühstück & Essen (Singapur noch vor Neujahr günstiger!).',
+    pitch: 'Trifft exakt eure goldene Mitte zwischen Sparen (<3.000 €) und Mittelklasse (3.000–4.500 €) mit nur 4 Flügen: Erst 10 Nächte in Vietnam starten (17.–27. Jan), dann noch VOR Neujahr nach Singapur! Weiter per Zug nach KL (~18–25 € p.P.) und direkt ins ruhige Brunei – überall morgens gucken, nachmittags an den Hotelpool & abends Streetfood!',
+    costTotal: 'ca. 3.050 – 3.850 € (für 2 Pers.)',
+    costDetail: 'Nur 4 Flüge + Zug (~20 € p.P.) ca. 320–500 € p.P. + ca. 2.200–2.850 € für schöne Hotels mit Frühstück & Streetfood/Hawker (Singapur vor Neujahr günstiger!).',
     jurekOption: 'Erst 9 Nächte zusammen in Da Nang, und danach kann Jurek einfach für eure Woche in Kuala Lumpur dazustoßen (oder ihr genießt Singapur, KL & Brunei ganz entspannt zu zweit).',
     pros: [
       'Genau 10 Nächte Vietnam zum Start (17.–27. Jan) & alle 4 Wunschziele mit nur 4 Flügen!',
@@ -540,7 +652,14 @@ const CITY_COSTS = [
 const TOTAL_NIGHTS = 29;
 const STYLE_KEYS = [
   'arrivalTransfer',
+  'bruneiVsIsland',
+  'sinKulTransport',
+  'singaporeDays',
+  'hotelPriority',
+  'danangTrips',
   'danangHotels',
+  'klHotels',
+  'singapurHotels',
   'danangStay',
   'hotelMeals',
   'accommodation',
@@ -557,7 +676,14 @@ const defaultState = {
   votes: {},
   style: {
     arrivalTransfer: '',
+    bruneiVsIsland: '',
+    sinKulTransport: '',
+    singaporeDays: '',
+    hotelPriority: [],
+    danangTrips: [],
     danangHotels: [],
+    klHotels: [],
+    singapurHotels: [],
     danangStay: '',
     hotelMeals: '',
     accommodation: [],
@@ -571,11 +697,21 @@ const defaultState = {
   confirmedAt: '',
   resetEpochSeen: 0,
   activeFilter: 'top',
-  activeMapVariant: 'v0'
+  activeMapVariant: 'v0',
+  activeHotelCity: 'danang'
 };
 
 function createEmptyStyle() {
-  return { ...defaultState.style, danangHotels: [], accommodation: [], food: [] };
+  return {
+    ...defaultState.style,
+    hotelPriority: [],
+    danangTrips: [],
+    danangHotels: [],
+    klHotels: [],
+    singapurHotels: [],
+    accommodation: [],
+    food: []
+  };
 }
 
 let state = loadState();
@@ -891,13 +1027,41 @@ function renderDestinations() {
   }).join('');
 }
 
-// Render Curated High-Rise Hotels in Da Nang
+function updateHotelTabBadges() {
+  document.querySelectorAll('.hotel-city-tab').forEach((tab) => {
+    const cKey = tab.dataset.hotelCity;
+    const cfg = CITY_HOTELS[cKey];
+    if (!cfg) return;
+    const active = cKey === (CITY_HOTELS[state.activeHotelCity] ? state.activeHotelCity : 'danang');
+    const pickedCount = Array.isArray(state.style[cfg.styleKey]) ? state.style[cfg.styleKey].length : 0;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    tab.textContent = pickedCount > 0
+      ? `${cfg.tabLabel} (${cfg.hotels.length} · ❤️${pickedCount})`
+      : `${cfg.tabLabel} (${cfg.hotels.length})`;
+  });
+}
+
+// Render Curated High-Rise Hotels (Da Nang, Kuala Lumpur & Singapur tabs)
 function renderDanangHotels() {
+  const cityKey = CITY_HOTELS[state.activeHotelCity] ? state.activeHotelCity : 'danang';
+  const cfg = CITY_HOTELS[cityKey];
+  updateHotelTabBadges();
+
+  const tipEl = document.getElementById('hotel-city-tip');
+  if (tipEl) {
+    tipEl.innerHTML = cfg.tip;
+  }
+
   const grid = document.getElementById('danang-hotels-grid');
   if (!grid) return;
-  const pickedList = Array.isArray(state.style.danangHotels) ? state.style.danangHotels : [];
+  grid.dataset.styleKey = cfg.styleKey;
+  grid.dataset.multi = 'true';
 
-  grid.innerHTML = DANANG_HOTELS.map((h) => {
+  const pickedList = Array.isArray(state.style[cfg.styleKey]) ? state.style[cfg.styleKey] : [];
+  const noteHeading = cityKey === 'danang' ? '❄️ Januar-Hinweis:' : '💡 Hinweis:';
+
+  grid.innerHTML = cfg.hotels.map((h) => {
     const picked = pickedList.includes(h.value);
     return `
       <article class="hotel-card ${picked ? 'hotel-card-picked' : ''}">
@@ -914,7 +1078,7 @@ function renderDanangHotels() {
           <span class="hotel-spec-chip">💶 ${h.price}</span>
         </div>
         <p class="hotel-desc">${h.desc}</p>
-        <div class="hotel-jan-note">❄️ <strong>Januar-Hinweis:</strong> ${h.janNote}</div>
+        <div class="hotel-jan-note"><strong>${noteHeading}</strong> ${h.janNote}</div>
         <div class="hotel-actions">
           <button type="button" class="style-pill hotel-pick-btn ${picked ? 'active' : ''}" data-value="${h.value}" aria-pressed="${picked ? 'true' : 'false'}">
             ${picked ? '❤️ Als Favorit gemerkt' : '🤍 Gefällt mir!'}
@@ -1210,6 +1374,7 @@ function renderPreferencesAndSummary() {
       }
     });
   });
+  updateHotelTabBadges();
 
   const commentEl = document.getElementById('parent-comment');
   if (commentEl && commentEl.value !== state.comment) {
@@ -1293,7 +1458,14 @@ function buildCleanSummaryHtml(yesVariants, maybeVariants, noVariants) {
 
   const styleLabels = [
     { key: 'arrivalTransfer', label: 'Ankunft 17.1. (Weiterflug)' },
+    { key: 'bruneiVsIsland', label: 'Weiche: Brunei vs. Insel' },
+    { key: 'sinKulTransport', label: 'Singapur ↔ KL (Zug vs. Flug)' },
+    { key: 'singaporeDays', label: 'Nächte in Singapur' },
+    { key: 'hotelPriority', label: 'Hotel-Prioritäten (Hochhaus & Pool)' },
+    { key: 'danangTrips', label: 'Ausflüge in Da Nang' },
     { key: 'danangHotels', label: 'Da Nang Hotel-Favoriten' },
+    { key: 'klHotels', label: 'Kuala Lumpur Hotel-Favoriten' },
+    { key: 'singapurHotels', label: 'Singapur Hotel-Favoriten' },
     { key: 'danangStay', label: 'Da Nang (Wohnen & Essen)' },
     { key: 'hotelMeals', label: 'Hotel-Verpflegung' },
     { key: 'accommodation', label: 'Unterkunft unterwegs' },
@@ -1373,8 +1545,9 @@ function setupSectionObservers() {
     { selector: '#timeline-overview-section', name: 'Schritt 1: Zeitplan-Vergleich' },
     { selector: '#variants-section', name: 'Schritt 2: 9 Routen-Karten' },
     { selector: '#map-section', name: 'Flugkarte' },
-    { selector: '#danang-hotels-section', name: 'Da Nang Hochhaus-Hotels' },
+    { selector: '#danang-hotels-section', name: 'Hochhaus-Hotels (Da Nang, KL, SG)' },
     { selector: '#wishlist-section', name: 'Schritt 3: Städte-Wünsche' },
+    { selector: '#next-decisions-section', name: 'Neu: 5 konkrete Detail-Fragen' },
     { selector: '#style-section', name: 'Reisestil & Da Nang Wohnen' },
     { selector: '#cheatsheet-section', name: 'Flug- & Kosten-Übersicht' },
     { selector: '#send-section', name: 'Schritt 4: Abschluss & Bestätigung' }
@@ -1518,8 +1691,21 @@ function setupEventListeners() {
     });
   }, true);
 
-  // Optional pills (arrival transfer, Da Nang hotel favorites & Reisestil) + hotel photo clicks
+  // Optional pills (arrival transfer, concrete details, hotel favorites & Reisestil) + hotel tabs + photo clicks
   document.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('.hotel-city-tab');
+    if (tabBtn) {
+      const nextCity = tabBtn.dataset.hotelCity;
+      if (nextCity && CITY_HOTELS[nextCity] && nextCity !== state.activeHotelCity) {
+        state.activeHotelCity = nextCity;
+        saveState();
+        renderDanangHotels();
+        renderPreferencesAndSummary();
+        trackEvent('hotel_tab_switch', { city: nextCity });
+      }
+      return;
+    }
+
     const photoLink = e.target.closest('.hotel-photo-link');
     if (photoLink) {
       trackEvent('hotel_photo_click', {

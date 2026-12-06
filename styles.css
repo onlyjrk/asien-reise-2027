@@ -295,6 +295,24 @@ h1, h2, h3 {
   border: 1.5px solid #86EFAC;
 }
 
+.status-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 9px 0 4px;
+}
+
+.status-pill-chip {
+  display: inline-block;
+  background: #FFFFFF;
+  border: 1px solid #86EFAC;
+  color: #14532D;
+  font-size: 0.81rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
 .info-saigon {
   background: #F4F6FA;
   border-color: #CBD5E1;
@@ -1302,7 +1320,51 @@ h1, h2, h3 {
   box-shadow: 0 3px 10px rgba(15, 92, 92, 0.22);
 }
 
-/* Da Nang Curated High-Rise Hotels */
+/* Da Nang, KL & Singapur Curated High-Rise Hotels */
+.hotel-city-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hotel-city-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hotel-city-tab:hover {
+  border-color: var(--teal);
+}
+
+.hotel-city-tab.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(15, 92, 92, 0.22);
+}
+
+.style-done-note {
+  display: inline-block;
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+  color: #14532D;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
 .hotel-january-tip {
   background: #FFFBEB;
   border: 1px solid #FCD34D;
