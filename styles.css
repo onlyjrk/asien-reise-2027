@@ -2068,3 +2068,692 @@ textarea#parent-comment:focus {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
 }
+
+/* =========================================================
+   Komplett-Reiseplan (reiseplan.html)
+   ========================================================= */
+.btn-wa-share {
+  background: var(--wa-green);
+  color: #082F16;
+  border: 1.5px solid var(--wa-green-dark);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-wa-share:hover {
+  background: #20BD5A;
+  color: #062511;
+}
+
+.master-presets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 720px) {
+  .master-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.preset-btn.active {
+  background: var(--teal-light);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.12);
+}
+
+.preset-btn strong {
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+.preset-price {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #C7DFDC;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.preset-btn.active .preset-price {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.preset-desc {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.master-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: #FEF9EC;
+  border: 1.5px solid #F0D28C;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.master-toggle-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.master-toggle-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.master-toggle-row strong {
+  font-size: 0.96rem;
+  color: #5B3E07;
+}
+
+.master-toggle-row small {
+  font-size: 0.85rem;
+  color: #70521A;
+  line-height: 1.4;
+}
+
+.master-totals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .master-totals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.master-total-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.master-total-card.is-main-total {
+  background: linear-gradient(155deg, #0F5C5C 0%, #0A4141 100%);
+  border-color: var(--teal-dark);
+  color: #FFFFFF;
+}
+
+.mt-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.master-total-card.is-main-total .mt-label {
+  color: #CBE7E4;
+}
+
+.mt-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.25rem, 4.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.master-total-card.is-main-total .mt-value {
+  color: #FFFFFF;
+}
+
+.mt-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.master-total-card.is-main-total .mt-sub {
+  color: #E2F2F0;
+}
+
+/* Payment Strategy Guide */
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 780px) {
+  .payment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.payment-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-top: 5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.payment-card-vn {
+  border-top-color: #C2410C;
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 42%);
+}
+
+.payment-card-fx {
+  border-top-color: #15803D;
+  background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 42%);
+}
+
+.pay-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.pay-card-head h3 {
+  font-size: 1.05rem;
+  margin: 0;
+  flex: 1 1 200px;
+}
+
+.pay-sum-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-card-vn .pay-sum-pill {
+  background: #FFEDD5;
+  color: #9A3412;
+  border: 1px solid #FDBA74;
+}
+
+.payment-card-fx .pay-sum-pill {
+  background: #DCFCE7;
+  color: #14532D;
+  border: 1px solid #86EFAC;
+}
+
+.pay-card-desc {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.payment-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.payment-card code {
+  background: #F1F5F9;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84em;
+  color: var(--text);
+}
+
+.payment-savings-banner {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-light);
+  border: 1.5px solid #F0D28C;
+  font-size: 0.94rem;
+  color: #5B3E07;
+}
+
+.pay-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+}
+
+.pay-badge-vn,
+.pay-badge-fx {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.pay-badge-vn {
+  background: #FFEDD5;
+  color: #9A3412;
+  border: 1px solid #FDBA74;
+}
+
+.pay-badge-fx {
+  background: #DCFCE7;
+  color: #14532D;
+  border: 1px solid #86EFAC;
+}
+
+.pay-hint-inline {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Itinerary Timeline & Cards */
+.itinerary-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transport-leg-card {
+  background: #F8FAFC;
+  border: 1.5px dashed #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.transport-leg-card.is-train-leg {
+  background: #F0FDF4;
+  border-color: #4ADE80;
+}
+
+.transport-leg-card.is-booked-card,
+.itinerary-stop-card.is-booked-card {
+  border-color: var(--wa-green-dark);
+  box-shadow: 0 0 0 2px rgba(29, 168, 81, 0.14);
+}
+
+.transport-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.transport-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.transport-price {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--teal-dark);
+  white-space: nowrap;
+}
+
+.transport-price small {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.transport-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.itinerary-stop-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 6px solid var(--teal);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.itinerary-stop-card.is-skipped-stop {
+  padding: 16px 18px;
+  opacity: 0.88;
+  background: #F8FAFC;
+}
+
+.stop-skipped-note {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.stop-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stop-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.itinerary-stop-card h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.stop-dates-line {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.selected-hotel-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.selected-hotel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.selected-hotel-top strong {
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.selected-hotel-cost {
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-size: 0.96rem;
+  white-space: nowrap;
+}
+
+.selected-hotel-cost small {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.hotel-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px 18px;
+  text-align: center;
+  background: linear-gradient(145deg, #E6F3F2 0%, #D5E8E6 55%, #F3EFE7 100%);
+  color: var(--teal-dark);
+}
+
+.hotel-photo-placeholder .ph-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.hotel-photo-placeholder .ph-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.hotel-photo-placeholder .ph-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 340px;
+}
+
+.hotel-swap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hotel-swap-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hotel-swap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swap-pill {
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.swap-pill:hover {
+  border-color: var(--teal);
+}
+
+.swap-pill.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.swap-pill small {
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.stop-highlights-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.booking-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.booking-link-btn,
+.btn-book-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-book-primary {
+  background: var(--teal);
+  color: #FFFFFF;
+  border: 1.5px solid var(--teal);
+}
+
+.btn-book-primary:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+.booking-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.booking-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--wa-green-dark);
+  cursor: pointer;
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* Master Checklist Table */
+.master-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.master-table {
+  min-width: 620px;
+}
+
+.master-table tr.row-booked {
+  background: #F0FDF4;
+}
+
+.master-table tr.table-sum-row {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+}
+
+.master-table tr.table-sum-row td {
+  border-bottom: none;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.table-book-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.table-book-link:hover {
+  background: #CBE7E4;
+}
+
+/* Print View */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0;
+    background: #FFFFFF;
+  }
+
+  .hero {
+    border-radius: 0;
+    box-shadow: none;
+    padding: 18px 0;
+  }
+
+  .itinerary-stop-card,
+  .transport-leg-card,
+  .payment-card,
+  .cheat-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .hotel-swap-wrap {
+    display: none !important;
+  }
+}

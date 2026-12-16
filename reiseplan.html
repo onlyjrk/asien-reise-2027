@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euer fertiger Asien-Urlaub 2027 · Komplett-Reiseplan &amp; Buchungslinks</title>
+  <meta name="description" content="Buchungsfertiger 29-Nächte-Komplettplan (17.01.–15.02.2027) für Mutti &amp; Papi: Da Nang, Singapur, Zug nach Kuala Lumpur &amp; Brunei inkl. Direktlinks, Live-Rechner &amp; Zahlungs-Check." />
+  <meta property="og:title" content="Euer fertiger Asien-Urlaub 2027 ✈️🌴 · Komplett-Reiseplan" />
+  <meta property="og:description" content="29 Nächte (17.01.–15.02.2027): Da Nang, Singapur, Zug nach Kuala Lumpur &amp; Brunei – alle Hotels, Flüge &amp; Buchungslinks an einem Ort!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://onlyjrk.github.io/asien-reise-2027/assets/hotels/sala.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">Buchungsfertiger Komplett-Plan · Für Mutti &amp; Papi</div>
+      <h1>Euer fertiger Asien-Urlaub 2027 ✈️🌴</h1>
+      <div class="date-pills">
+        <span class="date-pill">📅 <strong>So 17. Jan – Mo 15. Feb 2027</strong></span>
+        <span class="date-pill highlight-pill">🌙 <strong>29 Nächte</strong> · Alle 4 Länder + 🚆 Zug</span>
+        <span class="date-pill">🏮 Tết / CNY: <strong>6. Feb (in KL)</strong></span>
+      </div>
+      <p class="hero-intro">
+        Hallo Mama &amp; Papa! Hier ist mein kompletter, fertiger Urlaubs-Vorschlag für eure <strong>29 Nächte</strong>: <strong>10 Tage Vietnam zum Start</strong>, schöne Hochhaus-Hotels mit <strong>Pool &amp; nur Frühstück</strong>, abends Streetfood, <strong>1 Woche KL mit mir</strong> und der <strong>Direktflug aus Brunei am Sonntag (BI 383)</strong>. Alles lässt sich direkt anklicken – inkl. Live-Preisrechner und klarer Aufteilung, <strong>was ihr selbst buchen könnt und was ich über mein vietnamesisches Konto günstiger buche!</strong>
+      </p>
+      <div class="hero-actions no-print">
+        <button type="button" id="wa-share-btn" class="btn btn-wa-share">📲 Per WhatsApp teilen</button>
+        <button type="button" id="copy-wa-btn" class="btn btn-secondary">📋 Text kopieren</button>
+        <a href="#master-checklist-section" class="btn btn-primary">📋 Buchungs-Liste ↓</a>
+        <a href="#payment-strategy-section" class="btn btn-secondary">💳 Wer bucht was?</a>
+        <button type="button" id="print-plan-btn" class="btn btn-secondary">🖨️ Drucken / PDF</button>
+        <a href="./" class="btn btn-secondary">← Zur Ideen-Seite</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Presets & Live Totals -->
+    <section id="master-budget-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Schritt 1 · 1-Klick-Paket wählen</span>
+        <h2>💶 Paket &amp; Live-Gesamtpreis (für 2 Personen)</h2>
+        <p class="section-sub">
+          Tippt auf ein Paket – oder tauscht unten bei jeder Etappe einfach ein einzelnes Hotel aus. Alle Preise &amp; Links passen sich sofort live an! <em>(Ohne Langstreckenflug Deutschland ↔ Saigon, der schon gebucht ist.)</em>
+        </p>
+      </div>
+
+      <div id="master-presets" class="master-presets"></div>
+
+      <label class="master-toggle-row no-print">
+        <input type="checkbox" id="direct-onward-toggle" />
+        <span>
+          <strong>✈️ Am 17.01. direkt weiterfliegen nach Da Nang</strong>
+          <small>Ohne 1. Nacht in Saigon → +1 Nacht in Da Nang (10 Nächte!), Flug &amp; Hoteldaten aktualisieren sich automatisch.</small>
+        </span>
+      </label>
+
+      <div class="master-totals-grid">
+        <div class="master-total-card">
+          <div class="mt-label">4 Flüge + 1 Zug</div>
+          <div class="mt-value" id="sum-transport">835 €</div>
+          <div class="mt-sub">2 Pers. inkl. 20 kg Gepäck</div>
+        </div>
+        <div class="master-total-card">
+          <div class="mt-label">Hotels (mit Frühstück)</div>
+          <div class="mt-value" id="sum-hotels">2.614 €</div>
+          <div class="mt-sub" id="sum-nights-label">29 Nächte (2 Pers.)</div>
+        </div>
+        <div class="master-total-card is-main-total">
+          <div class="mt-label">Vorab-Buchungen gesamt</div>
+          <div class="mt-value" id="sum-prebook">3.449 €</div>
+          <div class="mt-sub" id="progress-badge">0 / 11 gebucht</div>
+        </div>
+        <div class="master-total-card">
+          <div class="mt-label">Inkl. Taschengeld vor Ort</div>
+          <div class="mt-value" id="sum-grand">4.339 €</div>
+          <div class="mt-sub" id="sum-pocket">+ 890 € vor Ort</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Vietnamese Bank Account vs 0%-FX Card Guide -->
+    <section id="payment-strategy-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Wer klickt &amp; bucht was? · Wo bezahlt man am wenigsten?</span>
+        <h2>💳 VN-Konto vs. selbst buchen (einfach erklärt)</h2>
+        <p class="section-sub">
+          Klare Antwort: <strong>Vietnam-Bausteine lieber Jurek über sein VN-Konto buchen lassen</strong> (spart spürbar Gebühren!). <strong>Singapur, Zug, Kuala Lumpur &amp; Brunei könnt ihr direkt selbst anklicken &amp; mit einer 0-%-Fremdwährungs-Karte in Landeswährung zahlen.</strong>
+        </p>
+      </div>
+
+      <div class="payment-grid">
+        <div class="payment-card payment-card-vn">
+          <div class="pay-card-head">
+            <h3>🇻🇳 Lieber Jurek über sein VN-Konto buchen lassen · spart Gebühren!</h3>
+            <strong id="pay-vn-amount" class="pay-sum-pill">–</strong>
+          </div>
+          <p class="pay-card-desc"><strong>Am günstigsten für alles mit Vietnam-Start (VND / VietQR / NAPAS):</strong></p>
+          <ul>
+            <li><strong>Flüge ab Vietnam:</strong> <code>SGN → DAD</code> &amp; <code>DAD → SIN</code> (bei VietJet entfallen per VietQR/NAPAS teure Auslandskarten-Gebühren!).</li>
+            <li><strong>Hotels in Vietnam:</strong> Saigon (An- &amp; Abreise) und Da Nang direkt in <strong>VND</strong>.</li>
+            <li><strong>Ganz einfache Verrechnung:</strong> Ihr überweist den EUR-Betrag einfach auf Jureks deutsches Konto oder wir verrechnen es entspannt in Da Nang.</li>
+          </ul>
+        </div>
+
+        <div class="payment-card payment-card-fx">
+          <div class="pay-card-head">
+            <h3>✅ Könnt ihr direkt selbst anklicken &amp; buchen!</h3>
+            <strong id="pay-fx-amount" class="pay-sum-pill">–</strong>
+          </div>
+          <p class="pay-card-desc"><strong>Am günstigsten für SG, Malaysia &amp; Brunei (0-%-FX-Karte in Landeswährung):</strong></p>
+          <ul>
+            <li><strong>Warum selbst?</strong> Normale VN-Bankkarten (Vietcombank/VPBank) nehmen <strong>1,5–2,5 %</strong> Fremdwährungsgebühr auf <code>MYR</code>/<code>BND</code> (Ausnahme: z.&nbsp;B. Techcombank 0-%-Aktion nur für <code>SGD</code>).</li>
+            <li><strong>Mit deutscher 0-%-FX-Karte (Wise, Revolut, DKB, Hanseatic):</strong> <strong>Singapur in SGD</strong>, <strong>KTMB-Zug, KL &amp; KUL→BWN in MYR</strong>, <strong>Brunei &amp; BWN→SGN in BND</strong>!</li>
+            <li><strong>Größte Falle vermeiden:</strong> Bei Agoda, Booking &amp; Airlines <em>NIEMALS</em> „in EUR bezahlen“ wählen (oft <strong>4–6 % Aufschlag!</strong>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="payment-savings-banner">
+        💰 <strong>Geschätzte Gebühren-Ersparnis</strong> durch diese Aufteilung statt naiver EUR-Abrechnung / DCC: <strong id="pay-savings-amount">ca. 160 – 225 €</strong>
+      </div>
+    </section>
+
+    <!-- Section 3: Complete Turnkey 29-Night Itinerary -->
+    <section id="itinerary-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Schritt 2 · Komplett-Ablauf Tag für Tag</span>
+        <h2>🗺️ Alle 6 Etappen mit Fotos, Hotels &amp; Direktlinks</h2>
+        <p class="section-sub">
+          Von oben nach unten einfach durcharbeiten – jeder Flug, die Zugfahrt und jedes Hotel hat fertige Links mit euren echten <strong>2027er Daten</strong> und dem passenden Zahlungs-Badge.
+        </p>
+      </div>
+
+      <div id="itinerary-container" class="itinerary-container"></div>
+    </section>
+
+    <!-- Section 4: Compact Booking Master Table -->
+    <section id="master-checklist-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Auf einen Blick · Zum Abhaken</span>
+        <h2>📋 Kompakte Buchungs-Liste (alle Links &amp; Preise)</h2>
+        <p class="section-sub">
+          Perfekt zum Vorlegen oder gemeinsamen Durchklicken. Häkchen werden nur lokal in eurem Browser gespeichert.
+        </p>
+      </div>
+
+      <div class="cheat-card">
+        <div class="table-scroll master-table-wrap">
+          <table class="data-table master-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Baustein</th>
+                <th>Preis (2 P.)</th>
+                <th>Zahlart</th>
+                <th>Link</th>
+                <th>OK</th>
+              </tr>
+            </thead>
+            <tbody id="master-checklist-tbody"></tbody>
+          </table>
+        </div>
+        <div class="reset-row no-print" style="margin-top: 14px;">
+          <button type="button" id="reset-master-btn" class="btn-text-subtle">Häkchen &amp; Paket auf „Goldene Mitte“ zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Visa & Arrival Cards -->
+    <section id="visa-box" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Kurz vor Abflug · Kostenlos</span>
+        <h2>🛂 Einreise &amp; Online-Anmeldungen (deutscher Pass)</h2>
+      </div>
+      <div class="info-grid-2">
+        <div class="info-card info-weather">
+          <div class="info-icon" aria-hidden="true">✅</div>
+          <div>
+            <h3>Alle 4 Länder visafrei!</h3>
+            <p>
+              <strong>Vietnam:</strong> 45 Tage visafrei · <strong>Singapur, Malaysia &amp; Brunei:</strong> je 90 Tage visafrei. Reisepass muss bei Einreise noch mind. 6 Monate gültig sein!
+            </p>
+          </div>
+        </div>
+        <div class="info-card info-bank">
+          <div class="info-icon" aria-hidden="true">📝</div>
+          <div>
+            <h3>3 kostenlose Online-Karten (ab 3 Tage vorher)</h3>
+            <p>
+              • <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener"><strong>SG Arrival Card</strong> (Singapur) ↗</a><br />
+              • <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener"><strong>MDAC</strong> (Malaysia) ↗</a><br />
+              • <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener"><strong>E-Arrival Card</strong> (Brunei) ↗</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Mit ❤️ zusammengestellt von Jurek · Alle Preise sind grobe Richtwerte (Stand Dez 2026) für 2 Personen. Flugtage (insb. Royal Brunei BI 383 sonntags) vor dem endgültigen Kauf kurz live prüfen!</p>
+    </div>
+  </footer>
+
+  <div class="sticky-bottom-bar no-print">
+    <div class="sticky-progress">
+      <span id="sticky-total-text">Vorab: 3.449 € (29N)</span>
+      <span id="sticky-progress-text" class="sticky-likes">0 von 11 Bausteinen gebucht</span>
+    </div>
+    <a href="#master-checklist-section" class="btn btn-confirm-sm">Zur Liste ↓</a>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="reiseplan.js?v=11"></script>
+</body>
+</html>
