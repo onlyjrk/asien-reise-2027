@@ -2757,3 +2757,20 @@ textarea#parent-comment:focus {
     display: none !important;
   }
 }
+
+/* Simple Payment Tip Card + Tighter Mobile Hero */
+.payment-card-tip {
+  border-top-color: var(--teal);
+  background: linear-gradient(180deg, var(--teal-light) 0%, #FFFFFF 42%);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 24px 0 28px;
+  }
+
+  .hero-intro {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+}
