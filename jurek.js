@@ -1305,7 +1305,40 @@ function setupJurekListeners() {
   }
 }
 
+const JUREK_THEME_KEY = 'asien_reise_2027_theme_jurek';
+
+function initJurekThemeToggle() {
+  const btn = document.getElementById('theme-toggle-btn');
+  const apply = (mode) => {
+    const isDark = mode !== 'light';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    if (btn) {
+      btn.textContent = isDark ? '☀️ Hell' : '🌙 Dark';
+      btn.setAttribute('aria-pressed', String(isDark));
+    }
+  };
+  let stored = null;
+  try {
+    stored = localStorage.getItem(JUREK_THEME_KEY);
+  } catch (e) {
+    stored = null;
+  }
+  apply(stored === 'light' ? 'light' : 'dark');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try {
+        localStorage.setItem(JUREK_THEME_KEY, next);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initJurekThemeToggle();
   renderAllJurek();
   setupJurekListeners();
 });

@@ -9,7 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <script>
+    try {
+      var t = localStorage.getItem('asien_reise_2027_theme_jurek');
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <div class="jurek-private-ribbon no-print">
@@ -18,7 +26,10 @@
 
   <header class="hero jurek-hero">
     <div class="container">
-      <div class="hero-badge">Solo-Planer ab Da Nang (DAD) · 1 Person</div>
+      <div class="hero-top-row">
+        <div class="hero-badge">Solo-Planer ab Da Nang (DAD) · 1 Person</div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn no-print" aria-label="Farbmodus wechseln">☀️ Hell</button>
+      </div>
       <h1>Mein Solo-Mitreise-Plan 2027 🎒✈️</h1>
       <div class="date-pills">
         <span class="date-pill">🏠 Basis: <strong>Da Nang (17.–27.01. = 0 €)</strong></span>
@@ -234,6 +245,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="jurek.js?v=15"></script>
+  <script src="jurek.js?v=16"></script>
 </body>
 </html>

@@ -12,12 +12,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <script>
+    try {
+      var t = localStorage.getItem('asien_reise_2027_theme_parents');
+      if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header class="hero">
     <div class="container">
-      <div class="hero-badge">Buchungsfertiger Komplett-Plan · Für Mutti &amp; Papi</div>
+      <div class="hero-top-row">
+        <div class="hero-badge">Buchungsfertiger Komplett-Plan · Für Mutti &amp; Papi</div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn no-print" aria-label="Farbmodus wechseln">🌙 Dark</button>
+      </div>
       <h1>Euer fertiger Asien-Urlaub 2027 ✈️🌴</h1>
       <div class="date-pills">
         <span class="date-pill">📅 <strong>So 17. Jan – Mo 15. Feb 2027</strong></span>
@@ -234,6 +243,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="reiseplan.js?v=14"></script>
+  <script src="reiseplan.js?v=16"></script>
 </body>
 </html>

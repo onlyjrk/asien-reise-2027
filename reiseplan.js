@@ -1326,7 +1326,40 @@ function setupMasterListeners() {
   }
 }
 
+const PARENTS_THEME_KEY = 'asien_reise_2027_theme_parents';
+
+function initParentsThemeToggle() {
+  const btn = document.getElementById('theme-toggle-btn');
+  const apply = (mode) => {
+    const isDark = mode === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    if (btn) {
+      btn.textContent = isDark ? '☀️ Hell' : '🌙 Dark';
+      btn.setAttribute('aria-pressed', String(isDark));
+    }
+  };
+  let stored = null;
+  try {
+    stored = localStorage.getItem(PARENTS_THEME_KEY);
+  } catch (e) {
+    stored = null;
+  }
+  apply(stored === 'dark' ? 'dark' : 'light');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try {
+        localStorage.setItem(PARENTS_THEME_KEY, next);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initParentsThemeToggle();
   renderAllMaster();
   setupMasterListeners();
 });
