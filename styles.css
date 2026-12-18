@@ -2026,7 +2026,8 @@ textarea#parent-comment:focus {
   min-width: 0;
 }
 
-#sticky-total-text {
+#sticky-total-text,
+#jurek-sticky-total {
   font-weight: 700;
   color: var(--text);
 }
@@ -2137,6 +2138,8 @@ textarea#parent-comment:focus {
 .preset-price {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
   padding: 3px 10px;
   border-radius: 999px;
   background: #FFFFFF;
@@ -2969,17 +2972,11 @@ textarea#parent-comment:focus {
   gap: 10px;
 }
 
-@media (min-width: 640px) {
-  .assistant-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-}
-
 .assistant-main-btn {
   min-height: 50px;
   font-size: 0.98rem;
-  flex: 1 1 240px;
+  flex: none;
+  width: 100%;
   text-align: center;
 }
 
@@ -2990,7 +2987,25 @@ textarea#parent-comment:focus {
   border: 2px solid #16A34A;
   font-weight: 700;
   font-size: 0.94rem;
-  flex: 1 1 220px;
+  flex: none;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .assistant-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .assistant-main-btn {
+    flex: 1 1 240px;
+    width: auto;
+  }
+
+  .assistant-done-btn {
+    flex: 1 1 220px;
+    width: auto;
+  }
 }
 
 .assistant-done-btn:hover {

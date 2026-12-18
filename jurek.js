@@ -87,7 +87,7 @@ const JUREK_HOTELS = {
     placeholderIcon: '🏙️',
     placeholderNote: 'Rooftop-Infinity-Pool, Coworking-Lounge & Küche · Bukit Bintang',
     address: '3 Persiaran Raja Chulan, Bukit Bintang, 50200 KL',
-    highlight: 'Top für Solo + Laptop: Pool, Sky-Gym, Küche & 8 Min. zum Jalan Alor',
+    highlight: 'Top für Solo + Laptop: Pool, Sky-Gym, Küche & 8 Min. zum Jalan Alor (falls Living Signature auf Booking voll zeigt, dort direkt anderen Ceylonz-Anbieter oder Agoda wählen)',
     meals: 'Selbstversorger / Streetfood',
     bookingUrl: 'https://www.booking.com/hotel/my/ceylonz-suites-by-living-signature.de.html',
     agodaUrl: 'https://www.agoda.com/de-de/ceylonz-lifestyle-suites/hotel/kuala-lumpur-my.html',
