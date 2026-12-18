@@ -291,6 +291,8 @@ const STOPS = [
     payCurrency: 'VND',
     payBadge: '💳 Direkt buchbar · in VND zahlen',
     payHint: 'An der Kasse in VND abrechnen lassen (kein EUR-Checkout!).',
+    ownerMode: 'jurek',
+    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
     highlights: [
       'Nach dem Langstreckenflug sofort duschen & ausschlafen (nur 5 Min. vom Terminal)',
       'Abends lockere Pho-Suppe oder einfach früh schlafen gegen den Jetlag'
@@ -312,6 +314,8 @@ const STOPS = [
     payCurrency: 'VND',
     payBadge: '💳 Direkt buchbar · in VND zahlen',
     payHint: 'In VND abrechnen lassen (kein EUR-Checkout!). Tipp im Januar: Meliá hat beheizten Indoor-Pool.',
+    ownerMode: 'jurek',
+    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
     highlights: [
       'Zusammen mit Saigon genau 10 Nächte Vietnam zum Start – noch entspannt vor Tết!',
       'Morgens: Altstadt Hoi An (Lampions & Boot), Marmorberge & Lady Buddha, ggf. Goldene Brücke',
@@ -330,6 +334,9 @@ const STOPS = [
       payCurrency: 'VND',
       payBadge: '💳 Direkt buchbar · in VND zahlen',
       payHint: 'In VND buchen – Tipp: Vietnam Airlines verlangt 0 € Kartengebühr (auch mit deutscher Karte).',
+      ownerMode: 'pushtan',
+      ownerBadge: '🤝 Jurek füllt aus · Eltern-Karte / pushTAN empfohlen',
+      ownerHint: 'Vietnam Airlines prüft gelegentlich die zahlende Karte beim Check-in. Am saubersten: Jurek füllt alles aus, ihr gebt im kurzen Call per pushTAN auf eurer 0-%-Karte frei.',
       links: (direct) => {
         const d = direct ? '2027-01-17' : '2027-01-18';
         return [
@@ -355,6 +362,8 @@ const STOPS = [
     payCurrency: 'SGD',
     payBadge: '💳 Direkt buchbar · in SGD zahlen',
     payHint: 'In SGD abrechnen lassen – niemals „in EUR bezahlen“ wählen!',
+    ownerMode: 'jurek',
+    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
     highlights: [
       'Günstigeres Timing: 5 Nächte genau VOR den teuren Chinesisch-Neujahr-Feiertagen (6.2.)',
       'Morgens: Gardens by the Bay, Marina Bay, Botanischer Garten & Chinatown per U-Bahn (MRT)',
@@ -373,6 +382,9 @@ const STOPS = [
       payCurrency: 'VND',
       payBadge: '💳 Direkt buchbar · in VND zahlen',
       payHint: 'In VND abrechnen lassen (kein EUR-Checkout!) – Direktflug spart viel Zeit.',
+      ownerMode: 'pushtan',
+      ownerBadge: '🤝 Jurek füllt aus · Eltern-Karte / pushTAN empfohlen',
+      ownerHint: 'Bei Vietnam Airlines / Singapore Airlines am besten im Call per Eltern-Karte (pushTAN) zahlen – vermeidet seltene Kartenprüfungen beim Check-in.',
       links: () => [
         { label: '🔎 Google Flights', url: buildFlightsUrl('DAD', 'SIN', '2027-01-27') },
         { label: 'Vietnam Airlines ↗', url: 'https://www.vietnamairlines.com/vn/en/home' },
@@ -396,6 +408,8 @@ const STOPS = [
     payCurrency: 'MYR',
     payBadge: '💳 Direkt buchbar · in MYR zahlen',
     payHint: 'In MYR abrechnen lassen – kein EUR-Checkout.',
+    ownerMode: 'jurek',
+    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
     highlights: [
       'Volle gemeinsame Zeit mit Jurek in KL – günstige 4★/5★ Wolkenkratzer-Hotels & top Essen',
       'Morgens: Petronas Towers, Batu Caves & Tagesausflug ins historische Malakka',
@@ -414,6 +428,8 @@ const STOPS = [
       payCurrency: 'MYR',
       payBadge: '💳 Direkt buchbar · in MYR zahlen',
       payHint: 'Im offiziellen Bahn-Portal (KTMB) direkt in MYR zahlen. Früh buchen – vor Chinesisch Neujahr schnell voll.',
+      ownerMode: 'jurek',
+      ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
       links: () => [
         { label: '🚆 Zugtickets öffnen (KTMB) ↗', url: 'https://online.ktmb.com.my/' },
         { label: '✈️ Flug-Backup (1h)', url: buildFlightsUrl('SIN', 'KUL', '2027-02-01') }
@@ -435,6 +451,8 @@ const STOPS = [
     payCurrency: 'BND',
     payBadge: '💳 Direkt buchbar · in BND zahlen',
     payHint: 'In BND (1:1 an SGD gekoppelt) abrechnen lassen – kein EUR-Checkout.',
+    ownerMode: 'jurek',
+    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
     highlights: [
       'Perfektes ruhiges Gegenprogramm nach den Metropolen – sicher, sauber & entspannt',
       'Goldene Omar-Ali-Saifuddien-Moschee, Jame’ Asr Hassanil Bolkiah & Wasserdorf Kampong Ayer',
@@ -453,6 +471,8 @@ const STOPS = [
       payCurrency: 'MYR',
       payBadge: '💳 Direkt buchbar · in MYR zahlen',
       payHint: 'In MYR direkt bei der Airline buchen – spart Vermittler-Gebühren.',
+      ownerMode: 'jurek',
+      ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
       links: () => [
         { label: '🔎 Google Flights', url: buildFlightsUrl('KUL', 'BWN', '2027-02-10') },
         { label: 'AirAsia ↗', url: 'https://www.airasia.com/en/gb' },
@@ -475,6 +495,8 @@ const STOPS = [
     payCurrency: 'VND',
     payBadge: '💳 Direkt buchbar · in VND zahlen',
     payHint: 'Letzte Nacht in Flughafennähe – in VND buchen & am 15.02. stressfrei heimfliegen.',
+    ownerMode: 'jurek',
+    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
     highlights: [
       'Dank Sonntags-Direktflug aus Brunei Ankunft ca. 19:45 in Saigon (null Umsteige-Stress!)',
       '5 Min. vom Terminal ausschlafen, morgens letztes Frühstück & dann entspannt ab nach Deutschland'
@@ -492,6 +514,9 @@ const STOPS = [
       payCurrency: 'BND',
       payBadge: '💳 Direkt buchbar · in BND zahlen',
       payHint: 'In BND zahlen. Royal Brunei fliegt BWN→SGN regulär Do (BI 381) & So (BI 383) direkt – Sonntag 14.02.2027 passt! Flugplan vor Buchung kurz bestätigen.',
+      ownerMode: 'pushtan',
+      ownerBadge: '🤝 Jurek füllt aus · Eltern-Karte / pushTAN empfohlen',
+      ownerHint: 'Royal Brunei verlangt teils die Kreditkarte bei Vorlage am Schalter. Am besten im kurzen Call gemeinsam per Eltern-Karte (pushTAN) freigeben.',
       links: () => [
         { label: '🔎 Google Flights', url: buildFlightsUrl('BWN', 'SGN', '2027-02-14') },
         { label: 'Royal Brunei ↗', url: 'https://www.flyroyalbrunei.com/' }
@@ -553,6 +578,9 @@ function buildActiveBookingQueue(st) {
         dateText: tr.dateLabel(st.directOnward),
         priceEur: tr.priceEur2,
         currency: tr.payCurrency,
+        ownerMode: tr.ownerMode || 'jurek',
+        ownerBadge: tr.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen',
+        ownerHint: tr.ownerHint || '',
         checkHint: tr.isTrain
           ? `2 Erwachsene · 2 separate Tickets (Grenzzug + Schnellzug) · in ${tr.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`
           : `2 Erwachsene · inkl. 20 kg Gepäck · in ${tr.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`,
@@ -581,6 +609,9 @@ function buildActiveBookingQueue(st) {
         dateText: `${formatDateDe(ci)} → ${formatDateDe(co)} (${nights === 1 ? '1 Nacht' : `${nights} Nächte`})`,
         priceEur: hotel.rateEur * nights,
         currency: stop.payCurrency,
+        ownerMode: stop.ownerMode || 'jurek',
+        ownerBadge: stop.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen',
+        ownerHint: stop.ownerHint || '',
         checkHint: `2 Erwachsene · 1 Zimmer · Frühstück im gewählten Tarif prüfen · in ${stop.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`,
         extraNote: hotel.note || '',
         primaryLabel: '🏨 Direkt auf Booking.com buchen ↗',
@@ -601,8 +632,18 @@ const DEFAULT_MASTER_STATE = {
   directOnward: false,
   selectedHotels: { ...PRESETS.balanced.hotels },
   checked: {},
+  prep: { passports: false, bi383: false, cardLimit: false },
   lastCompletedKey: null
 };
+
+function sanitizePrep(rawPrep) {
+  const clean = { passports: false, bi383: false, cardLimit: false };
+  if (!isPlainObject(rawPrep)) return clean;
+  clean.passports = Boolean(rawPrep.passports);
+  clean.bi383 = Boolean(rawPrep.bi383);
+  clean.cardLimit = Boolean(rawPrep.cardLimit);
+  return clean;
+}
 
 function sanitizeSelectedHotels(rawHotels) {
   const clean = { ...PRESETS.balanced.hotels };
@@ -624,6 +665,7 @@ function loadMasterState() {
         ...DEFAULT_MASTER_STATE,
         selectedHotels: { ...PRESETS.balanced.hotels },
         checked: {},
+        prep: sanitizePrep(null),
         lastCompletedKey: null
       };
     }
@@ -633,6 +675,7 @@ function loadMasterState() {
         ...DEFAULT_MASTER_STATE,
         selectedHotels: { ...PRESETS.balanced.hotels },
         checked: {},
+        prep: sanitizePrep(null),
         lastCompletedKey: null
       };
     }
@@ -642,6 +685,7 @@ function loadMasterState() {
       directOnward: Boolean(parsed.directOnward),
       selectedHotels: sanitizeSelectedHotels(parsed.selectedHotels),
       checked: isPlainObject(parsed.checked) ? parsed.checked : {},
+      prep: sanitizePrep(parsed.prep),
       lastCompletedKey: typeof parsed.lastCompletedKey === 'string' ? parsed.lastCompletedKey : null
     };
   } catch (e) {
@@ -649,6 +693,7 @@ function loadMasterState() {
       ...DEFAULT_MASTER_STATE,
       selectedHotels: { ...PRESETS.balanced.hotels },
       checked: {},
+      prep: sanitizePrep(null),
       lastCompletedKey: null
     };
   }
@@ -774,6 +819,46 @@ function renderPresetsAndSummary() {
   setText('sticky-progress-text', `${totals.bookedCount} von ${totals.activeItemsCount} Bausteinen gebucht`);
 }
 
+function renderBookingPrepBar() {
+  const host = document.getElementById('booking-prep-bar');
+  if (!host) return;
+  const prep = sanitizePrep(masterState.prep);
+  const items = [
+    { key: 'passports', label: '📸 Passfotos (gültig ≥ Aug 2027) liegen vor' },
+    { key: 'bi383', label: '✈️ BI 383 (So 14.02.2027) live verfügbar' },
+    { key: 'cardLimit', label: '💳 Kartenlimit & 30-Min.-Call bereit' }
+  ];
+  const doneCount = items.filter((item) => prep[item.key]).length;
+  host.innerHTML = `
+    <div class="prep-bar-head">
+      <strong>Vorbereitung vor Buchungsstart (${doneCount}/3)</strong>
+      <small>Nur lokal in Jureks Browser gespeichert</small>
+    </div>
+    <div class="prep-items-row">
+      ${items.map((item) => `
+        <label class="prep-chip ${prep[item.key] ? 'is-done' : ''}">
+          <input type="checkbox" class="prep-checkbox" data-prep-key="${item.key}" ${prep[item.key] ? 'checked' : ''} />
+          <span>${item.label}</span>
+        </label>
+      `).join('')}
+    </div>
+    <button type="button" id="wa-prep-btn" class="btn-utility prep-wa-btn">📩 Passdaten &amp; Anruf von Mutti anfragen (WhatsApp)</button>
+  `;
+}
+
+function buildPrepWhatsAppText() {
+  return [
+    'Hallo Mutti & Papi! ❤️',
+    'Ich buche euch den kompletten Asien-Urlaub 2027 jetzt gern komplett durch (alle Hotels, Zugtickets, Flüge & die 3 Einreisekarten).',
+    '',
+    'Dafür brauche ich von euch nur 2 kurze Sachen:',
+    '1️⃣ Ein Foto der Datenseite von beiden Reisepässen (kurz checken: gültig bis mind. August 2027).',
+    '2️⃣ Ein kurzes Telefonat (~30 Min.), in dem ich Vietnam Airlines & Royal Brunei fertig ausfülle und ihr einfach per pushTAN mit eurer 0-%-Karte freigebt.',
+    '',
+    'Wann passt es euch diese Woche für einen kurzen Anruf? ☎️✈️'
+  ].join('\n');
+}
+
 function renderBookingAssistant() {
   const host = document.getElementById('booking-assistant-card');
   if (!host) return;
@@ -823,6 +908,8 @@ function renderBookingAssistant() {
     ? `<button type="button" class="swap-pill assistant-swap-radisson" data-stop-id="brunei" data-hotel-id="radisson_brunei">→ Direkt auf Radisson wechseln (98 €/N)</button>`
     : '';
 
+  const ownerCls = next.ownerMode === 'pushtan' ? 'owner-badge-pushtan' : 'owner-badge-jurek';
+
   host.innerHTML = `
     <div class="assistant-progress-head">
       <strong>Schritt ${next.stepNum} von ${total}</strong>
@@ -830,7 +917,10 @@ function renderBookingAssistant() {
     </div>
     <div class="assistant-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="assistant-progress-fill" style="width: ${pct}%"></div></div>
     <div class="assistant-spotlight">
-      <div class="assistant-step-eyebrow">Jetzt als Nächstes dran:</div>
+      <div class="assistant-step-eyebrow">Jurek · Jetzt als Nächstes dran:</div>
+      <div class="assistant-owner-row">
+        <span class="owner-badge ${ownerCls}">${next.ownerBadge}</span>
+      </div>
       <h3 class="assistant-title">${next.title}</h3>
       <div class="assistant-meta">
         <span>📅 ${next.dateText}</span>
@@ -838,6 +928,7 @@ function renderBookingAssistant() {
       </div>
       <div class="assistant-check-box">
         <strong>Kurz prüfen beim Buchen:</strong> ${next.checkHint}
+        ${next.ownerHint ? `<div class="assistant-extra-note">🤝 ${next.ownerHint}</div>` : ''}
         ${next.extraNote ? `<div class="assistant-extra-note">💡 ${next.extraNote}</div>` : ''}
       </div>
       <div class="assistant-actions">
@@ -883,6 +974,7 @@ function renderItinerary() {
         <a href="${l.url}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">${l.label}</a>
       `).join('');
       const trDrawerId = `tr_${tr.id}`;
+      const trOwnerCls = tr.ownerMode === 'pushtan' ? 'owner-badge-pushtan' : 'owner-badge-jurek';
 
       transportHtml = `
         <div class="transport-leg-card ${tr.isTrain ? 'is-train-leg' : ''} ${trChecked ? 'is-booked-card' : ''}">
@@ -893,8 +985,10 @@ function renderItinerary() {
           <div class="transport-meta">📅 ${tr.dateLabel(masterState.directOnward)} · ${tr.meta}</div>
           <div class="pay-row">
             <span class="pay-badge-fx">${tr.payBadge}</span>
+            <span class="owner-badge ${trOwnerCls}">${tr.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen'}</span>
             <span class="pay-hint-inline">${tr.payHint}</span>
           </div>
+          ${tr.ownerHint ? `<div class="owner-hint-inline">🤝 ${tr.ownerHint}</div>` : ''}
           <div class="primary-book-row">
             <a href="${primaryLink.url}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">${primaryLabel}</a>
             <label class="booking-check-label">
@@ -977,6 +1071,7 @@ function renderItinerary() {
 
           <div class="pay-row">
             <span class="pay-badge-fx">${stop.payBadge}</span>
+            <span class="owner-badge ${stop.ownerMode === 'pushtan' ? 'owner-badge-pushtan' : 'owner-badge-jurek'}">${stop.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen'}</span>
             <span class="pay-hint-inline">${stop.payHint}</span>
           </div>
 
@@ -1161,7 +1256,7 @@ function buildWhatsAppShareText() {
     `Richtwert Flüge + Zug + Hotels (2 Pers.): ca. ${formatEur(totals.prebookTotal)}`,
     `(+ ca. ${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort für Essen, Grab & Eintritte)`,
     '',
-    '💡 Tipp: Ihr könnt einfach alles direkt selbst anklicken & buchen – an der Kasse immer in Landeswährung (VND/SGD/MYR/BND) statt EUR zahlen!',
+    '✅ Wenn euch der Plan so passt, buche ich euch alle Hotels, Flüge, Zugtickets & Einreisekarten komplett durch – ihr müsst nur kurz eure Passfotos schicken!',
     '',
     'Alle Fotos, Hotels & direkten Buchungslinks auf einen Blick:',
     'https://onlyjrk.github.io/asien-reise-2027/reiseplan.html'
@@ -1188,6 +1283,7 @@ function copyTextFallback(text) {
 
 function renderAllMaster() {
   renderPresetsAndSummary();
+  renderBookingPrepBar();
   renderBookingAssistant();
   renderItinerary();
   renderChecklistTable();
@@ -1195,6 +1291,13 @@ function renderAllMaster() {
 
 function setupMasterListeners() {
   document.addEventListener('click', (e) => {
+    const waPrepBtn = e.target.closest('#wa-prep-btn');
+    if (waPrepBtn) {
+      const text = buildPrepWhatsAppText();
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      return;
+    }
+
     const undoBtn = e.target.closest('[data-undo-last]');
     if (undoBtn) {
       if (masterState.lastCompletedKey) {
@@ -1257,6 +1360,20 @@ function setupMasterListeners() {
   }
 
   document.addEventListener('change', (e) => {
+    const prepCb = e.target.closest('.prep-checkbox');
+    if (prepCb) {
+      const key = prepCb.dataset.prepKey;
+      if (key === 'passports' || key === 'bi383' || key === 'cardLimit') {
+        if (!isPlainObject(masterState.prep)) {
+          masterState.prep = sanitizePrep(null);
+        }
+        masterState.prep[key] = Boolean(prepCb.checked);
+        saveMasterState();
+        renderBookingPrepBar();
+      }
+      return;
+    }
+
     const cb = e.target.closest('.booking-checkbox');
     if (!cb) return;
     const key = cb.dataset.checkKey;
@@ -1317,6 +1434,7 @@ function setupMasterListeners() {
         directOnward: false,
         selectedHotels: { ...PRESETS.balanced.hotels },
         checked: {},
+        prep: { passports: false, bi383: false, cardLimit: false },
         lastCompletedKey: null
       };
       saveMasterState();

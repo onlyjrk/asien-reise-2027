@@ -18,13 +18,13 @@
       if (t === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <header class="hero">
     <div class="container">
       <div class="hero-top-row">
-        <div class="hero-badge">Buchungsfertiger Komplett-Plan · Für Mutti &amp; Papi</div>
+        <div class="hero-badge">Komplett-Plan &amp; Buchungs-Konsole · Für Mutti &amp; Papi</div>
         <button type="button" id="theme-toggle-btn" class="theme-toggle-btn no-print" aria-label="Farbmodus wechseln">🌙 Dark</button>
       </div>
       <h1>Euer fertiger Asien-Urlaub 2027 ✈️🌴</h1>
@@ -34,10 +34,10 @@
         <span class="date-pill">🏮 Chinesisch Neujahr: <strong>6. Feb (in KL)</strong></span>
       </div>
       <p class="hero-intro">
-        Hallo Mutti &amp; Papi! Hier ist euer kompletter Urlaubs-Plan für <strong>29 Nächte</strong>: <strong>10 Tage Vietnam zum Start</strong>, Hochhaus-Hotels mit <strong>Pool &amp; Frühstück</strong>, <strong>1 Woche Kuala Lumpur mit Jurek</strong> und der <strong>Sonntags-Direktflug aus Brunei</strong>. Einfach alles direkt anklicken &amp; selbst buchen!
+        Hallo Mutti &amp; Papi! Hier ist euer kompletter Urlaubs-Plan für <strong>29 Nächte</strong>: <strong>10 Tage Vietnam zum Start</strong>, Hochhaus-Hotels mit <strong>Pool &amp; Frühstück</strong>, <strong>1 Woche Kuala Lumpur mit Jurek</strong> und der <strong>Sonntags-Direktflug aus Brunei</strong>. <strong>Sobald ihr euer Go gebt, bucht Jurek alles komplett für euch durch</strong> – ihr müsst euch um fast nichts kümmern!
       </p>
       <div class="hero-actions no-print">
-        <a href="#booking-assistant-section" class="btn btn-primary btn-hero-main">🧭 Schritt für Schritt buchen ↓</a>
+        <a href="#booking-assistant-section" class="btn btn-primary btn-hero-main">🧭 Durchbuch-Assistent starten ↓</a>
         <a href="#master-checklist-section" class="btn btn-secondary">📋 Ganze Liste ansehen</a>
       </div>
       <div class="hero-utility-row no-print">
@@ -96,56 +96,59 @@
     <!-- Section 1b: Guided Step-by-Step Booking Assistant -->
     <section id="booking-assistant-section" class="section no-print">
       <div class="section-header">
-        <span class="section-eyebrow">Schritt 1 · Ganz entspannt nacheinander</span>
-        <h2>🧭 Buchungs-Assistent (1 Klick nach dem anderen)</h2>
+        <span class="section-eyebrow">Schritt 1 · Jureks Buchungs-Konsole</span>
+        <h2>🧭 Durchbuch-Assistent für Jurek</h2>
         <p class="section-sub">
-          Ihr müsst nicht suchen: Tippt einfach auf den nächsten offenen Baustein, bucht ihn in Ruhe und hakt ihn danach ab – der nächste Schritt erscheint sofort!
+          Ein Klick nach dem anderen auf die Namen von Mutti &amp; Papi durchbuchen und abhaken. Wo eine Eltern-Karte / pushTAN sinnvoll ist, steht es direkt beim Schritt dabei!
         </p>
       </div>
+      <div id="booking-prep-bar" class="assistant-prep-bar"></div>
       <div class="assistant-precheck-tip">
-        💡 <strong>Tipp vor dem Start:</strong> Prüft zuerst kurz, ob der Sonntags-Direktflug <strong>Brunei → Saigon (14.02.2027)</strong> verfügbar ist – erst danach die Hotels fix buchen.
+        💡 <strong>Tipp vor dem Start:</strong> Prüft zuerst kurz, ob der Sonntags-Direktflug <strong>Brunei → Saigon (14.02.2027, BI 383)</strong> verfügbar ist – erst danach die Hotels fix buchen.
       </div>
       <div id="booking-assistant-card" class="assistant-card"></div>
     </section>
 
-    <!-- Section 2: Simple Self-Booking Payment Tip -->
+    <!-- Section 2: Concierge Split (Jurek vs. Mom & Dad) -->
     <section id="payment-strategy-section" class="section">
       <div class="section-header">
-        <span class="section-eyebrow">Unkompliziert buchen · Ohne Hin-und-Her-Überweisen</span>
-        <h2>💳 Einfach alles selbst buchen – ein wichtiger Spar-Tipp</h2>
+        <span class="section-eyebrow">Klare Aufteilung · So entspannt wie möglich</span>
+        <h2>🤝 Wer kümmert sich um was?</h2>
         <p class="section-sub">
-          Ihr müsst nichts aufteilen: <strong>Klickt einfach jeden Baustein an und zahlt mit eurer deutschen Karte!</strong>
+          <strong>Jurek nimmt euch alles ab, was sinnvoll geht.</strong> Nur die wenigen Dinge, bei denen eure eigene Karte, euer Pass oder eure Unterschrift nötig sind, bleiben bei euch.
         </p>
       </div>
 
       <div class="payment-grid">
         <div class="payment-card payment-card-fx">
           <div class="pay-card-head">
-            <h3>✅ Regel 1: Immer in Landeswährung zahlen (nie in EUR!)</h3>
+            <h3>✅ Das bucht &amp; erledigt Jurek komplett für euch</h3>
           </div>
-          <p class="pay-card-desc"><strong>Der einzige richtig große Spar-Hebel (~4–6 % weniger):</strong></p>
+          <p class="pay-card-desc"><strong>Eure volle Rundum-Sorglos-Buchung auf eure Namen:</strong></p>
           <ul>
-            <li>Bei <strong>Booking.com, Agoda &amp; Airlines</strong> an der Kasse immer <code>VND</code> (Vietnam), <code>SGD</code> (Singapur), <code>MYR</code> (Malaysia) oder <code>BND</code> (Brunei) wählen.</li>
-            <li><em>Niemals</em> „in EUR bezahlen“ (sofortige Euro-Umrechnung durchs Portal) anklicken – da kommen oft <strong>4–6 %</strong> versteckte Gebühren drauf!</li>
-            <li>Eure deutsche Bank rechnet automatisch zum viel faireren Kartenkurs um.</li>
+            <li><strong>Alle 6 Hotels</strong> direkt über Booking.com / Agoda (Pool &amp; Frühstück geprüft, Stornobedingungen im Blick).</li>
+            <li><strong>Alle 4 Flüge &amp; beide Zugtickets (KTMB):</strong> Jurek sucht alles raus, bucht <code>KUL → BWN</code> &amp; Zug komplett und füllt die übrigen Flüge fertig für euch aus.</li>
+            <li><strong>Alle 3 kostenlosen Einreisekarten</strong> (Singapur SGAC, Malaysia MDAC, Brunei E-Arrival) ab 3 Tage vorher fertig ausfüllen &amp; per WhatsApp schicken.</li>
+            <li><strong>Währungs-Schutz automatisch inklusive:</strong> Jurek zahlt/wählt überall <code>VND</code>, <code>SGD</code>, <code>MYR</code> bzw. <code>BND</code> statt teurer EUR-Umrechnung!</li>
           </ul>
         </div>
 
         <div class="payment-card payment-card-tip">
           <div class="pay-card-head">
-            <h3>💳 Regel 2: Normale Visa / Mastercard reicht</h3>
+            <h3>👤 Nur diese 4 Dinge machen Mutti &amp; Papi selbst</h3>
           </div>
-          <p class="pay-card-desc"><strong>Kein extra Konto nötig:</strong></p>
+          <p class="pay-card-desc"><strong>Alles, was aus Sicherheitsgründen bei euch bleiben sollte:</strong></p>
           <ul>
-            <li>Ideal ist eine deutsche <strong>0-%-Karte</strong> (z.&nbsp;B. TF Bank Mastercard Gold, DKB, Hanseatic, Barclays, C24) – dann fallen <strong>0&nbsp;€</strong> Auslandsgebühren an.</li>
-            <li>Auch eine normale <strong>Sparkassen-Mastercard (ca. 1–2&nbsp;%)</strong> klappt super und ist viel einfacher als Überweisungen ins Ausland.</li>
-            <li><strong>Flug-Tipp:</strong> Bei Vietnam Airlines zahlt ihr <strong>0&nbsp;€</strong> Extragebühr für deutsche Kreditkarten.</li>
+            <li><strong>Reisepässe prüfen &amp; Foto schicken:</strong> Mind. gültig bis <strong>Aug 2027</strong> – kurzes Foto der Datenseite an Jurek für Flug- &amp; Einreiseformulare.</li>
+            <li><strong>1× kurz ca. 30 Min. WhatsApp-Call:</strong> Jurek füllt Vietnam Airlines &amp; Royal Brunei fertig aus – ihr gebt einfach per <strong>pushTAN auf eurer 0-%-Karte</strong> frei (vermeidet Rückfragen beim Check-in).</li>
+            <li><strong>Auslandskranken- / Reiseversicherung:</strong> Kurz prüfen, ob beide für Asien bis 15.02.2027 geschützt sind.</li>
+            <li><strong>Eigene Karte einpacken:</strong> Visa / Mastercard (z.&nbsp;B. TF Bank Gold oder Sparkasse) für Hotel-Kaution, Grab &amp; U-Bahn (MRT) vor Ort.</li>
           </ul>
         </div>
       </div>
 
       <div class="payment-savings-banner">
-        💰 <strong>Geschätzte Ersparnis</strong> durch Zahlen in Landeswährung statt teurer Euro-Umrechnung: <strong id="pay-savings-amount">ca. 146 – 201 €</strong>
+        💰 <strong>Euer Preis-Vorteil:</strong> Weil Jurek überall in Landeswährung statt teurer EUR-Umrechnung zahlt, spart ihr geschätzt <strong id="pay-savings-amount">ca. 146 – 201 €</strong> – ohne extra Auslands-Überweisungen!
       </div>
     </section>
 
@@ -221,6 +224,7 @@
               <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener" class="visa-link-btn"><strong>Malaysia Digital Arrival Card</strong> (MDAC) ↗</a>
               <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener" class="visa-link-btn"><strong>E-Arrival Card</strong> (Brunei) ↗</a>
             </p>
+            <div class="visa-jurek-note">✅ Füllt Jurek ab 3 Tage vorher kostenlos für euch aus &amp; schickt euch die Bestätigungen aufs Handy!</div>
           </div>
         </div>
       </div>
@@ -243,6 +247,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="reiseplan.js?v=16"></script>
+  <script src="reiseplan.js?v=17"></script>
 </body>
 </html>
