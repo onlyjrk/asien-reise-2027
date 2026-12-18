@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Jureks privater Solo-Mitreise-Plan 2027 (ab Da Nang)</title>
-  <meta name="description" content="Privater Solo-Planer für Jurek ab Da Nang (DAD): flexibel kombinierbare Etappen, 1-Personen-Preise, Handgepäck-Rechner, Vietnam-E-Visa- &amp; Karten-Check." />
+  <meta name="description" content="Privater Solo-Planer für Jurek ab Da Nang (DAD): flexibel kombinierbare Etappen, 1-Personen-Preise, Handgepäck- &amp; Spar-Gegenrechnung, Einreise- &amp; Karten-Check." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <div class="jurek-private-ribbon no-print">
@@ -26,7 +26,7 @@
         <span class="date-pill">🏮 Tết / CNY: <strong>6. Feb (in KL)</strong></span>
       </div>
       <p class="hero-intro">
-        Stell dir per 1 Klick zusammen, wo du mit Mutti &amp; Papi mitkommst – inkl. echten <strong>1-Personen-Direktlinks</strong> (Booking &amp; Agoda), dynamischen Flügen ab/bis Da Nang, Handgepäck-Rechner, E-Visa-Warnung &amp; Karten-Check.
+        Stell dir per 1 Klick zusammen, wo du mit Mutti &amp; Papi mitkommst – inkl. echten <strong>1-Personen-Direktlinks</strong> (Booking &amp; Agoda), dynamischen Flügen ab/bis Da Nang, Handgepäck- &amp; Spar-Gegenrechnung (Visa-Run/Miete), Einreise- &amp; Karten-Check.
       </p>
       <div class="hero-actions no-print">
         <a href="#jurek-config-section" class="btn btn-primary btn-hero-main">🎛️ Etappen zusammenstellen ↓</a>
@@ -64,6 +64,22 @@
               <small>Spart ca. 20–35 € pro Flug (AirAsia/VietJet/Scoot). Royal Brunei BI 383 &amp; KTMB-Zug bleiben pauschal inkl. Gepäck.</small>
             </span>
           </label>
+          <div class="jurek-offsets-grid">
+            <label class="jurek-stage-chip jurek-offset-chip">
+              <input type="checkbox" id="jurek-offset-visarun" />
+              <span>
+                <strong>🛂 Visa-Run gespart (−200 €)</strong>
+                <small>Visum läuft am 24.02. eh aus → Ausreise ersetzt den Visa-Run</small>
+              </span>
+            </label>
+            <label class="jurek-stage-chip jurek-offset-chip">
+              <input type="checkbox" id="jurek-offset-rent" />
+              <span>
+                <strong>🏠 Wohnung Da Nang pausiert (−500 €)</strong>
+                <small>1 Monat Miete gespart, wenn du den Monat unterwegs bist</small>
+              </span>
+            </label>
+          </div>
           <div class="jurek-hotel-style-btns">
             <button type="button" id="jurek-all-budget-btn" class="swap-pill">🏠 Alle auf Solo-Budget / Apartment</button>
             <button type="button" id="jurek-all-parents-btn" class="swap-pill">🏨 Alle auf Eltern-Hotels</button>
@@ -93,31 +109,27 @@
           <div class="mt-sub" id="jurek-sum-pocket">+ 0 € vor Ort</div>
         </div>
       </div>
+      <div id="jurek-net-banner" class="jurek-net-banner"></div>
     </section>
 
     <!-- Section 2: Jurek Personal Check Cards -->
     <section id="jurek-checks-section" class="section">
       <div class="section-header">
         <span class="section-eyebrow">Wichtige Checks vor dem Buchen</span>
-        <h2>⚠️ Visum, Tết, Karten &amp; Apps für deinen Solo-Trip</h2>
+        <h2>✅ Einreise, Tết, Karten &amp; Apps für deinen Solo-Trip</h2>
       </div>
 
       <div class="jurek-checks-grid">
-        <div class="payment-card jurek-visa-warning">
+        <div class="payment-card payment-card-fx">
           <div class="pay-card-head">
-            <h3>🛂 ACHTUNG: Vietnam E-Visa (Single-Entry!)</h3>
+            <h3>🛂 Einreise SG / MY / BN: 0 € Visum, aber 3 Pflicht-Karten!</h3>
           </div>
-          <p class="pay-card-desc"><strong>Sobald du Vietnam verlässt, verfällt ein Single-Entry-E-Visa sofort!</strong></p>
-          <ul>
-            <li>Check vor Abflug, ob du ein <strong>Single-</strong> oder <strong>Multiple-Entry</strong> E-Visa hast. <em>(Bei Lücken zwischen Etappen reist du sogar zweimal aus &amp; wieder ein!)</em></li>
-            <li>Relevante Wiedereinreisen nach Vietnam: <strong>01.02.</strong> (nur SG), <strong>10.02.</strong> (ab KL) oder <strong>14.02.</strong> (ab Brunei in Saigon/Da Nang — <em>15.02. SGN→DAD ist nur Inland!</em>).</li>
-            <li>Zwei Optionen: <strong>45 Tage visafrei</strong> mit deutschem Pass (Pass mind. 6 Monate gültig + Weiter-/Rückflugticket) <em>oder</em> neues 90-Tage-E-Visa — <strong>Achtung Tết-Schließung (Do 04.02.–Mi 10.02.2027):</strong> neues E-Visa schon <strong>Mitte/Ende Januar</strong> beantragen!</li>
-            <li class="visa-inline-links">
-              <strong>SG / MY / BN</strong> (je 90 Tage visafrei, ab 3 Tage vorher kostenlos):
-              <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">SG Arrival Card ↗</a> ·
-              <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">MDAC ↗</a> ·
-              <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener">Brunei E-Arrival ↗</a>
-            </li>
+          <p class="pay-card-desc"><strong>Alle 3 Länder sind mit deutschem Pass bis 90 Tage visafrei (0 €)</strong> – aber man muss <strong>spätestens ab 3 Tage vorher kostenlos online eine Einreisekarte ausfüllen</strong> (2 Min. am Handy; Vorsicht vor kostenpflichtigen Fake-Seiten!):</p>
+          <ul class="visa-inline-links">
+            <li>🇸🇬 <strong>Singapur – SG Arrival Card (SGAC):</strong> Pflicht (0 €) → <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">Offizielles ICA-Portal ↗</a></li>
+            <li>🇲🇾 <strong>Malaysia – Digital Arrival Card (MDAC):</strong> Pflicht (0 €; danach E-Gates am Flughafen KL nutzbar!) → <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">Offizielles MDAC-Portal ↗</a></li>
+            <li>🇧🇳 <strong>Brunei – E-Arrival Card:</strong> Pflicht (0 €) → <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener">Offizielles Brunei-Portal ↗</a></li>
+            <li>Reisepass muss bei Einreise noch mind. <strong>6 Monate gültig</strong> sein.</li>
           </ul>
         </div>
 
@@ -222,6 +234,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="jurek.js?v=14"></script>
+  <script src="jurek.js?v=15"></script>
 </body>
 </html>

@@ -392,7 +392,7 @@ function buildLegPair(from, to, dateIso, backpackOnly) {
         title: 'Rückflug: Singapur (SIN) → Da Nang (DAD)',
         meta: 'ca. 2h 45m direkt · Scoot / VietJet / Singapore Air',
         currency: 'SGD',
-        tip: backpackOnly ? 'Handgepäck-Tarif (7 kg) – spart ca. 25 €. E-Visa vor Wiedereinreise prüfen!' : 'Inkl. ca. 20 kg Aufgabegepäck. E-Visa vor Wiedereinreise prüfen!',
+        tip: backpackOnly ? 'Handgepäck-Tarif (7 kg) – spart ca. 25 €.' : 'Inkl. ca. 20 kg Aufgabegepäck.',
         links: [
           { label: '🔎 Google Flights', url: buildSoloFlightsUrl('SIN', 'DAD', dateIso) },
           { label: 'Scoot ↗', url: 'https://www.flyscoot.com/en' }
@@ -420,7 +420,7 @@ function buildLegPair(from, to, dateIso, backpackOnly) {
         title: 'Rückflug: Kuala Lumpur (KUL) → Da Nang (DAD)',
         meta: 'ca. 2h 50m direkt · AirAsia / Batik Air / Malaysia Airlines',
         currency: 'MYR',
-        tetWarning: '🏮 Post-Tết (10.02.2027): Früh buchen & E-Visa prüfen!',
+        tetWarning: '🏮 Post-Tết (10.02.2027): Früh buchen!',
         tip: backpackOnly ? 'Handgepäck-Tarif (7 kg) – spart ca. 25 €. In MYR zahlen (Sparkasse 1 % / TF Bank 0 %).' : 'Inkl. ca. 20 kg Gepäck. In MYR zahlen (Sparkasse 1 % / TF Bank 0 %).',
         links: [
           { label: '🔎 Google Flights', url: buildSoloFlightsUrl('KUL', 'DAD', dateIso) },
@@ -446,7 +446,7 @@ function buildLegPair(from, to, dateIso, backpackOnly) {
         title: 'Rückflug: Brunei (BWN) → Da Nang (DAD, via KUL/SGN)',
         meta: '1 Umstieg · Tipp: „Saigon Abschied“ aktivieren für Sonntags-Direktflug BI 383!',
         currency: 'BND',
-        tetWarning: '🏮 Rückflug kurz nach Tết – E-Visa für Wiedereinreise checken!',
+        tetWarning: '🏮 Rückflug kurz nach Tết – früh buchen!',
         tip: backpackOnly ? 'Handgepäck-Tarif (7 kg) – spart ca. 30 €.' : 'Inkl. Aufgabegepäck.',
         links: [
           { label: '🔎 Google Flights', url: buildSoloFlightsUrl('BWN', 'DAD', dateIso) },
@@ -520,7 +520,6 @@ function buildLegPair(from, to, dateIso, backpackOnly) {
         dateExtra: '18:50 → 19:45 (Sonntags-Direktflug)',
         meta: 'ca. 1h 55m direkt · Royal Brunei A320neo (Full-Service inkl. Gepäck)',
         currency: 'BND',
-        tetWarning: '🏮 E-Visa für Wiedereinreise nach Vietnam prüfen!',
         tip: 'Exakt derselbe Sonntag-Direktflug wie Mutti & Papi!',
         links: [
           { label: '🔎 Google Flights', url: buildSoloFlightsUrl('BWN', 'SGN', dateIso) },
@@ -573,6 +572,8 @@ const DEFAULT_JUREK_STATE = {
   stages: { ...JUREK_PRESETS.kl_only.stages },
   hotels: { ...JUREK_PRESETS.kl_only.hotels },
   backpackOnly: true,
+  offsetVisaRun: true,
+  offsetRent: false,
   checked: {}
 };
 
@@ -600,6 +601,8 @@ function loadJurekState() {
         stages: { ...DEFAULT_JUREK_STATE.stages },
         hotels: { ...DEFAULT_JUREK_STATE.hotels },
         backpackOnly: true,
+        offsetVisaRun: true,
+        offsetRent: false,
         checked: {}
       };
     }
@@ -609,6 +612,8 @@ function loadJurekState() {
         stages: { ...DEFAULT_JUREK_STATE.stages },
         hotels: { ...DEFAULT_JUREK_STATE.hotels },
         backpackOnly: true,
+        offsetVisaRun: true,
+        offsetRent: false,
         checked: {}
       };
     }
@@ -622,6 +627,8 @@ function loadJurekState() {
       stages: cleanStages,
       hotels: sanitizeJurekHotels(parsed.hotels),
       backpackOnly: parsed.backpackOnly !== undefined ? Boolean(parsed.backpackOnly) : true,
+      offsetVisaRun: parsed.offsetVisaRun !== undefined ? Boolean(parsed.offsetVisaRun) : true,
+      offsetRent: parsed.offsetRent !== undefined ? Boolean(parsed.offsetRent) : false,
       checked: isPlainObject(parsed.checked) ? parsed.checked : {}
     };
   } catch (e) {
@@ -629,6 +636,8 @@ function loadJurekState() {
       stages: { ...DEFAULT_JUREK_STATE.stages },
       hotels: { ...DEFAULT_JUREK_STATE.hotels },
       backpackOnly: true,
+      offsetVisaRun: true,
+      offsetRent: false,
       checked: {}
     };
   }
@@ -672,6 +681,12 @@ function computeJurekTotals(st) {
 
   const prebookTotal = transportTotal + hotelsTotal;
   const grandTotal = prebookTotal + pocketTotal;
+  const hasAbroad = activeStages.some((s) => s.id !== 'sgn');
+  const offsetVisa = hasAbroad && st.offsetVisaRun ? 200 : 0;
+  const offsetRent = activeStages.length > 0 && st.offsetRent ? 500 : 0;
+  const offsetTotal = offsetVisa + offsetRent;
+  const netPrebook = Math.max(0, prebookTotal - offsetTotal);
+  const netGrand = Math.max(0, grandTotal - offsetTotal);
 
   return {
     legs,
@@ -683,6 +698,11 @@ function computeJurekTotals(st) {
     pocketTotal,
     prebookTotal,
     grandTotal,
+    offsetVisa,
+    offsetRent,
+    offsetTotal,
+    netPrebook,
+    netGrand,
     activeItemsCount,
     bookedCount
   };
@@ -798,6 +818,19 @@ function renderJurekControls() {
   const bpEl = document.getElementById('jurek-backpack-toggle');
   if (bpEl) bpEl.checked = Boolean(jurekState.backpackOnly);
 
+  const visaOffEl = document.getElementById('jurek-offset-visarun');
+  if (visaOffEl) {
+    visaOffEl.checked = Boolean(jurekState.offsetVisaRun);
+    const chip = visaOffEl.closest('.jurek-offset-chip');
+    if (chip) chip.classList.toggle('active', Boolean(jurekState.offsetVisaRun));
+  }
+  const rentOffEl = document.getElementById('jurek-offset-rent');
+  if (rentOffEl) {
+    rentOffEl.checked = Boolean(jurekState.offsetRent);
+    const chip = rentOffEl.closest('.jurek-offset-chip');
+    if (chip) chip.classList.toggle('active', Boolean(jurekState.offsetRent));
+  }
+
   const totals = computeJurekTotals(jurekState);
   const setText = (id, txt) => {
     const el = document.getElementById(id);
@@ -811,7 +844,22 @@ function renderJurekControls() {
   setText('jurek-progress-badge', `${totals.bookedCount} / ${totals.activeItemsCount} gebucht`);
   setText('jurek-sum-grand', formatEur(totals.grandTotal));
   setText('jurek-sum-pocket', `+ ${formatEur(totals.pocketTotal)} vor Ort`);
-  setText('jurek-sticky-total', `Vorab: ${formatEur(totals.prebookTotal)} (${totals.nightsTotal}N)`);
+
+  const netBanner = document.getElementById('jurek-net-banner');
+  if (netBanner) {
+    if (totals.offsetTotal > 0) {
+      netBanner.innerHTML = `💰 <strong>Deine echten Netto-Mehrkosten</strong> (nach <strong>−${formatEur(totals.offsetTotal)}</strong> Gegenrechnung): <strong>${formatEur(totals.netPrebook)} Vorab</strong> · <strong>${formatEur(totals.netGrand)} inkl. Taschengeld!</strong>`;
+    } else {
+      netBanner.innerHTML = `💡 Aktiviere oben „Visa-Run gespart (−200 €)“ oder „Wohnung pausiert (−500 €)“, um deine echten Netto-Mehrkosten zu sehen.`;
+    }
+  }
+
+  setText(
+    'jurek-sticky-total',
+    totals.offsetTotal > 0
+      ? `Netto: ${formatEur(totals.netGrand)} (Vorab ${formatEur(totals.prebookTotal)})`
+      : `Vorab: ${formatEur(totals.prebookTotal)} (${totals.nightsTotal}N)`
+  );
   setText('jurek-sticky-progress', `${totals.bookedCount} von ${totals.activeItemsCount} gebucht`);
 }
 
@@ -836,7 +884,7 @@ function renderJurekAssistant() {
   if (!next) {
     const leavesVietnam = Boolean(jurekState.stages.sin || jurekState.stages.kul || jurekState.stages.bwn);
     const doneNote = leavesVietnam
-      ? 'Denk nur noch ans Vietnam-E-Visa für die Wiedereinreise und an SG Arrival Card / MDAC / Brunei E-Arrival 3 Tage vorher.'
+      ? 'Denk 3 Tage vor Ankunft nur noch an die kostenlosen Pflicht-Einreisekarten (SGAC / MDAC / Brunei E-Arrival)!'
       : 'Da du nur innerhalb Vietnams reist (Saigon Abschied), brauchst du kein neues Visum – nur noch entspannt fliegen!';
     host.innerHTML = `
       <div class="assistant-progress-head">
@@ -934,7 +982,7 @@ function renderJurekItinerary() {
               <span class="priority-badge badge-neutral">🏠 Zwischenstopp Da Nang</span>
               <span class="nights-badge">0 € Extra</span>
             </div>
-            <div class="stop-dates-line">📅 <strong>${formatDateDe(ev.data.fromDate)} → ${formatDateDe(ev.data.toDate)}</strong> · Du bist zwischendurch wieder daheim in Da Nang (kein Hotel nötig, aber E-Visa-Status vor dem nächsten Abflug beachten!).</div>
+            <div class="stop-dates-line">📅 <strong>${formatDateDe(ev.data.fromDate)} → ${formatDateDe(ev.data.toDate)}</strong> · Du bist zwischendurch wieder daheim in Da Nang (kein Hotel nötig).</div>
           </div>
         </article>
       `;
@@ -1196,6 +1244,24 @@ function setupJurekListeners() {
     });
   }
 
+  const visaOffEl = document.getElementById('jurek-offset-visarun');
+  if (visaOffEl) {
+    visaOffEl.addEventListener('change', (e) => {
+      jurekState.offsetVisaRun = Boolean(e.target.checked);
+      saveJurekState();
+      renderAllJurek();
+    });
+  }
+
+  const rentOffEl = document.getElementById('jurek-offset-rent');
+  if (rentOffEl) {
+    rentOffEl.addEventListener('change', (e) => {
+      jurekState.offsetRent = Boolean(e.target.checked);
+      saveJurekState();
+      renderAllJurek();
+    });
+  }
+
   const allBudgetBtn = document.getElementById('jurek-all-budget-btn');
   if (allBudgetBtn) {
     allBudgetBtn.addEventListener('click', () => {
@@ -1228,6 +1294,8 @@ function setupJurekListeners() {
         stages: { ...JUREK_PRESETS.kl_only.stages },
         hotels: { ...JUREK_PRESETS.kl_only.hotels },
         backpackOnly: true,
+        offsetVisaRun: true,
+        offsetRent: false,
         checked: {}
       };
       saveJurekState();

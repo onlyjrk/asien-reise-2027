@@ -3481,3 +3481,31 @@ textarea#parent-comment:focus {
   border-top-color: var(--c-brunei);
   background: linear-gradient(180deg, #F5F0FA 0%, #FFFFFF 42%);
 }
+
+.jurek-offsets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .jurek-offsets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jurek-offset-chip.active {
+  background: #F0FDF4;
+  border-color: #16A34A;
+}
+
+.jurek-net-banner {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background: #F0FDF4;
+  border: 1.5px solid #4ADE80;
+  color: #14532D;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
