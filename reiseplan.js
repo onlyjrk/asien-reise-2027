@@ -212,6 +212,7 @@ const HOTEL_CATALOG = {
     address: 'Abdul Razak Complex, Gadong, Bandar Seri Begawan',
     highlight: 'Außenpool, Sauna & viele Restaurants direkt im Haus',
     meals: 'Frühstück inkl.',
+    note: 'Falls Booking.com für 10.–14.02.2027 voll anzeigt: auf Agoda ausweichen oder unten in Etappe 5 aufs Radisson wechseln.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Rizqun+International+Hotel+Gadong+Brunei',
     bookingUrl: 'https://www.booking.com/hotel/bn/po-the-rizqun-international-hotel.de.html',
     agodaUrl: 'https://www.agoda.com/de-de/the-rizqun-international-hotel-h98899575/hotel/bandar-seri-begawan-bn.html',
@@ -355,7 +356,7 @@ const STOPS = [
     payBadge: '💳 Direkt buchbar · in SGD zahlen',
     payHint: 'In SGD abrechnen lassen – niemals „in EUR bezahlen“ wählen!',
     highlights: [
-      'Günstigeres Timing: 5 Nächte genau VOR den teuren CNY-Feiertagen (6.2.)',
+      'Günstigeres Timing: 5 Nächte genau VOR den teuren Chinesisch-Neujahr-Feiertagen (6.2.)',
       'Morgens: Gardens by the Bay, Marina Bay, Botanischer Garten & Chinatown per U-Bahn (MRT)',
       'Nachmittags: Dachpool · Abends: berühmte Hawker Center (4–8 € pro Portion!)'
     ],
@@ -407,14 +408,14 @@ const STOPS = [
       title: 'Zugfahrt: Singapur → Kuala Lumpur (KL Sentral)',
       dateLabel: () => 'Mo 01.02.2027 (2 separate Tickets buchen)',
       dateIso: () => '2027-02-01',
-      meta: '5-Min.-Grenzshuttle (Shuttle Tebrau / ggf. neuer RTS Link ab Feb 2027!) + moderner ETS-Zug (ca. 4,5–5 Std. gesamt)',
+      meta: '5-Min.-Grenzzug (Shuttle Tebrau – bzw. neue Direktbahn RTS Link, falls ab Feb 2027 geöffnet) + moderner Schnellzug (ETS, ca. 4,5–5 Std. gesamt)',
       priceEur2: 45,
       payMethod: 'fx',
       payCurrency: 'MYR',
       payBadge: '💳 Direkt buchbar · in MYR zahlen',
-      payHint: 'Im KTMB-Portal direkt in MYR zahlen. Früh buchen – vor Neujahr schnell voll.',
+      payHint: 'Im offiziellen Bahn-Portal (KTMB) direkt in MYR zahlen. Früh buchen – vor Chinesisch Neujahr schnell voll.',
       links: () => [
-        { label: '🚆 KTMB Tickets ↗', url: 'https://online.ktmb.com.my/' },
+        { label: '🚆 Zugtickets öffnen (KTMB) ↗', url: 'https://online.ktmb.com.my/' },
         { label: '✈️ Flug-Backup (1h)', url: buildFlightsUrl('SIN', 'KUL', '2027-02-01') }
       ]
     }
@@ -443,7 +444,7 @@ const STOPS = [
       id: 'flight_kul_bwn',
       isTrain: false,
       icon: '✈️',
-      title: 'Flug 4: Kuala Lumpur (KUL) → Brunei (BWN)',
+      title: 'Flug 3: Kuala Lumpur (KUL) → Brunei (BWN)',
       dateLabel: () => 'Mi 10.02.2027',
       dateIso: () => '2027-02-10',
       meta: 'ca. 2h 20m direkt · AirAsia / Royal Brunei · inkl. Gepäck',
@@ -475,22 +476,22 @@ const STOPS = [
     payBadge: '💳 Direkt buchbar · in VND zahlen',
     payHint: 'Letzte Nacht in Flughafennähe – in VND buchen & am 15.02. stressfrei heimfliegen.',
     highlights: [
-      'Dank Sonntags-Direktflug BI 383 Ankunft ca. 19:45 in Saigon (null Umsteige-Stress!)',
+      'Dank Sonntags-Direktflug aus Brunei Ankunft ca. 19:45 in Saigon (null Umsteige-Stress!)',
       '5 Min. vom Terminal ausschlafen, morgens letztes Frühstück & dann entspannt ab nach Deutschland'
     ],
     transportBefore: {
       id: 'flight_bwn_sgn',
       isTrain: false,
       icon: '✈️',
-      title: 'Flug 5: Brunei (BWN) → Saigon (SGN) · BI 383 DIREKT!',
-      dateLabel: () => 'So 14.02.2027 · 18:50 → 19:45 (Sonntag = echter Direktflugtag!)',
+      title: 'Flug 4: Brunei (BWN) → Saigon (SGN) · Direktflug am Sonntag',
+      dateLabel: () => 'So 14.02.2027 · 18:50 → 19:45 (Sonntag = Direktflugtag)',
       dateIso: () => '2027-02-14',
-      meta: 'ca. 1h 55m direkt · Royal Brunei BI 383 (A320neo) · inkl. Gepäck',
+      meta: 'ca. 1h 55m direkt · Royal Brunei · inkl. Gepäck',
       priceEur2: 270,
       payMethod: 'fx',
       payCurrency: 'BND',
       payBadge: '💳 Direkt buchbar · in BND zahlen',
-      payHint: 'In BND zahlen. Royal Brunei fliegt BWN→SGN direkt regulär Do (BI 381) & So (BI 383) – Sonntag 14.02. passt exakt! Flugplan vor Buchung kurz bestätigen.',
+      payHint: 'In BND zahlen. Royal Brunei fliegt BWN→SGN regulär Do (BI 381) & So (BI 383) direkt – Sonntag 14.02.2027 passt! Flugplan vor Buchung kurz bestätigen.',
       links: () => [
         { label: '🔎 Google Flights', url: buildFlightsUrl('BWN', 'SGN', '2027-02-14') },
         { label: 'Royal Brunei ↗', url: 'https://www.flyroyalbrunei.com/' }
@@ -519,12 +520,101 @@ function formatEur(num) {
   return `${Math.round(num).toLocaleString('de-DE')} €`;
 }
 
+function formatDateDe(iso) {
+  if (!iso || typeof iso !== 'string') return '';
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+
+function formatDateShortDe(iso) {
+  if (!iso || typeof iso !== 'string') return '';
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  return `${parts[2]}.${parts[1]}.`;
+}
+
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+}
+
+function buildActiveBookingQueue(st) {
+  const items = [];
+  STOPS.forEach((stop) => {
+    if (stop.transportBefore) {
+      const tr = stop.transportBefore;
+      const trLinks = tr.links(st.directOnward);
+      const primary = trLinks[0];
+      items.push({
+        key: tr.id,
+        kind: tr.isTrain ? 'train' : 'flight',
+        stopId: stop.id,
+        title: `${tr.icon} ${tr.title}`,
+        dateText: tr.dateLabel(st.directOnward),
+        priceEur: tr.priceEur2,
+        currency: tr.payCurrency,
+        checkHint: tr.isTrain
+          ? `2 Erwachsene · 2 separate Tickets (Grenzzug + Schnellzug) · in ${tr.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`
+          : `2 Erwachsene · inkl. 20 kg Gepäck · in ${tr.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`,
+        extraNote: tr.payHint || '',
+        primaryLabel: tr.isTrain ? '🚆 Zugtickets öffnen (KTMB) ↗' : '✈️ Flug auf Google Flights öffnen ↗',
+        primaryUrl: primary.url,
+        secondaryUrl: trLinks[1] ? trLinks[1].url : null,
+        secondaryLabel: trLinks[1] ? trLinks[1].label : null,
+        checked: Boolean(st.checked[tr.id])
+      });
+    }
+
+    const nights = stop.nights(st.directOnward);
+    if (nights > 0) {
+      const ci = typeof stop.checkIn === 'function' ? stop.checkIn(st.directOnward) : stop.checkIn;
+      const co = stop.checkOut;
+      const hotelId = stop.hotelOptions.includes(st.selectedHotels[stop.id]) ? st.selectedHotels[stop.id] : stop.hotelOptions[0];
+      const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
+      const key = `hotel_${stop.id}`;
+      items.push({
+        key,
+        kind: 'hotel',
+        stopId: stop.id,
+        hotelId: hotel.id,
+        title: `🏨 ${hotel.name}`,
+        dateText: `${formatDateDe(ci)} → ${formatDateDe(co)} (${nights === 1 ? '1 Nacht' : `${nights} Nächte`})`,
+        priceEur: hotel.rateEur * nights,
+        currency: stop.payCurrency,
+        checkHint: `2 Erwachsene · 1 Zimmer · Frühstück im gewählten Tarif prüfen · in ${stop.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`,
+        extraNote: hotel.note || '',
+        primaryLabel: '🏨 Direkt auf Booking.com buchen ↗',
+        primaryUrl: buildBookingUrl(hotel, ci, co),
+        secondaryUrl: buildAgodaUrl(hotel, ci, nights),
+        secondaryLabel: 'Agoda als Alternative ↗',
+        checked: Boolean(st.checked[key])
+      });
+    }
+  });
+
+  const totalSteps = items.length;
+  return items.map((item, idx) => ({ ...item, stepNum: idx + 1, totalSteps }));
+}
+
 const DEFAULT_MASTER_STATE = {
   preset: 'balanced',
   directOnward: false,
   selectedHotels: { ...PRESETS.balanced.hotels },
-  checked: {}
+  checked: {},
+  lastCompletedKey: null
 };
+
+function sanitizeSelectedHotels(rawHotels) {
+  const clean = { ...PRESETS.balanced.hotels };
+  if (!isPlainObject(rawHotels)) return clean;
+  STOPS.forEach((stop) => {
+    const candidate = rawHotels[stop.id];
+    if (typeof candidate === 'string' && stop.hotelOptions.includes(candidate) && HOTEL_CATALOG[candidate]) {
+      clean[stop.id] = candidate;
+    }
+  });
+  return clean;
+}
 
 function loadMasterState() {
   try {
@@ -533,21 +623,33 @@ function loadMasterState() {
       return {
         ...DEFAULT_MASTER_STATE,
         selectedHotels: { ...PRESETS.balanced.hotels },
-        checked: {}
+        checked: {},
+        lastCompletedKey: null
       };
     }
     const parsed = JSON.parse(raw);
+    if (!isPlainObject(parsed)) {
+      return {
+        ...DEFAULT_MASTER_STATE,
+        selectedHotels: { ...PRESETS.balanced.hotels },
+        checked: {},
+        lastCompletedKey: null
+      };
+    }
     return {
       ...DEFAULT_MASTER_STATE,
-      ...parsed,
-      selectedHotels: { ...PRESETS.balanced.hotels, ...(parsed.selectedHotels || {}) },
-      checked: parsed.checked || {}
+      preset: typeof parsed.preset === 'string' ? parsed.preset : 'balanced',
+      directOnward: Boolean(parsed.directOnward),
+      selectedHotels: sanitizeSelectedHotels(parsed.selectedHotels),
+      checked: isPlainObject(parsed.checked) ? parsed.checked : {},
+      lastCompletedKey: typeof parsed.lastCompletedKey === 'string' ? parsed.lastCompletedKey : null
     };
   } catch (e) {
     return {
       ...DEFAULT_MASTER_STATE,
       selectedHotels: { ...PRESETS.balanced.hotels },
-      checked: {}
+      checked: {},
+      lastCompletedKey: null
     };
   }
 }
@@ -622,7 +724,12 @@ function computePresetPrebook(presetKey, directOnward) {
 
 function detectActivePreset() {
   for (const [k, p] of Object.entries(PRESETS)) {
-    const allMatch = Object.keys(p.hotels).every((stopId) => masterState.selectedHotels[stopId] === p.hotels[stopId]);
+    const allMatch = STOPS
+      .filter((s) => s.nights(masterState.directOnward) > 0)
+      .every((s) => {
+        const cur = s.hotelOptions.includes(masterState.selectedHotels[s.id]) ? masterState.selectedHotels[s.id] : s.hotelOptions[0];
+        return cur === p.hotels[s.id];
+      });
     if (allMatch) return k;
   }
   return 'custom';
@@ -667,16 +774,99 @@ function renderPresetsAndSummary() {
   setText('sticky-progress-text', `${totals.bookedCount} von ${totals.activeItemsCount} Bausteinen gebucht`);
 }
 
+function renderBookingAssistant() {
+  const host = document.getElementById('booking-assistant-card');
+  if (!host) return;
+  const wasStepsOpen = Boolean(host.querySelector('.assistant-steps-drawer[open]'));
+  const queue = buildActiveBookingQueue(masterState);
+  const doneCount = queue.filter((q) => q.checked).length;
+  const total = queue.length;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+  const next = queue.find((q) => !q.checked);
+  const canUndo = Boolean(masterState.lastCompletedKey && masterState.checked[masterState.lastCompletedKey]);
+
+  const undoHtml = canUndo
+    ? `<div class="assistant-undo-row"><button type="button" class="btn-text-subtle assistant-undo-btn" data-undo-last="1">↶ Letzten Schritt rückgängig machen</button></div>`
+    : '';
+
+  const overviewDrawerHtml = `
+    <details class="more-options-drawer assistant-steps-drawer" ${wasStepsOpen ? 'open' : ''}>
+      <summary>📋 Alle ${total} Schritte anzeigen / korrigieren</summary>
+      <div class="assistant-steps-list">
+        ${queue.map((q) => `
+          <label class="assistant-step-mini ${q.checked ? 'is-done' : ''}">
+            <input type="checkbox" class="booking-checkbox" data-check-key="${q.key}" ${q.checked ? 'checked' : ''} />
+            <span><strong>${q.stepNum}.</strong> ${q.title} <small>(${formatEur(q.priceEur)})</small></span>
+          </label>
+        `).join('')}
+      </div>
+    </details>
+  `;
+
+  if (!next) {
+    host.innerHTML = `
+      <div class="assistant-progress-head">
+        <strong>🎉 Alles fertig gebucht!</strong>
+        <span>${doneCount} / ${total} erledigt (100 %)</span>
+      </div>
+      <div class="assistant-progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="assistant-progress-fill" style="width: 100%"></div></div>
+      <div class="assistant-done-box">
+        <p><strong>Super gemacht!</strong> Alle ${total} Bausteine sind abgehakt. Jetzt nur noch 3 Tage vor den jeweiligen Einreisen die kostenlosen Online-Karten (Singapur, Malaysia, Brunei) ausfüllen – und dann ab in die Sonne! ☀️🌴</p>
+      </div>
+      ${undoHtml}
+      ${overviewDrawerHtml}
+    `;
+    return;
+  }
+
+  const swapRizqunBtn = next.hotelId === 'rizqun'
+    ? `<button type="button" class="swap-pill assistant-swap-radisson" data-stop-id="brunei" data-hotel-id="radisson_brunei">→ Direkt auf Radisson wechseln (98 €/N)</button>`
+    : '';
+
+  host.innerHTML = `
+    <div class="assistant-progress-head">
+      <strong>Schritt ${next.stepNum} von ${total}</strong>
+      <span>${doneCount} von ${total} erledigt</span>
+    </div>
+    <div class="assistant-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="assistant-progress-fill" style="width: ${pct}%"></div></div>
+    <div class="assistant-spotlight">
+      <div class="assistant-step-eyebrow">Jetzt als Nächstes dran:</div>
+      <h3 class="assistant-title">${next.title}</h3>
+      <div class="assistant-meta">
+        <span>📅 ${next.dateText}</span>
+        <strong>${formatEur(next.priceEur)} <small>(2 Pers.)</small></strong>
+      </div>
+      <div class="assistant-check-box">
+        <strong>Kurz prüfen beim Buchen:</strong> ${next.checkHint}
+        ${next.extraNote ? `<div class="assistant-extra-note">💡 ${next.extraNote}</div>` : ''}
+      </div>
+      <div class="assistant-actions">
+        <a href="${next.primaryUrl}" target="_blank" rel="noopener" class="btn btn-primary assistant-main-btn">${next.primaryLabel}</a>
+        <button type="button" class="btn assistant-done-btn" data-complete-key="${next.key}">✓ Schon gebucht – weiter zum nächsten Schritt</button>
+      </div>
+      ${swapRizqunBtn ? `<div class="assistant-alt-row">${swapRizqunBtn}</div>` : ''}
+      ${next.secondaryUrl ? `<div class="assistant-alt-row"><a href="${next.secondaryUrl}" target="_blank" rel="noopener" class="assistant-alt-link">${next.secondaryLabel}</a></div>` : ''}
+      ${undoHtml}
+      ${overviewDrawerHtml}
+    </div>
+  `;
+}
+
 function renderItinerary() {
   const container = document.getElementById('itinerary-container');
   if (!container) return;
+
+  const openDrawerIds = new Set();
+  container.querySelectorAll('details[data-drawer-id][open]').forEach((d) => {
+    openDrawerIds.add(d.dataset.drawerId);
+  });
 
   container.innerHTML = STOPS.map((stop) => {
     const nights = stop.nights(masterState.directOnward);
     const isSkipped = nights === 0;
     const ci = typeof stop.checkIn === 'function' ? stop.checkIn(masterState.directOnward) : stop.checkIn;
     const co = stop.checkOut;
-    const hotelId = masterState.selectedHotels[stop.id] || stop.hotelOptions[0];
+    const hotelId = stop.hotelOptions.includes(masterState.selectedHotels[stop.id]) ? masterState.selectedHotels[stop.id] : stop.hotelOptions[0];
     const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
     const hotelTotal = hotel.rateEur * nights;
     const hotelChecked = Boolean(masterState.checked[`hotel_${stop.id}`]);
@@ -685,10 +875,14 @@ function renderItinerary() {
     if (stop.transportBefore) {
       const tr = stop.transportBefore;
       const trChecked = Boolean(masterState.checked[tr.id]);
-      const trLinks = tr.links(masterState.directOnward).map((l) => `
+      const trLinks = tr.links(masterState.directOnward);
+      const primaryLink = trLinks[0];
+      const secondaryLinks = trLinks.slice(1);
+      const primaryLabel = tr.isTrain ? '🚆 Zugtickets öffnen (KTMB) ↗' : '✈️ Flüge auf Google Flights öffnen ↗';
+      const secondaryHtml = secondaryLinks.map((l) => `
         <a href="${l.url}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">${l.label}</a>
       `).join('');
-      const payCls = 'pay-badge-fx';
+      const trDrawerId = `tr_${tr.id}`;
 
       transportHtml = `
         <div class="transport-leg-card ${tr.isTrain ? 'is-train-leg' : ''} ${trChecked ? 'is-booked-card' : ''}">
@@ -698,16 +892,22 @@ function renderItinerary() {
           </div>
           <div class="transport-meta">📅 ${tr.dateLabel(masterState.directOnward)} · ${tr.meta}</div>
           <div class="pay-row">
-            <span class="${payCls}">${tr.payBadge}</span>
+            <span class="pay-badge-fx">${tr.payBadge}</span>
             <span class="pay-hint-inline">${tr.payHint}</span>
           </div>
-          <div class="booking-links-row">
-            ${trLinks}
+          <div class="primary-book-row">
+            <a href="${primaryLink.url}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">${primaryLabel}</a>
+            <label class="booking-check-label">
+              <input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} />
+              <span>${trChecked ? '✅ Schon gebucht' : 'Als gebucht abhaken'}</span>
+            </label>
           </div>
-          <label class="booking-check-label">
-            <input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} />
-            <span>${trChecked ? '✅ Bereits gebucht' : 'Als gebucht abhaken'}</span>
-          </label>
+          ${secondaryLinks.length > 0 ? `
+            <details class="more-options-drawer no-print" data-drawer-id="${trDrawerId}" ${openDrawerIds.has(trDrawerId) ? 'open' : ''}>
+              <summary>${tr.isTrain ? '✈️ Flug-Backup anzeigen' : '🔗 Direkt-Links zu den Airlines'}</summary>
+              <div class="booking-links-row">${secondaryHtml}</div>
+            </details>
+          ` : ''}
         </div>
       `;
     }
@@ -722,7 +922,7 @@ function renderItinerary() {
           </div>
           <h3>${stop.cityLabel}</h3>
           <p class="stop-skipped-note">
-            ✈️ <strong>Direkt-Weiterflug am 17.01. ist aktiv:</strong> Ihr fliegt nach der Landung direkt weiter nach Da Nang (mind. <strong>4–5 Std. Puffer</strong> einplanen wegen Einreise, Koffer holen, T2→T3/T1-Wechsel &amp; neu einchecken!). Dadurch habt ihr <strong>+1 Nacht mehr in Da Nang (10 Nächte!)</strong>.
+            ✈️ <strong>Direkt-Weiterflug am 17.01.2027 ist aktiv:</strong> Ihr fliegt nach der Landung direkt weiter nach Da Nang (mind. <strong>4–5 Std. Puffer</strong> einplanen wegen Einreise, Koffer holen, Terminal-Wechsel Ausland → Inland &amp; neu einchecken!). Dadurch habt ihr <strong>+1 Nacht mehr in Da Nang (10 Nächte!)</strong>.
           </p>
         </article>
       `;
@@ -744,7 +944,7 @@ function renderItinerary() {
     }).join('');
 
     const tetHtml = stop.tetBadge ? `<span class="tet-inline-pill">${stop.tetBadge}</span>` : '';
-    const payCls = 'pay-badge-fx';
+    const hotelDrawerId = `hotel_${stop.id}`;
 
     return `
       ${transportHtml}
@@ -761,7 +961,7 @@ function renderItinerary() {
             <span class="nights-badge">${nights === 1 ? '1 Nacht' : `${nights} Nächte`}</span>
           </div>
           <h3>${stop.cityLabel}</h3>
-          <div class="stop-dates-line">📅 <strong>${stop.dateLabel(masterState.directOnward)}</strong> (Check-in ${ci} → Check-out ${co})</div>
+          <div class="stop-dates-line">📅 <strong>${stop.dateLabel(masterState.directOnward)}</strong> (Check-in ${formatDateDe(ci)} → Check-out ${formatDateDe(co)})</div>
 
           <div class="selected-hotel-box">
             <div class="selected-hotel-top">
@@ -772,17 +972,11 @@ function renderItinerary() {
               <div>📍 ${hotel.address}</div>
               <div>✨ ${hotel.highlight} · 🥐 ${hotel.meals}</div>
             </div>
+            ${hotel.note ? `<div class="hotel-inline-note">💡 ${hotel.note}</div>` : ''}
           </div>
 
-          ${stop.hotelOptions.length > 1 ? `
-            <div class="hotel-swap-wrap">
-              <div class="hotel-swap-label">Hotel per 1 Klick tauschen:</div>
-              <div class="hotel-swap-pills">${swapButtonsHtml}</div>
-            </div>
-          ` : ''}
-
           <div class="pay-row">
-            <span class="${payCls}">${stop.payBadge}</span>
+            <span class="pay-badge-fx">${stop.payBadge}</span>
             <span class="pay-hint-inline">${stop.payHint}</span>
           </div>
 
@@ -790,17 +984,28 @@ function renderItinerary() {
             ${stop.highlights.map((item) => `<li>${item}</li>`).join('')}
           </ul>
 
-          <div class="booking-links-row">
-            <a href="${buildBookingUrl(hotel, ci, co)}" target="_blank" rel="noopener" class="btn-utility btn-book-primary">Booking.com ↗</a>
-            <a href="${buildAgodaUrl(hotel, ci, nights)}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">Agoda ↗</a>
-            <a href="${hotel.officialUrl}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">Hotel-Seite ↗</a>
-            <a href="${hotel.mapsUrl}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">📍 Karte ↗</a>
+          <div class="primary-book-row">
+            <a href="${buildBookingUrl(hotel, ci, co)}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">🏨 Direkt auf Booking.com buchen ↗</a>
+            <label class="booking-check-label">
+              <input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${hotelChecked ? 'checked' : ''} />
+              <span>${hotelChecked ? '✅ Schon gebucht' : 'Als gebucht abhaken'}</span>
+            </label>
           </div>
 
-          <label class="booking-check-label">
-            <input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${hotelChecked ? 'checked' : ''} />
-            <span>${hotelChecked ? '✅ Hotel gebucht' : 'Hotel als gebucht abhaken'}</span>
-          </label>
+          <details class="more-options-drawer no-print" data-drawer-id="${hotelDrawerId}" ${openDrawerIds.has(hotelDrawerId) ? 'open' : ''}>
+            <summary>🔄 Anderes Hotel wählen oder Agoda / Karte öffnen</summary>
+            ${stop.hotelOptions.length > 1 ? `
+              <div class="hotel-swap-wrap">
+                <div class="hotel-swap-label">Hotel per 1 Klick tauschen:</div>
+                <div class="hotel-swap-pills">${swapButtonsHtml}</div>
+              </div>
+            ` : ''}
+            <div class="booking-links-row">
+              <a href="${buildAgodaUrl(hotel, ci, nights)}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">Agoda ↗</a>
+              <a href="${hotel.officialUrl}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">Hotel-Seite ↗</a>
+              <a href="${hotel.mapsUrl}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">📍 Google Maps ↗</a>
+            </div>
+          </details>
         </div>
       </article>
     `;
@@ -809,40 +1014,93 @@ function renderItinerary() {
 
 function renderChecklistTable() {
   const tbody = document.getElementById('master-checklist-tbody');
-  if (!tbody) return;
-
+  const cardsHost = document.getElementById('master-checklist-cards');
   const rows = [];
+  const cards = [];
+
   STOPS.forEach((stop) => {
     if (stop.transportBefore) {
       const tr = stop.transportBefore;
       const trChecked = Boolean(masterState.checked[tr.id]);
       const mainLink = tr.links(masterState.directOnward)[0];
+      const dateShort = formatDateShortDe(tr.dateIso(masterState.directOnward));
+      const shortTitle = `${tr.icon} ${tr.title}`;
+      const extraMeta = tr.isTrain
+        ? ' · 2 separate Tickets'
+        : (tr.id === 'flight_bwn_sgn' ? ' · 18:50 → 19:45' : '');
       rows.push(`
         <tr class="${trChecked ? 'row-booked' : ''}">
-          <td>${tr.dateIso(masterState.directOnward).slice(5).replace('-', '.')}</td>
-          <td><strong>${tr.icon} ${tr.title.replace(/^Flug \d+: /, '')}</strong></td>
+          <td>${dateShort}</td>
+          <td><strong>${shortTitle}</strong></td>
           <td><strong>${formatEur(tr.priceEur2)}</strong></td>
           <td><span class="pay-badge-fx">💳 in ${tr.payCurrency}</span></td>
-          <td><a href="${mainLink.url}" target="_blank" rel="noopener" class="table-book-link">${mainLink.label}</a></td>
+          <td><a href="${mainLink.url}" target="_blank" rel="noopener" class="table-book-link">Buchen ↗</a></td>
           <td><input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} aria-label="${tr.title} gebucht" /></td>
         </tr>
+      `);
+      cards.push(`
+        <div class="mc-card ${trChecked ? 'is-booked-card' : ''}">
+          <div class="mc-card-top">
+            <div class="mc-info">
+              <div class="mc-date">📅 ${dateShort}2027${extraMeta}</div>
+              <div class="mc-title">${shortTitle}</div>
+            </div>
+            <div class="mc-price">${formatEur(tr.priceEur2)}</div>
+          </div>
+          <div class="mc-card-bottom">
+            <span class="pay-badge-fx">💳 in ${tr.payCurrency} zahlen</span>
+            <div class="mc-actions">
+              <a href="${mainLink.url}" target="_blank" rel="noopener" class="table-book-link">Buchen ↗</a>
+              <label class="mc-check-wrap">
+                <input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} aria-label="${tr.title} gebucht" />
+                <span>${trChecked ? 'OK' : 'Abhaken'}</span>
+              </label>
+            </div>
+          </div>
+        </div>
       `);
     }
 
     const nights = stop.nights(masterState.directOnward);
     if (nights > 0) {
       const ci = typeof stop.checkIn === 'function' ? stop.checkIn(masterState.directOnward) : stop.checkIn;
-      const hotel = HOTEL_CATALOG[masterState.selectedHotels[stop.id] || stop.hotelOptions[0]];
+      const co = stop.checkOut;
+      const hotelId = stop.hotelOptions.includes(masterState.selectedHotels[stop.id]) ? masterState.selectedHotels[stop.id] : stop.hotelOptions[0];
+      const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
       const checked = Boolean(masterState.checked[`hotel_${stop.id}`]);
+      const dateShort = `${formatDateShortDe(ci)} (${nights}N)`;
+      const price = formatEur(hotel.rateEur * nights);
+      const bookUrl = buildBookingUrl(hotel, ci, co);
       rows.push(`
         <tr class="${checked ? 'row-booked' : ''}">
-          <td>${ci.slice(5).replace('-', '.')} (${nights}N)</td>
+          <td>${dateShort}</td>
           <td><strong>🏨 ${hotel.name}</strong></td>
-          <td><strong>${formatEur(hotel.rateEur * nights)}</strong></td>
+          <td><strong>${price}</strong></td>
           <td><span class="pay-badge-fx">💳 in ${stop.payCurrency}</span></td>
-          <td><a href="${buildBookingUrl(hotel, ci, stop.checkOut)}" target="_blank" rel="noopener" class="table-book-link">Booking ↗</a></td>
+          <td><a href="${bookUrl}" target="_blank" rel="noopener" class="table-book-link">Booking ↗</a></td>
           <td><input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${checked ? 'checked' : ''} aria-label="${hotel.name} gebucht" /></td>
         </tr>
+      `);
+      cards.push(`
+        <div class="mc-card ${checked ? 'is-booked-card' : ''}">
+          <div class="mc-card-top">
+            <div class="mc-info">
+              <div class="mc-date">📅 ${formatDateDe(ci)} → ${formatDateDe(co)} · ${nights === 1 ? '1 Nacht' : `${nights} Nächte`}</div>
+              <div class="mc-title">🏨 ${hotel.name}</div>
+            </div>
+            <div class="mc-price">${price}</div>
+          </div>
+          <div class="mc-card-bottom">
+            <span class="pay-badge-fx">💳 in ${stop.payCurrency} zahlen</span>
+            <div class="mc-actions">
+              <a href="${bookUrl}" target="_blank" rel="noopener" class="table-book-link">Booking ↗</a>
+              <label class="mc-check-wrap">
+                <input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${checked ? 'checked' : ''} aria-label="${hotel.name} gebucht" />
+                <span>${checked ? 'OK' : 'Abhaken'}</span>
+              </label>
+            </div>
+          </div>
+        </div>
       `);
     }
   });
@@ -854,8 +1112,16 @@ function renderChecklistTable() {
       <td colspan="4"><strong>${formatEur(totals.prebookTotal)}</strong> <small>(+${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort ≈ ${formatEur(totals.grandTotal)})</small></td>
     </tr>
   `);
+  cards.push(`
+    <div class="mc-sum-card">
+      <div><strong>Summe Vorab-Buchungen (${totals.nightsTotal} Nächte, 2 Pers.)</strong></div>
+      <div class="mc-sum-val">${formatEur(totals.prebookTotal)}</div>
+      <small>+ ${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort ≈ ${formatEur(totals.grandTotal)}</small>
+    </div>
+  `);
 
-  tbody.innerHTML = rows.join('');
+  if (tbody) tbody.innerHTML = rows.join('');
+  if (cardsHost) cardsHost.innerHTML = cards.join('');
 }
 
 let toastTimer = null;
@@ -922,12 +1188,38 @@ function copyTextFallback(text) {
 
 function renderAllMaster() {
   renderPresetsAndSummary();
+  renderBookingAssistant();
   renderItinerary();
   renderChecklistTable();
 }
 
 function setupMasterListeners() {
   document.addEventListener('click', (e) => {
+    const undoBtn = e.target.closest('[data-undo-last]');
+    if (undoBtn) {
+      if (masterState.lastCompletedKey) {
+        delete masterState.checked[masterState.lastCompletedKey];
+        masterState.lastCompletedKey = null;
+        saveMasterState();
+        renderAllMaster();
+        showMasterToast('Letzten Schritt wieder geöffnet ↶');
+      }
+      return;
+    }
+
+    const completeBtn = e.target.closest('[data-complete-key]');
+    if (completeBtn) {
+      const key = completeBtn.dataset.completeKey;
+      if (key) {
+        masterState.checked[key] = true;
+        masterState.lastCompletedKey = key;
+        saveMasterState();
+        renderAllMaster();
+        showMasterToast('Abgehakt! Weiter zum nächsten Schritt ✓');
+      }
+      return;
+    }
+
     const presetBtn = e.target.closest('.preset-btn');
     if (presetBtn) {
       const key = presetBtn.dataset.preset;
@@ -943,11 +1235,13 @@ function setupMasterListeners() {
     const swapBtn = e.target.closest('.swap-pill');
     if (swapBtn) {
       const { stopId, hotelId } = swapBtn.dataset;
-      if (stopId && HOTEL_CATALOG[hotelId]) {
+      const stop = STOPS.find((s) => s.id === stopId);
+      if (stop && stop.hotelOptions.includes(hotelId) && HOTEL_CATALOG[hotelId]) {
         masterState.selectedHotels[stopId] = hotelId;
         masterState.preset = detectActivePreset();
         saveMasterState();
         renderAllMaster();
+        showMasterToast(`Hotel gewechselt: ${HOTEL_CATALOG[hotelId].name.split(' (')[0]}`);
       }
       return;
     }
@@ -967,8 +1261,13 @@ function setupMasterListeners() {
     if (!cb) return;
     const key = cb.dataset.checkKey;
     if (!key) return;
-    if (cb.checked) masterState.checked[key] = true;
-    else delete masterState.checked[key];
+    if (cb.checked) {
+      masterState.checked[key] = true;
+      masterState.lastCompletedKey = key;
+    } else {
+      delete masterState.checked[key];
+      if (masterState.lastCompletedKey === key) masterState.lastCompletedKey = null;
+    }
     saveMasterState();
     renderAllMaster();
   });
@@ -1010,14 +1309,19 @@ function setupMasterListeners() {
   const resetBtn = document.getElementById('reset-master-btn');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
+      if (typeof window.confirm === 'function' && !window.confirm('Wirklich alle Häkchen löschen und auf „Goldene Mitte“ zurücksetzen?')) {
+        return;
+      }
       masterState = {
         preset: 'balanced',
         directOnward: false,
         selectedHotels: { ...PRESETS.balanced.hotels },
-        checked: {}
+        checked: {},
+        lastCompletedKey: null
       };
       saveMasterState();
       renderAllMaster();
+      showMasterToast('Zurückgesetzt auf „Goldene Mitte“');
     });
   }
 }

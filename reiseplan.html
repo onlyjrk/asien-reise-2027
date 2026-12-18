@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <header class="hero">
@@ -22,18 +22,19 @@
       <div class="date-pills">
         <span class="date-pill">📅 <strong>So 17. Jan – Mo 15. Feb 2027</strong></span>
         <span class="date-pill highlight-pill">🌙 <strong>29 Nächte</strong> · Alle 4 Länder + 🚆 Zug</span>
-        <span class="date-pill">🏮 Tết / CNY: <strong>6. Feb (in KL)</strong></span>
+        <span class="date-pill">🏮 Chinesisch Neujahr: <strong>6. Feb (in KL)</strong></span>
       </div>
       <p class="hero-intro">
-        Hallo Mama &amp; Papa! Hier ist mein kompletter Urlaubs-Vorschlag für eure <strong>29 Nächte</strong>: <strong>10 Tage Vietnam zum Start</strong>, Hochhaus-Hotels mit <strong>Pool &amp; Frühstück</strong>, <strong>1 Woche KL mit mir</strong> und der <strong>Sonntags-Direktflug aus Brunei (BI 383)</strong>. Einfach alles direkt anklicken &amp; selbst buchen!
+        Hallo Mutti &amp; Papi! Hier ist euer kompletter Urlaubs-Plan für <strong>29 Nächte</strong>: <strong>10 Tage Vietnam zum Start</strong>, Hochhaus-Hotels mit <strong>Pool &amp; Frühstück</strong>, <strong>1 Woche Kuala Lumpur mit Jurek</strong> und der <strong>Sonntags-Direktflug aus Brunei</strong>. Einfach alles direkt anklicken &amp; selbst buchen!
       </p>
       <div class="hero-actions no-print">
-        <button type="button" id="wa-share-btn" class="btn btn-wa-share">📲 Per WhatsApp teilen</button>
-        <button type="button" id="copy-wa-btn" class="btn btn-secondary">📋 Text kopieren</button>
-        <a href="#master-checklist-section" class="btn btn-primary">📋 Buchungs-Liste ↓</a>
-        <a href="#payment-strategy-section" class="btn btn-secondary">💡 Zahlungs-Tipp</a>
-        <button type="button" id="print-plan-btn" class="btn btn-secondary">🖨️ Drucken / PDF</button>
-        <a href="./" class="btn btn-secondary">← Zur Ideen-Seite</a>
+        <a href="#booking-assistant-section" class="btn btn-primary btn-hero-main">🧭 Schritt für Schritt buchen ↓</a>
+        <a href="#master-checklist-section" class="btn btn-secondary">📋 Ganze Liste ansehen</a>
+      </div>
+      <div class="hero-utility-row no-print">
+        <button type="button" id="wa-share-btn" class="btn-hero-util btn-hero-wa">📲 Per WhatsApp teilen</button>
+        <button type="button" id="print-plan-btn" class="btn-hero-util">🖨️ Drucken / PDF</button>
+        <a href="./" class="btn-hero-util">← Zur Ideen-Seite</a>
       </div>
     </div>
   </header>
@@ -42,7 +43,7 @@
     <!-- Section 1: Presets & Live Totals -->
     <section id="master-budget-section" class="section">
       <div class="section-header">
-        <span class="section-eyebrow">Schritt 1 · 1-Klick-Paket wählen</span>
+        <span class="section-eyebrow">Vorab (optional) · 1-Klick-Paket wählen</span>
         <h2>💶 Paket &amp; Live-Gesamtpreis (für 2 Personen)</h2>
         <p class="section-sub">
           Tippt auf ein Paket – oder tauscht unten bei jeder Etappe einfach ein einzelnes Hotel aus. Alle Preise &amp; Links passen sich sofort live an! <em>(Ohne Langstreckenflug Deutschland ↔ Saigon, der schon gebucht ist.)</em>
@@ -83,13 +84,28 @@
       </div>
     </section>
 
+    <!-- Section 1b: Guided Step-by-Step Booking Assistant -->
+    <section id="booking-assistant-section" class="section no-print">
+      <div class="section-header">
+        <span class="section-eyebrow">Schritt 1 · Ganz entspannt nacheinander</span>
+        <h2>🧭 Buchungs-Assistent (1 Klick nach dem anderen)</h2>
+        <p class="section-sub">
+          Ihr müsst nicht suchen: Tippt einfach auf den nächsten offenen Baustein, bucht ihn in Ruhe und hakt ihn danach ab – der nächste Schritt erscheint sofort!
+        </p>
+      </div>
+      <div class="assistant-precheck-tip">
+        💡 <strong>Tipp vor dem Start:</strong> Prüft zuerst kurz, ob der Sonntags-Direktflug <strong>Brunei → Saigon (14.02.2027)</strong> verfügbar ist – erst danach die Hotels fix buchen.
+      </div>
+      <div id="booking-assistant-card" class="assistant-card"></div>
+    </section>
+
     <!-- Section 2: Simple Self-Booking Payment Tip -->
     <section id="payment-strategy-section" class="section">
       <div class="section-header">
         <span class="section-eyebrow">Unkompliziert buchen · Ohne Hin-und-Her-Überweisen</span>
         <h2>💳 Einfach alles selbst buchen – ein wichtiger Spar-Tipp</h2>
         <p class="section-sub">
-          Ihr müsst nichts aufteilen: <strong>Klickt unten einfach jedes Hotel und jeden Flug direkt selbst an und zahlt mit eurer deutschen Karte!</strong>
+          Ihr müsst nichts aufteilen: <strong>Klickt einfach jeden Baustein an und zahlt mit eurer deutschen Karte!</strong>
         </p>
       </div>
 
@@ -100,35 +116,35 @@
           </div>
           <p class="pay-card-desc"><strong>Der einzige richtig große Spar-Hebel (~4–6 % weniger):</strong></p>
           <ul>
-            <li>Bei <strong>Booking.com, Agoda &amp; Airlines</strong> an der Kasse immer <code>VND</code>, <code>SGD</code>, <code>MYR</code> oder <code>BND</code> wählen.</li>
-            <li><em>Niemals</em> „in EUR bezahlen“ (DCC) anklicken – da schlagen Buchungsportale oft <strong>4–6 %</strong> versteckte Umrechnungsgebühr drauf!</li>
+            <li>Bei <strong>Booking.com, Agoda &amp; Airlines</strong> an der Kasse immer <code>VND</code> (Vietnam), <code>SGD</code> (Singapur), <code>MYR</code> (Malaysia) oder <code>BND</code> (Brunei) wählen.</li>
+            <li><em>Niemals</em> „in EUR bezahlen“ (sofortige Euro-Umrechnung durchs Portal) anklicken – da kommen oft <strong>4–6 %</strong> versteckte Gebühren drauf!</li>
             <li>Eure deutsche Bank rechnet automatisch zum viel faireren Kartenkurs um.</li>
           </ul>
         </div>
 
         <div class="payment-card payment-card-tip">
           <div class="pay-card-head">
-            <h3>💳 Regel 2: Karte mit 0 % (oder geringer) Auslandsgebühr</h3>
+            <h3>💳 Regel 2: Normale Visa / Mastercard reicht</h3>
           </div>
-          <p class="pay-card-desc"><strong>Spart Umwege &amp; doppelte Überweisungsgebühren:</strong></p>
+          <p class="pay-card-desc"><strong>Kein extra Konto nötig:</strong></p>
           <ul>
-            <li>Ideal ist eine deutsche <strong>0-%-Fremdwährungs-Karte</strong> (z.&nbsp;B. DKB, Hanseatic, Barclays, C24, Wise oder Revolut) – dann fallen <strong>0&nbsp;€</strong> Kartengebühr an.</li>
-            <li>Selbst mit einer normalen <strong>Sparkassen-Mastercard (~1&nbsp;%)</strong> ist es genauso günstig wie erst EUR ins Ausland zu überweisen – nur deutlich einfacher!</li>
+            <li>Ideal ist eine deutsche <strong>0-%-Karte</strong> (z.&nbsp;B. TF Bank Mastercard Gold, DKB, Hanseatic, Barclays, C24) – dann fallen <strong>0&nbsp;€</strong> Auslandsgebühren an.</li>
+            <li>Auch eine normale <strong>Sparkassen-Mastercard (ca. 1–2&nbsp;%)</strong> klappt super und ist viel einfacher als Überweisungen ins Ausland.</li>
             <li><strong>Flug-Tipp:</strong> Bei Vietnam Airlines zahlt ihr <strong>0&nbsp;€</strong> Extragebühr für deutsche Kreditkarten.</li>
           </ul>
         </div>
       </div>
 
       <div class="payment-savings-banner">
-        💰 <strong>Geschätzte Ersparnis</strong> durch Zahlen in Landeswährung statt EUR-Abrechnung (DCC): <strong id="pay-savings-amount">ca. 145 – 200 €</strong>
+        💰 <strong>Geschätzte Ersparnis</strong> durch Zahlen in Landeswährung statt teurer Euro-Umrechnung: <strong id="pay-savings-amount">ca. 146 – 201 €</strong>
       </div>
     </section>
 
     <!-- Section 3: Complete Turnkey 29-Night Itinerary -->
     <section id="itinerary-section" class="section">
       <div class="section-header">
-        <span class="section-eyebrow">Schritt 2 · Komplett-Ablauf Tag für Tag</span>
-        <h2>🗺️ Alle 6 Etappen mit Fotos, Hotels &amp; Direktlinks</h2>
+        <span class="section-eyebrow">Alle Details im Überblick</span>
+        <h2>🗺️ Alle 6 Etappen mit Hotels &amp; Direktlinks</h2>
         <p class="section-sub">
           Von oben nach unten einfach durcharbeiten – jeder Flug, die Zugfahrt und jedes Hotel hat fertige Links mit euren echten <strong>2027er Daten</strong> und dem passenden Zahlungs-Badge.
         </p>
@@ -148,7 +164,8 @@
       </div>
 
       <div class="cheat-card">
-        <div class="table-scroll master-table-wrap">
+        <div id="master-checklist-cards" class="mobile-checklist-cards no-print"></div>
+        <div class="table-scroll master-table-wrap desktop-checklist-table">
           <table class="data-table master-table">
             <thead>
               <tr>
@@ -164,6 +181,7 @@
           </table>
         </div>
         <div class="reset-row no-print" style="margin-top: 14px;">
+          <button type="button" id="copy-wa-btn" class="btn-text-subtle">📋 Zusammenfassung für WhatsApp kopieren</button>
           <button type="button" id="reset-master-btn" class="btn-text-subtle">Häkchen &amp; Paket auf „Goldene Mitte“ zurücksetzen</button>
         </div>
       </div>
@@ -189,10 +207,10 @@
           <div class="info-icon" aria-hidden="true">📝</div>
           <div>
             <h3>3 kostenlose Online-Karten (ab 3 Tage vorher)</h3>
-            <p>
-              • <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener"><strong>SG Arrival Card</strong> (Singapur) ↗</a><br />
-              • <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener"><strong>MDAC</strong> (Malaysia) ↗</a><br />
-              • <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener"><strong>E-Arrival Card</strong> (Brunei) ↗</a>
+            <p class="visa-links-stack">
+              <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener" class="visa-link-btn"><strong>SG Arrival Card</strong> (Singapur) ↗</a>
+              <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener" class="visa-link-btn"><strong>Malaysia Digital Arrival Card</strong> (MDAC) ↗</a>
+              <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener" class="visa-link-btn"><strong>E-Arrival Card</strong> (Brunei) ↗</a>
             </p>
           </div>
         </div>
@@ -211,11 +229,11 @@
       <span id="sticky-total-text">Vorab: 3.449 € (29N)</span>
       <span id="sticky-progress-text" class="sticky-likes">0 von 11 Bausteinen gebucht</span>
     </div>
-    <a href="#master-checklist-section" class="btn btn-confirm-sm">Zur Liste ↓</a>
+    <a href="#booking-assistant-section" class="btn btn-confirm-sm">Zum Assistenten</a>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="reiseplan.js?v=12"></script>
+  <script src="reiseplan.js?v=13"></script>
 </body>
 </html>

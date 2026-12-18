@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Jureks privater Solo-Mitreise-Plan 2027 (ab Da Nang)</title>
+  <meta name="description" content="Privater Solo-Planer für Jurek ab Da Nang (DAD): flexibel kombinierbare Etappen, 1-Personen-Preise, Handgepäck-Rechner, Vietnam-E-Visa- &amp; Karten-Check." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+  <div class="jurek-private-ribbon no-print">
+    🔒 Privat nur für Jurek · Nicht auf der Eltern-Seite verlinkt
+  </div>
+
+  <header class="hero jurek-hero">
+    <div class="container">
+      <div class="hero-badge">Solo-Planer ab Da Nang (DAD) · 1 Person</div>
+      <h1>Mein Solo-Mitreise-Plan 2027 🎒✈️</h1>
+      <div class="date-pills">
+        <span class="date-pill">🏠 Basis: <strong>Da Nang (17.–27.01. = 0 €)</strong></span>
+        <span class="date-pill highlight-pill">💰 Flexibel zubuchbar · <strong>27.01. – 15.02.2027</strong></span>
+        <span class="date-pill">🏮 Tết / CNY: <strong>6. Feb (in KL)</strong></span>
+      </div>
+      <p class="hero-intro">
+        Stell dir per 1 Klick zusammen, wo du mit Mutti &amp; Papi mitkommst – inkl. echten <strong>1-Personen-Direktlinks</strong> (Booking &amp; Agoda), dynamischen Flügen ab/bis Da Nang, Handgepäck-Rechner, E-Visa-Warnung &amp; Karten-Check.
+      </p>
+      <div class="hero-actions no-print">
+        <a href="#jurek-config-section" class="btn btn-primary btn-hero-main">🎛️ Etappen zusammenstellen ↓</a>
+        <a href="#jurek-assistant-section" class="btn btn-secondary">🧭 Nächster Buchungs-Schritt</a>
+      </div>
+      <div class="hero-utility-row no-print">
+        <a href="./auswertung.html" class="btn-hero-util">← Zum Dashboard</a>
+        <button type="button" id="jurek-print-btn" class="btn-hero-util">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Solo Scenarios, Stage Toggles & Live Totals -->
+    <section id="jurek-config-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Schritt 1 · Dein Setup wählen</span>
+        <h2>🎛️ Welche Etappen nimmst du mit?</h2>
+        <p class="section-sub">
+          Klick auf eines der 4 Szenarien – oder schalte jede Etappe einzeln an/aus. Flüge ab/bis <strong>Da Nang (DAD)</strong>, Hotels (1 Pers.) und Taschengeld rechnen sich sofort automatisch neu!
+        </p>
+      </div>
+
+      <div id="jurek-presets" class="jurek-presets-grid"></div>
+
+      <div class="jurek-controls-box">
+        <div class="jurek-controls-title">Etappen einzeln an-/ausschalten:</div>
+        <div id="jurek-stage-toggles" class="jurek-toggles-grid"></div>
+
+        <div class="jurek-quick-row no-print">
+          <label class="master-toggle-row jurek-backpack-row">
+            <input type="checkbox" id="jurek-backpack-toggle" />
+            <span>
+              <strong>🎒 Nur Handgepäck (7 kg Rucksack)</strong>
+              <small>Spart ca. 20–35 € pro Flug (AirAsia/VietJet/Scoot). Royal Brunei BI 383 &amp; KTMB-Zug bleiben pauschal inkl. Gepäck.</small>
+            </span>
+          </label>
+          <div class="jurek-hotel-style-btns">
+            <button type="button" id="jurek-all-budget-btn" class="swap-pill">🏠 Alle auf Solo-Budget / Apartment</button>
+            <button type="button" id="jurek-all-parents-btn" class="swap-pill">🏨 Alle auf Eltern-Hotels</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-totals-grid">
+        <div class="master-total-card">
+          <div class="mt-label">Flüge &amp; Zug (1 Pers.)</div>
+          <div class="mt-value" id="jurek-sum-transport">0 €</div>
+          <div class="mt-sub" id="jurek-sum-legs">0 Strecken</div>
+        </div>
+        <div class="master-total-card">
+          <div class="mt-label">Unterkünfte (1 Pers.)</div>
+          <div class="mt-value" id="jurek-sum-hotels">0 €</div>
+          <div class="mt-sub" id="jurek-sum-nights">0 Nächte außerhalb DAD</div>
+        </div>
+        <div class="master-total-card is-main-total">
+          <div class="mt-label">Vorab-Buchungen gesamt</div>
+          <div class="mt-value" id="jurek-sum-prebook">0 €</div>
+          <div class="mt-sub" id="jurek-progress-badge">0 / 0 gebucht</div>
+        </div>
+        <div class="master-total-card">
+          <div class="mt-label">Inkl. Taschengeld vor Ort</div>
+          <div class="mt-value" id="jurek-sum-grand">0 €</div>
+          <div class="mt-sub" id="jurek-sum-pocket">+ 0 € vor Ort</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Jurek Personal Check Cards -->
+    <section id="jurek-checks-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Wichtige Checks vor dem Buchen</span>
+        <h2>⚠️ Visum, Tết, Karten &amp; Apps für deinen Solo-Trip</h2>
+      </div>
+
+      <div class="jurek-checks-grid">
+        <div class="payment-card jurek-visa-warning">
+          <div class="pay-card-head">
+            <h3>🛂 ACHTUNG: Vietnam E-Visa (Single-Entry!)</h3>
+          </div>
+          <p class="pay-card-desc"><strong>Sobald du Vietnam verlässt, verfällt ein Single-Entry-E-Visa sofort!</strong></p>
+          <ul>
+            <li>Check vor Abflug, ob du ein <strong>Single-</strong> oder <strong>Multiple-Entry</strong> E-Visa hast. <em>(Bei Lücken zwischen Etappen reist du sogar zweimal aus &amp; wieder ein!)</em></li>
+            <li>Relevante Wiedereinreisen nach Vietnam: <strong>01.02.</strong> (nur SG), <strong>10.02.</strong> (ab KL) oder <strong>14.02.</strong> (ab Brunei in Saigon/Da Nang — <em>15.02. SGN→DAD ist nur Inland!</em>).</li>
+            <li>Zwei Optionen: <strong>45 Tage visafrei</strong> mit deutschem Pass (Pass mind. 6 Monate gültig + Weiter-/Rückflugticket) <em>oder</em> neues 90-Tage-E-Visa — <strong>Achtung Tết-Schließung (Do 04.02.–Mi 10.02.2027):</strong> neues E-Visa schon <strong>Mitte/Ende Januar</strong> beantragen!</li>
+            <li class="visa-inline-links">
+              <strong>SG / MY / BN</strong> (je 90 Tage visafrei, ab 3 Tage vorher kostenlos):
+              <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">SG Arrival Card ↗</a> ·
+              <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">MDAC ↗</a> ·
+              <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener">Brunei E-Arrival ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="payment-card payment-card-tip">
+          <div class="pay-card-head">
+            <h3>💳 Deine Karten-Regel (BIDV vs. Sparkasse vs. TF Bank)</h3>
+          </div>
+          <ul>
+            <li><strong>🇻🇳 Vietnam (Da Nang &amp; Saigon):</strong> <strong>BIDV / VietQR</strong> nutzen (0 € Gebühr).</li>
+            <li><strong>🇸🇬 Singapur / 🇲🇾 KL / 🇧🇳 Brunei:</strong> <strong>Sparkasse Mastercard (1,00 %)</strong> oder <strong>TF Bank Gold (0,00 %)</strong> — <em>NIEMALS</em> BIDV im Ausland (1 % FX + 1,1–1,9 % Händlergebühr + 4 % ATM!).</li>
+            <li><strong>TF-Bank-Regel:</strong> Kein Bargeld am Automaten (~25 % Zinsen ab Tag 1!) &amp; Monatsrechnung manuell bis zum 20. zu 100 % überweisen. <strong>SGD = BND 1:1</strong> (SGD-Scheine &amp; Karte gehen in Brunei überall!).</li>
+          </ul>
+        </div>
+
+        <div class="payment-card jurek-base-card">
+          <div class="pay-card-head">
+            <h3>🏠 Da Nang Basis &amp; 🏮 Tết-Warnung</h3>
+          </div>
+          <ul>
+            <li><strong>17.–27.01. Da Nang:</strong> Immer <strong>0 € Flug &amp; 0 € Hotel</strong> – du bist schon vor Ort!</li>
+            <li><strong>🏮 Tết / CNY (6. Feb 2027):</strong> Rückflüge <code>KUL → DAD</code> (10.02.), <code>BWN → DAD/SGN</code> (14.02.) und <code>SGN → DAD</code> (15.02.) liegen im Rückreise-Peak nach Neujahr → früh buchen!</li>
+          </ul>
+        </div>
+
+        <div class="payment-card jurek-apps-card">
+          <div class="pay-card-head">
+            <h3>📱 Grab, Dart &amp; Asien-eSIM</h3>
+          </div>
+          <ul>
+            <li><strong>Grab:</strong> Dein Vietnam-Konto funktioniert direkt in <strong>Singapur &amp; KL</strong> — einfach Zahlungsart auf deutsche Visa/Mastercard umstellen!</li>
+            <li><strong>Brunei:</strong> Dort läuft die Taxi-App <strong>Dart</strong> (Bargeld oder Karte).</li>
+            <li><strong>Internet:</strong> Multi-Country-Asien-eSIM (SG + MY + BN, ca. 10–15 €) vor Abflug aktivieren.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Guided Next-Step Assistant -->
+    <section id="jurek-assistant-section" class="section no-print">
+      <div class="section-header">
+        <span class="section-eyebrow">Schritt 2 · Eins nach dem anderen</span>
+        <h2>🧭 Nächster Buchungs-Schritt (1 Person)</h2>
+      </div>
+      <div id="jurek-assistant-card" class="assistant-card"></div>
+    </section>
+
+    <!-- Section 4: Dynamic Itinerary & Hotels -->
+    <section id="jurek-itinerary-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Schritt 3 · Dein dynamischer Ablauf</span>
+        <h2>🗺️ Alle gewählten Flüge, Zug &amp; Unterkünfte (1 Pers.)</h2>
+        <p class="section-sub">
+          Immer sauber ab/bis <strong>Da Nang (DAD)</strong> gerechnet – bei Lücken zwischen zwei Etappen plant der Planer automatisch den Rück- &amp; Wiederhinflug über Da Nang ein.
+        </p>
+      </div>
+      <div id="jurek-itinerary-container" class="itinerary-container"></div>
+    </section>
+
+    <!-- Section 5: Checklist (Mobile Cards + Desktop Table) -->
+    <section id="jurek-checklist-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Auf einen Blick · Lokal gespeichert</span>
+        <h2>📋 Deine Solo-Buchungsliste</h2>
+      </div>
+      <div class="cheat-card">
+        <div id="jurek-checklist-cards" class="mobile-checklist-cards no-print"></div>
+        <div class="table-scroll master-table-wrap desktop-checklist-table">
+          <table class="data-table master-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Baustein</th>
+                <th>Preis (1 P.)</th>
+                <th>Währung</th>
+                <th>Link</th>
+                <th>OK</th>
+              </tr>
+            </thead>
+            <tbody id="jurek-checklist-tbody"></tbody>
+          </table>
+        </div>
+        <div class="reset-row no-print" style="margin-top: 14px;">
+          <button type="button" id="jurek-reset-btn" class="btn-text-subtle">Alles auf „Nur KL-Woche“ zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>🔒 Privater Solo-Planer nur für Jurek · Lokale Speicherung im Browser (kein Firebase). Alle Preise sind grobe Richtwerte (Stand Dez 2026) für 1 Person.</p>
+    </div>
+  </footer>
+
+  <div class="sticky-bottom-bar no-print">
+    <div class="sticky-progress">
+      <span id="jurek-sticky-total">Vorab: 0 € (1 Pers.)</span>
+      <span id="jurek-sticky-progress" class="sticky-likes">0 von 0 gebucht</span>
+    </div>
+    <a href="#jurek-assistant-section" class="btn btn-confirm-sm">Zum Schritt ↑</a>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="jurek.js?v=13"></script>
+</body>
+</html>
