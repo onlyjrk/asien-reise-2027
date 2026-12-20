@@ -4676,6 +4676,191 @@ html[data-theme="dark"] .audit-decision-card {
   box-shadow: none;
 }
 
+/* =========================================
+   v20 Tour-Guide Blueprint (Light + Dark)
+   ========================================= */
+.mp-wins-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .mp-wins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mp-win-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--teal);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.mp-win-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.mp-win-card h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.mp-win-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.mp-variant-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .mp-variant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mp-variant-btn {
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+}
+
+.mp-budget-note {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.mp-dayplan-list {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.mp-urgent-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 780px) {
+  .mp-urgent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mp-urgent-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mp-urgent-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.mp-urgent-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #16A34A;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.mp-urgent-item span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.mp-urgent-item small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.mp-urgent-item.is-done {
+  background: #ECFDF5;
+  border-color: #86EFAC;
+  color: #14532D;
+}
+
+.mp-urgent-item.is-done strong {
+  text-decoration: line-through;
+  opacity: 0.82;
+}
+
+.mp-playbook-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 780px) {
+  .mp-playbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-theme="dark"] .mp-win-card {
+  background: var(--surface);
+  border-color: var(--border);
+  border-top-color: #14B8A6;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .mp-budget-note {
+  background: #162032;
+  border-color: #334155;
+  color: #CBD5E1;
+}
+
+html[data-theme="dark"] .mp-urgent-item {
+  background: #1B263B;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+html[data-theme="dark"] .mp-urgent-item.is-done {
+  background: #0D281D;
+  border-color: #22C55E;
+  color: #86EFAC;
+}
+
 @media print {
   html[data-theme="dark"] {
     --bg: #FFFFFF;
@@ -4708,7 +4893,10 @@ html[data-theme="dark"] .audit-decision-card {
   html[data-theme="dark"] .audit-decision-card,
   html[data-theme="dark"] .pill-red,
   html[data-theme="dark"] .pill-amber,
-  html[data-theme="dark"] .pill-green {
+  html[data-theme="dark"] .pill-green,
+  html[data-theme="dark"] .mp-win-card,
+  html[data-theme="dark"] .mp-budget-note,
+  html[data-theme="dark"] .mp-urgent-item {
     background: #FFFFFF !important;
     color: #1E293B !important;
   }
