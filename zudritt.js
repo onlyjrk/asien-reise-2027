@@ -108,7 +108,7 @@ const ZD_HOTELS = {
     jurekEur: 0,
     image: 'assets/hotels/sala.jpg',
     address: '36 Lam Hoanh St, Phuoc My, Da Nang',
-    highlight: '25. Stock Rooftop-Pool · 1 Min. zum Strand (Partner-Deal)',
+    highlight: '25. Stock Rooftop-Pool (unbeheizt, Jan frisch) · 1 Min. zum Strand (Partner-Deal)',
     meals: 'Frühstück inkl. + Storno bis 04.01.2027',
     dealTag: 'Partner-Deal · ~15,58 Mio. VND',
     bookingUrl: 'https://www.booking.com/hotel/vn/sala-danang-beach.de.html',
@@ -127,7 +127,7 @@ const ZD_HOTELS = {
     placeholderIcon: '✨',
     placeholderNote: '29. Stock 24k-Gold-Infinity-Pool · 37 m² Balkon · Beach-Shuttle',
     address: 'Han River Bay, Da Nang',
-    highlight: 'Legendärer Gold-Pool im 29. Stock · flexibel 665 €',
+    highlight: 'Legendärer Gold-Pool im 29. Stock (unbeheizt, Jan frisch) · flexibel 665 €',
     meals: 'Frühstück + Afternoon Tea inkl.',
     dealTag: '5★ Hochhaus-Highlight',
     bookingUrl: 'https://www.booking.com/hotel/vn/wyndham-danang-golden-bay1.de.html',
@@ -145,7 +145,7 @@ const ZD_HOTELS = {
     address: '341 Tran Hung Dao St, Han River, Da Nang',
     highlight: '36 Etagen · beheizter Indoor-Pool (super im Januar!)',
     meals: 'Frühstück inkl. (20,34 Mio. VND; ohne Fr. ~643 €)',
-    dealTag: 'Live geprüft · ~20,34 Mio. VND',
+    dealTag: '🔥 Einziger beheizter Indoor-Pool (Jan!)',
     bookingUrl: 'https://www.booking.com/hotel/vn/melia-vinpearl-danang-riverfont.de.html',
     agodaUrl: 'https://www.agoda.com/de-de/vinpearl-condotel-riverfront-da-nang/hotel/da-nang-vn.html',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Melia+Vinpearl+Danang+Riverfront+341+Tran+Hung+Dao'
@@ -164,7 +164,7 @@ const ZD_HOTELS = {
     placeholderIcon: '🦁',
     placeholderNote: 'Bugis / Kampong Glam · Pool · nahe MRT · 2 getrennte Zimmer',
     address: 'Kampong Glam / Bugis, Singapur',
-    highlight: 'Spart ~470 € ggü. Mercure! Eltern + Frühstück optional 625 €',
+    highlight: '⚠️ Unbedingt Zimmer MIT Fenster wählen (Basis teils fensterlos!) · spart ~470 € ggü. Mercure',
     meals: 'Ohne Frühstück (optional zubuchbar)',
     dealTag: '⭐ Top Preis-Leistung Bugis',
     bookingUrl: 'https://www.booking.com/hotel/sg/santa-grand-bugis.de.html',
@@ -272,9 +272,9 @@ const ZD_HOTELS = {
     placeholderIcon: '🏙️',
     placeholderNote: '69 m² · 3 Schlafzimmer & 2 Bäder · Pool · 100 m KLCC',
     address: '12 Jalan Sultan Ismail, KLCC, Kuala Lumpur',
-    highlight: 'Jeder sein eigenes Schlafzimmer + 2 Bäder! (2-Bed 413 €) · 15 €/P./Nacht',
+    highlight: '⚠️ Nur für Preis-Füchse: private Hosts (WhatsApp-Check-in, teils 200–300 MYR Kaution & volle Aufzüge zu CNY)',
     meals: 'Küche inkl. (Top-Cafés & Streetfood nebenan)',
-    dealTag: '🔥 JACKPOT · Kostenlose Stornierung',
+    dealTag: '⚠️ Privat-Condo: Barkaution & Aufzug!',
     bookingUrl: 'https://www.booking.com/hotel/my/vortex-by-apartx.de.html',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vortex+KLCC+Suites+Kuala+Lumpur'
   },
@@ -326,7 +326,7 @@ const ZD_HOTELS = {
     jurekEur: 474,
     image: 'assets/hotels/sleeping_lion.jpg',
     address: '5 Jalan Walter Granier, Bukit Bintang, KL',
-    highlight: '37. Stock Infinity-Pool · 5 Min. Jalan Alor Streetfood',
+    highlight: '37. Stock Infinity-Pool · 5 Min. Jalan Alor · Hinweis: 900+ Zimmer (teils volle Aufzüge & kompakte Bäder)',
     meals: 'Ohne Frühstück (Cafés direkt vor der Tür)',
     dealTag: 'Live geprüft · ~13,18 Mio. VND/Z.',
     bookingUrl: 'https://www.booking.com/hotel/my/sleeping-lion-suites-hotel-kuala-lumpur.de.html',
@@ -474,12 +474,12 @@ const ZD_STAGE_OPTIONS = {
 const ZD_PRESETS = {
   smart_deal: {
     label: '🔥 Smart Best-Deal (Empfehlung)',
-    desc: 'Zen Lotus Da Nang, Rest Bugis SG, Vortex 3-Bed/2-Bad KL, Rizqun + Badi’ah BN & Do-11.02.-Trick!',
+    desc: 'Zen Lotus Da Nang, Rest Bugis SG (Fenster!), Oasia 2-Bed Hotel-Suite KL, Rizqun + Badi’ah BN & Do-11.02.-Trick!',
     hotels: {
       sgn_start: 'ibis_saigon',
       danang: 'zen_lotus',
       singapur: 'rest_bugis',
-      kl: 'vortex_klcc',
+      kl: 'oasia_suites_klcc',
       brunei_parents: 'rizqun_agoda',
       brunei_jurek: 'badiah_agoda',
       sgn_end: 'ibis_saigon_end'
@@ -702,14 +702,14 @@ function computeTransportLegs(st) {
       title: 'Flug 1 (Eltern 2P): Saigon (SGN) → Da Nang (DAD)',
       dateIso: sgnDadDate,
       dateText: st.direct17 ? 'So 17.01.2027 (mind. 4–5 Std. Puffer!)' : 'Mo 18.01.2027 (entspannt)',
-      meta: 'Sun PhuQuoc ~81 € inkl. Koffer · o. VNA/VietJet ~84–86 € + Koffer (~95 € Richtwert)',
+      meta: 'SGN Terminal 3 (T3)! Sun PhuQuoc ~81 € inkl. 23 kg Koffer · o. VNA/VietJet ~84–86 € + Koffer (~95 €)',
       totalEur: 95,
       parentsEur: 95,
       jurekEur: 0,
       currency: 'VND',
       ownerMode: 'pushtan',
       ownerBadge: '🤝 Eltern fliegen allein · kurz per pushTAN',
-      ownerHint: 'Tipp: Sun PhuQuoc (05:50 / 20:40) hat 1 Aufgabegepäck inkl. – bei VNA/VietJet zahlt ihr einfach mit Eltern-Karte per pushTAN.',
+      ownerHint: 'Alle Inlandsflüge starten ab SGN Terminal 3 (ibis 5–10 Min. per Grab). Sun PhuQuoc inkl. 23 kg Koffer (Lite-Tarif kurz prüfen!); VNA/VietJet per pushTAN.',
       primaryLabel: '✈️ Google Flights (2P) öffnen ↗',
       primaryUrl: buildFlightsUrl('SGN', 'DAD', sgnDadDate, 2),
       secondaryLinks: [
@@ -732,7 +732,7 @@ function computeTransportLegs(st) {
       currency: 'VND',
       ownerMode: 'jurek3',
       ownerBadge: '✅ 1 Buchung für alle 3 · Jurek zahlt mit eigener Karte',
-      ownerHint: 'Du fliegst selbst mit → DKB (0 % Aktiv) / Sparkasse (1 %) direkt nutzbar, kein Check-in-Problem!',
+      ownerHint: 'Du fliegst selbst mit → Sparkassen-Mastercard (1 %) o. Eltern-DKB (0 % falls Aktiv) direkt nutzbar!',
       primaryLabel: '✈️ Google Flights (3P) öffnen ↗',
       primaryUrl: buildFlightsUrl('DAD', 'SIN', sch.sinCheckIn, 3),
       secondaryLinks: [
@@ -748,14 +748,14 @@ function computeTransportLegs(st) {
       title: 'Zug (alle 3): Singapur → Kuala Lumpur (KTMB)',
       dateIso: '2027-02-01',
       dateText: 'Mo 01.02.2027 · JETZT im Verkauf!',
-      meta: 'Shuttle Tebrau 16,30 MYR + ETS 87–116 MYR p. P. inkl. Gepäck · Abendzüge (18:45/20:00) voll, tagsüber (08:30–13:45) 198–296 Plätze frei!',
+      meta: 'Shuttle Tebrau (5 Min.) + direkter ETS JB→KL (4h10–4h40, kein Gemas-Umstieg!) · Mo 01.02. = Feiertag KL · 08:30–13:45 frei',
       totalEur: 80,
       parentsEur: 53,
       jurekEur: 27,
       currency: 'MYR',
       ownerMode: 'jurek3',
       ownerBadge: '✅ 1 Buchung für alle 3 · Jurek zahlt mit eigener Karte',
-      ownerHint: 'Zuerst sichern! 2 separate Buchungen auf KTMB (Shuttle + ETS), immer in MYR zahlen.',
+      ownerHint: 'Zuerst sichern! 60–90 Min. Umsteige-Puffer zwischen Shuttle & ETS einplanen (Passkontrolle SG+MY). Immer in MYR zahlen.',
       primaryLabel: '🚆 KTMB Shuttle (08:30–13:45) ↗',
       primaryUrl: 'https://shuttleonline.ktmb.com.my/Home/Shuttle',
       secondaryLinks: [
@@ -831,7 +831,7 @@ function computeTransportLegs(st) {
       currency: 'VND',
       ownerMode: 'jurek1',
       ownerBadge: '🎒 Jurek allein · direkt in VND',
-      ownerHint: 'In Vietnam ganz entspannt mit BIDV / VN-Karte oder DKB (0 %) buchbar.',
+      ownerHint: 'In Vietnam ganz entspannt mit BIDV / VN-Karte oder Sparkassen-Mastercard (1 %) buchbar.',
       primaryLabel: '✈️ Google Flights (1P) öffnen ↗',
       primaryUrl: buildFlightsUrl('SGN', 'DAD', '2027-02-15', 1),
       secondaryLinks: [
@@ -1277,7 +1277,7 @@ function renderPrepBar() {
   const prep = sanitizePrep(zdState.prep);
   const items = [
     { key: 'passports', label: '📸 Passfotos aller 3 bereit (gültig ≥ Aug 2027)' },
-    { key: 'dkb', label: '💳 DKB Aktivstatus (0 %) o. Sparkasse bereit' },
+    { key: 'dkb', label: '💳 Sparkasse (1 %) o. Eltern-DKB (0 % falls Aktiv) bereit' },
     { key: 'anchors', label: '🚆 KTMB-Zug 01.02. & BI 383 14.02. zuerst sichern' }
   ];
   const done = items.filter((i) => prep[i.key]).length;
@@ -1363,7 +1363,7 @@ function renderAssistant() {
         <strong>${formatEur(next.priceEur)} <small>(${next.splitText})</small></strong>
       </div>
       <div class="assistant-check-box">
-        <strong>Info &amp; Zahlung:</strong> In <code>${next.currency}</code> zahlen (DKB Aktiv 0 % / Sparkasse 1 % – NIE EUR!).
+        <strong>Info &amp; Zahlung:</strong> In <code>${next.currency}</code> zahlen (Sparkassen-Mastercard 1 % o. Eltern-DKB 0 % falls Aktiv – NIE EUR!).
         ${next.meta ? `<div class="assistant-extra-note">💡 ${next.meta}</div>` : ''}
         ${next.hint ? `<div class="assistant-extra-note">🤝 ${next.hint}</div>` : ''}
       </div>
@@ -1686,7 +1686,7 @@ function buildWhatsAppText() {
     `Gesamt Flüge + Zug + Hotels (alle 3): ca. ${formatEur(t.grandTotal)}`,
     `(Eltern 2P: ca. ${formatEur(t.parentsTotal)} · Jurek 1P: ca. ${formatEur(t.jurekGross)})`,
     '',
-    '✅ Sagt mir kurz, ob das so passt – dann buche ich alles direkt durch (DKB 0 % / Sparkasse 1 %, immer in Landeswährung)!'
+    '✅ Sagt mir kurz, ob das so passt – dann buche ich alles direkt durch (Sparkasse 1 % o. eure DKB 0 % falls Aktiv, immer in Landeswährung)!'
   ].join('\n');
 }
 
