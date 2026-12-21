@@ -1,7 +1,7 @@
-/* Helium-Schwarm Masterplan 2027 – 5 komplette 29-Nächte-Varianten zum Durchklicken
+/* Masterplan 2027 – 6 komplette 29-Nächte-Varianten (Helium-Schwarm + ChatGPT 6.3 Meta-Audit)
  * Speichert ausschließlich lokal in localStorage – keine externen Anfragen.
  */
-const MP_STORAGE_KEY = 'asien_reise_2027_master20_v1';
+const MP_STORAGE_KEY = 'asien_reise_2027_master22_v1';
 const MP_THEME_KEY = 'asien_reise_2027_theme_jurek';
 
 const MP_HOTELS = {
@@ -254,16 +254,16 @@ const MP_HOTELS = {
   },
   oasia_kl: {
     id: 'oasia_kl',
-    name: 'Oasia Suites KLCC (78 m² 2-Bed Suite)',
+    name: 'Oasia Suites KLCC (78 m² 2-Bed Junior Suite)',
     stars: '4★ Hotel-Suite',
-    roomSize: '78 m² · 2 Schlafz.',
-    tag: '🏆 #1 KL-Sieger · 24h-Rezeption!',
+    roomSize: '78 m² · 2 Schlafz. · 2 Bäder',
+    tag: '🏆 #1 KL-Sieger · 2 Bäder & 24h-Rez.!',
     isSuite: true,
     verifiedNights: 9,
     totalEur: 921,
     image: null,
     icon: '🌿',
-    note: 'Echte 24h-Rezeption (KEIN Airbnb!), 2 Schlafzimmer + Wohnzimmer + Waschmaschine/Trockner + Rooftop-Pool mit KL-Tower-Blick.',
+    note: 'Offiziell bestätigt: Schon die 2-Bedroom Junior Suite hat 78 m², 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine & Trockner, 24h-Rezeption & Rooftop-Pool!',
     bookingUrl: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html'
   },
   ibis_klcc: {
@@ -307,7 +307,7 @@ const MP_HOTELS = {
     jurekEur: 365,
     image: null,
     icon: '🏮',
-    note: 'Umgebautes 1892-Heritage-Gebäude nahe Fähre & Clan Jetties (Feuerwerk 13.02. zu Fuß!). 8,7/10, Pool.',
+    note: 'Umgebautes 1892-Heritage-Gebäude direkt an der Fähre & UNESCO-Altstadt (Clan Jetties zu Fuß!). 8,7/10, Pool.',
     bookingUrl: 'https://www.booking.com/hotel/my/the-royale-bintang-penang.de.html'
   },
   jen_penang: {
@@ -355,7 +355,21 @@ const MP_HOTELS = {
     customUrl: 'https://www.booking.com/searchresults.de.html?ss=Langkawi&checkin=2027-02-09&checkout=2027-02-14&group_adults=3&no_rooms=2&nflt=pool%3D1%3Breview_score%3D80'
   },
 
-  // 7. Saigon Ende (Basis 1N)
+  // 7. Saigon Ende (skaliert sauber auf 1N oder 2N!)
+  saigon_city_pool: {
+    id: 'saigon_city_pool',
+    name: '4★ Stadthotel mit Pool (District 1, 2 Zimmer)',
+    stars: '4★+ City',
+    roomSize: '2 getrennte Zimmer · Pool',
+    tag: '✨ Entspannter 2N-Ausklang (V6)',
+    verifiedNights: 2,
+    parentsEur: 200,
+    jurekEur: 200,
+    image: null,
+    icon: '🌆',
+    note: 'Für den 2-Nächte-Abschluss (13.–15.02.): Schönes Stadthotel mit Rooftop-Pool, Massage & Abschieds-Dinner – ganz ohne Flug-Nervenkitzel!',
+    searchCity: 'Ho-Chi-Minh-Stadt'
+  },
   ibis_saigon_end: {
     id: 'ibis_saigon_end',
     name: 'ibis Saigon Airport (2 Zimmer)',
@@ -366,8 +380,22 @@ const MP_HOTELS = {
     parentsEur: 68,
     jurekEur: 67,
     image: 'assets/hotels/ibis_saigon.jpg',
-    note: 'Entspannter letzter Abend & kurzes Roll-out zum Terminal T2 am 15.02. morgens.',
+    note: 'Praktisch nahe T2 (kurzes Roll-out zum Heimflug am 15.02. morgens, Pool & 24h-Rezeption).',
     bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
+  },
+  holiday_inn_sgn_end: {
+    id: 'holiday_inn_sgn_end',
+    name: 'Holiday Inn & Suites Saigon Airport (2 Zimmer)',
+    stars: '5★ IHG',
+    roomSize: '2× 28 m² · 50m-Pool',
+    tag: 'Komfort-Pool nahe Airport',
+    verifiedNights: 1,
+    parentsEur: 133,
+    jurekEur: 133,
+    image: null,
+    icon: '🏊',
+    note: 'Große 28-m²-Zimmer & 50m-Außenpool nahe Airport – entspannter Komfort für 1 oder 2 Abschlussnächte.',
+    bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
   }
 };
 
@@ -379,10 +407,41 @@ const MP_STAGE_OPTIONS = {
   kl: ['vortex_kl', 'summer_suites_kl', 'oasia_kl', 'ibis_klcc', 'pullman_klcc'],
   finale_penang: ['royale_penang', 'jen_penang', 'g_kelawai'],
   finale_langkawi: ['langkawi_resort'],
-  sgn_end: ['ibis_saigon_end']
+  sgn_end: ['saigon_city_pool', 'ibis_saigon_end', 'holiday_inn_sgn_end']
 };
 
 const MP_VARIANTS = {
+  meta_v6: {
+    id: 'meta_v6',
+    label: '👑 6. ChatGPT-6.3-Favorit (5N SG + 2N Saigon-Puffer)',
+    badge: 'NEU · 1+8+5+3+6+4+2 = 29N',
+    tagline: 'Papis #1 Wunsch bekommt 5N (+33 % Tage), Oasia 2 Bäder, ETS EP9124 & 2 sichere Abschlussnächte!',
+    transportEur: 1390,
+    transportParents: 945,
+    transportJurek: 445,
+    legsText: '4 Flüge ab DAD + ETS Platinum EP9124',
+    defaultHotels: {
+      sgn_start: 'ibis_saigon',
+      danang: 'dolphin_danang',
+      singapur: 'rest_bugis',
+      brunei: 'rizqun_brunei',
+      kl: 'oasia_kl',
+      finale: 'royale_penang',
+      sgn_end: 'saigon_city_pool'
+    },
+    pros: [
+      '<strong>Papis #1 Traum Singapur bekommt 5 Nächte (26.–31.01.):</strong> 4 statt 3 volle Tage (<strong>+33 % nutzbare Zeit</strong>!) inkl. <em>Spring Blossoms</em> im Flower Dome (offiziell ab 15.01.!).',
+      '<strong>2 sichere Abschlussnächte Saigon (13.–15.02.):</strong> Rückflug <code>AK 1502 PEN→SGN</code> schon am Sa 13.02. – eliminiert das Risiko des einzigen täglichen Direktflugs vor dem DE-Heimflug!',
+      '<strong>Null falsche Upgrades & maximale Wohnqualität:</strong> <code>Oasia 2-Bed Junior Suite</code> (<strong>78 m², 2 Bäder, Waschmaschine/Trockner</strong>!), während Meliá (+413 €) & JEN (+564 €) gespart bleiben.',
+      '<strong>Brunei 100 % vor Ramadan (31.01.–03.02.)</strong> + <strong>ETS Platinum EP9124</strong> (<code>09:35→13:40</code>) nach Penang + 22 volle Tage ohne Ortswechsel!'
+    ],
+    cons: [
+      '<strong>Zielbudget ~4.700–5.000 € Vorab</strong> (~+1.245 € ggü. Spar-Variante 1; mit <code>ibis Airport</code> am Ende ca. 130 € günstiger).',
+      '<strong>Rest Bugis (SG) unbedingt MIT Fenster buchen!</strong> Basis-Zimmer sind eng & teils fensterlos (oder 1 Klick auf <code>Village Bugis 32 m²</code> für +406 €).',
+      '<strong>🚨 Dein Vietnam-E-Visum (Tết 04.–10.02.):</strong> Direkt nach Ausreise am <strong>26.01.</strong> online beantragen, damit die Wiedereinreise am 13.02. sicher sitzt!'
+    ],
+    verdict: '<strong>Der rundeste Gesamtsieger aus Helium-Schwarm + ChatGPT 6.3:</strong> Beste Balance aus Papis Singapur-Traum, Sicherheit vor dem Heimflug, 2 Bädern in KL und echtem Familienurlaub!'
+  },
   spar_ramadanfrei: {
     id: 'spar_ramadanfrei',
     label: '🔥 1. ~3.720 € Spar-Knaller (Ramadan-frei!)',
@@ -433,17 +492,17 @@ const MP_VARIANTS = {
       sgn_end: 'ibis_saigon_end'
     },
     pros: [
-      '<strong>Null Fallen & echte 24h-Hotels überall:</strong> keine Airbnb-Barkaution, 78 m² Oasia Suite mit Waschmaschine in KL.',
+      '<strong>Null Fallen & echte 24h-Hotels überall:</strong> keine Airbnb-Barkaution, 78 m² Oasia Suite mit 2 Bädern & Waschmaschine in KL.',
       '<strong>Brunei 5 Tage VOR Ramadan</strong> (Mo–Mi alle Moscheen & Cafés offen!) + <strong>4N Singapur</strong> spart ~220 €.',
-      '<strong>Entspannter KTMB-ETS-Zug ohne Grenze</strong> (`KL → Penang`) + <strong>10.000 Kek-Lok-Si-Lichter & Feuerwerk am 13.02.</strong>!',
+      '<strong>Entspannter KTMB-ETS-Zug ohne Grenze</strong> (`KL → Penang`, EP9124) + UNESCO-Altstadt & Streetfood in George Town.',
       '<strong>Täglicher Mittags-Direktflug `AK 1502 PEN→SGN`</strong> (12:05→13:00) statt teurer Sonntags-only `BI 383`!'
     ],
     cons: [
+      '<strong>Warum Variante 6 noch besser ist:</strong> Nur <strong>1 Puffernacht in Saigon</strong> (<code>AK 1502</code> ist der einzige tägliche Direktflug!), nur 3 volle Tage Singapur für Papi – und am Chew Jetty gibt es seit Jahren <strong>kein offizielles Feuerwerk</strong> mehr.',
       '<strong>Singapur-Zimmer im Rest Bugis (~14–16 m²) sind eng:</strong> unbedingt Zimmer <strong>MIT Fenster</strong> buchen – oder 1 Klick auf <code>Village Bugis (32 m²)</code> (+324 €)!',
-      '<strong>Penang-Meer nicht zum Baden</strong> (trüb & Quallen-Warnung → Hotel-Pool nutzen!).',
-      '<strong>7 Stopps (1 Wechsel mehr)</strong> und ~940 € über dem absoluten Tiefstpreis (dafür echte Hotels & Penang inkl.!).'
+      '<strong>Penang-Meer nicht zum Baden</strong> (trüb & Quallen-Warnung → Hotel-Pool nutzen!).'
     ],
-    verdict: '<strong>Mein klarer Preis-Leistungs-Sieger:</strong> max. Erlebnisse, 0 Ramadan-Stress, 0 Airbnb-Risiko und ~1.000 € günstiger als das Komfort-Paket!'
+    verdict: '<strong>Starke Basis (~4.660 €):</strong> Wenn du lieber 9N Da Nang + 5N Penang willst – aber für rund +300 € ist <strong>Variante 6</strong> (5N SG + 2N Saigon-Puffer) spürbar runder!'
   },
   komfort_penang: {
     id: 'komfort_penang',
@@ -569,11 +628,11 @@ function buildFlightsUrl(from, to, dateIso, pax) {
 function normalizeVariantId(v) {
   if (v === 'penang') return 'smart_penang';
   if (v === 'langkawi') return 'langkawi_strand';
-  return MP_VARIANTS[v] ? v : 'smart_penang';
+  return MP_VARIANTS[v] ? v : 'meta_v6';
 }
 
 function sanitizeMpHotels(raw, variantId) {
-  const def = (MP_VARIANTS[variantId] || MP_VARIANTS.smart_penang).defaultHotels;
+  const def = (MP_VARIANTS[variantId] || MP_VARIANTS.meta_v6).defaultHotels;
   const clean = { ...def };
   if (!isPlainObject(raw)) return clean;
   ['sgn_start', 'danang', 'singapur', 'brunei', 'kl', 'sgn_end'].forEach((k) => {
@@ -588,17 +647,17 @@ function sanitizeMpHotels(raw, variantId) {
 }
 
 const MP_DEFAULT_STATE = {
-  variant: 'smart_penang',
+  variant: 'meta_v6',
   offsetVisaRun: true,
   offsetRent: false,
-  hotels: { ...MP_VARIANTS.smart_penang.defaultHotels },
+  hotels: { ...MP_VARIANTS.meta_v6.defaultHotels },
   urgentChecked: {}
 };
 
 function loadMpState() {
   const fallback = () => ({
     ...MP_DEFAULT_STATE,
-    hotels: { ...MP_VARIANTS.smart_penang.defaultHotels },
+    hotels: { ...MP_VARIANTS.meta_v6.defaultHotels },
     urgentChecked: {}
   });
   try {
@@ -629,9 +688,142 @@ function saveMpState() {
 
 function getStages(st) {
   const v = normalizeVariantId(st.variant);
+  const isV6 = v === 'meta_v6';
   const isAlt = v === 'ultra_budget_alt';
   const isSparNoPenang = v === 'spar_ramadanfrei';
   const isLangkawi = v === 'langkawi_strand';
+
+  if (isV6) {
+    // Variante 6 (ChatGPT 6.3 Meta-Audit): 1 + 8 + 5 + 3 + 6 + 4 + 2 = 29N exakt!
+    return [
+      {
+        id: 'sgn_start', num: 1, dates: 'So 17.01. – Mo 18.01.', ci: '2027-01-17', co: '2027-01-18', nights: 1,
+        colorKey: 'saigon', city: 'Saigon Start (nur Eltern · Jetlag-Puffer)', weather: '☀️ 32 °C / 22 °C · Trockenzeit-Spitze',
+        badge: '🛬 Ankunft DE → SGN', hotelKey: 'sgn_start', hotelOpts: MP_STAGE_OPTIONS.sgn_start, transport: null,
+        dayPlan: [
+          '<strong>So 17.01.:</strong> Landung T2 → Grab (~5–10 Min.) ins Flughafenhotel, duschen, Pho-Suppe & ausschlafen (kein gehetzter T2→T3-Transfer!).',
+          '<strong>Jurek-Check:</strong> Klären, ob du Eltern schon in Saigon abholst (<code>DAD→SGN 17.01.</code>) oder am 18.01. entspannt am Flughafen Da Nang empfängst.'
+        ]
+      },
+      {
+        id: 'danang', num: 2, dates: 'Mo 18.01. – Di 26.01.', ci: '2027-01-18', co: '2027-01-26', nights: 8,
+        colorKey: 'danang', city: 'Da Nang & Hoi An (8N bei Jurek · Jurek 0 €)', weather: '⛅ 24–25 °C / 19–20 °C · Sightseeing top, leichte Jacke abends',
+        badge: '🏖️ 8N inkl. Alltagstag', hotelKey: 'danang', hotelOpts: MP_STAGE_OPTIONS.danang,
+        transport: {
+          title: 'Flug (Eltern 2P): Saigon (SGN) → Da Nang (DAD) · Mo 18.01.',
+          meta: 'Terminal beachten! Vietnam Airlines / Sun PhuQuoc (~81 € inkl. 23 kg) = neues T3 · VietJet = T1.',
+          links: [
+            { label: '🔎 Google Flights (2P) ↗', url: buildFlightsUrl('SGN', 'DAD', '2027-01-18', 2) },
+            { label: 'Vietnam Airlines ↗', url: 'https://www.vietnamairlines.com/vn/en/home' }
+          ]
+        },
+        dayPlan: [
+          '<strong>⭐ 1 ganz normaler Alltagstag (Pflicht-Tipp!):</strong> Zeig Mutti & Papi, wo du frühstückst, einkaufst, spazierst & lebst – oft wertvoller als jede Sehenswürdigkeit!',
+          '<strong>1-2-1-Takt:</strong> Hoi An Altstadt & Lampions, Marmorberge & Lady Buddha, optional Hue. <strong>Jeden 3. Tag kein Pflichtprogramm!</strong>',
+          '<strong>Wetter-/Pool-Backup:</strong> Bevor du +413 € fürs Meliá zahlst, schau dir den Indoor-Pool persönlich in Da Nang an – für Regentage gibt’s zudem den beheizten <strong>Mikazuki Indoor-Wasserpark</strong>!'
+        ]
+      },
+      {
+        id: 'singapur', num: 3, dates: 'Di 26.01. – So 31.01.', ci: '2027-01-26', co: '2027-01-31', nights: 5,
+        colorKey: 'singapur', city: 'Singapur (5N = 4 volle Tage · Papis #1 Traum!)', weather: '🌦️ 31 °C / 24 °C · Schirm einpacken · Spring Blossoms läuft!',
+        badge: '🦁 5N · +33 % volle Tage!', hotelKey: 'singapur', hotelOpts: MP_STAGE_OPTIONS.singapur, isTwoRooms: true,
+        transport: {
+          title: 'Flug 1 (alle 3): Da Nang (DAD) → Singapur (SIN) · Di 26.01.',
+          meta: 'Scoot / VNA / Singapore Airlines nonstop! 🚨 Direkt nach Ausreise am 26.01. Jureks neues Vietnam-E-Visum beantragen (vor Tết 04.–10.02.)!',
+          links: [
+            { label: '🔎 Google Flights (3P) ↗', url: buildFlightsUrl('DAD', 'SIN', '2027-01-26', 3) },
+            { label: 'Singapore Airlines ↗', url: 'https://www.singaporeair.com/' },
+            { label: '🛂 VN E-Visum (26.01.) ↗', url: 'https://evisa.gov.vn/' }
+          ]
+        },
+        dayPlan: [
+          '<strong>Di 26.01. (Anreise + Visum):</strong> Landung → <strong>Jewel Changi Rain Vortex</strong> → Einchecken (<strong>Rest Bugis ausdrücklich MIT Fenster!</strong>) → <strong>sofort VN-E-Visum für 13.02. beantragen</strong> → Abends Lau Pa Sat.',
+          '<strong>Mi 27.01. (Papis Super-Tag!):</strong> 09:00 <strong>Cloud Forest + Flower Dome (<em>Spring Blossoms</em>, 15.01.–28.02.2027!)</strong> → Pool-Pause → 17:30 <strong>MBS SkyPark</strong> → 19:45 <strong>Garden Rhapsody</strong> → 21:00 <strong>Spectra</strong>!',
+          '<strong>Do 28.01.:</strong> 08:30 <strong>National Orchid Garden</strong> → Chinatown (<strong>Maxwell</strong> + CNY-Lampions!) → Pool → 18:30 <strong>River Bumboat Cruise</strong>.',
+          '<strong>Fr 29.01. (Puffer-/Freitag!):</strong> Bewusst kein Pflichtprogramm! Pool, Café, Kampong Glam oder Muttis Wunsch-Highlight.',
+          '<strong>Sa 30.01.:</strong> Little India, Merlion / Arab Street & entspanntes Abschluss-Dinner in Singapur.'
+        ]
+      },
+      {
+        id: 'brunei', num: 4, dates: 'So 31.01. – Mi 03.02.', ci: '2027-01-31', co: '2027-02-03', nights: 3,
+        colorKey: 'brunei', city: 'Brunei (3N · 100 % VOR Ramadan & ohne Freitag!)', weather: '🌴 31 °C / 23 °C · 5 Tage vor Ramadan (08.02.), alles normal offen!',
+        badge: '🕌 Ramadan-frei · Mo–Mi', hotelKey: 'brunei', hotelOpts: MP_STAGE_OPTIONS.brunei, isBruneiSpecial: true,
+        transport: {
+          title: 'Flug 2 (alle 3): Singapur (SIN) → Brunei (BWN) · BI 422 (So 31.01.)',
+          meta: 'Royal Brunei BI 422 (12:10 → 14:20, bestätigt im RB-Flugplan!) – auch als Royal Brunei Multi-City (SIN→BWN→KUL) gegenrechnen!',
+          links: [
+            { label: '🔎 Google Flights (3P) ↗', url: buildFlightsUrl('SIN', 'BWN', '2027-01-31', 3) },
+            { label: '✈️ RB Multi-City prüfen ↗', url: 'https://www.flyroyalbrunei.com/singapore/en/book-manage/book-flight/' }
+          ]
+        },
+        dayPlan: [
+          '<strong>So 31.01.:</strong> Ankunft 14:20 (<code>Customs.BN</code> falls Alkohol, 0 Vapes!), Hotel & abends <strong>Gadong Night Market</strong>.',
+          '<strong>Mo 01.02.:</strong> 08:45 <strong>Jame’ Asr Moschee</strong> → <strong>Royal Regalia Museum</strong> (Klima, flach) → Mittagessen → 13:45 <strong>SOAS Moschee</strong>.',
+          '<strong>Di 02.02.:</strong> Wasserdorf <strong>Kampong Ayer + Nasenaffen-Mangroven-Bootstour</strong> (oder 30-km-SOAS-Brücke).',
+          '<strong>Mi 03.02.:</strong> Ausschlafen, Pool & entspannter Vormittag – Abflug <strong>BI 873 erst 17:55 Uhr!</strong>'
+        ]
+      },
+      {
+        id: 'kl', num: 5, dates: 'Mi 03.02. – Di 09.02.', ci: '2027-02-03', co: '2027-02-09', nights: 6,
+        colorKey: 'kl', city: 'Kuala Lumpur (6N · Oasia 2 Bäder + 🏮 CNY)', weather: '☀️ 33 °C / 23 °C',
+        badge: '🏙️ 78 m² · 2 Bäder + CNY', hotelKey: 'kl', hotelOpts: MP_STAGE_OPTIONS.kl, isKlSpecial: true,
+        transport: {
+          title: 'Flug 3 (alle 3): Brunei (BWN) → Kuala Lumpur (KUL) · BI 873 (Mi 03.02.)',
+          meta: 'Royal Brunei BI 873 (17:55 → 20:25, bestätigt!) für entspannten Brunei-Vormittag – alternativ AirAsia AK 279 (16:30) / Multi-City prüfen!',
+          links: [
+            { label: '🔎 Google Flights (3P) ↗', url: buildFlightsUrl('BWN', 'KUL', '2027-02-03', 3) },
+            { label: '✈️ RB Multi-City ↗', url: 'https://www.flyroyalbrunei.com/singapore/en/book-manage/book-flight/' },
+            { label: 'AirAsia ↗', url: 'https://www.airasia.com/en/gb' }
+          ]
+        },
+        dayPlan: [
+          '<strong>Zuhause auf Zeit (Oasia 2-Bed Junior Suite):</strong> 78 m², <strong>2 geschlossene Schlafzimmer, 2 Bäder, Waschmaschine & Trockner</strong>, Pool & 24h-Rezeption!',
+          '<strong>04.–05.02.:</strong> Jalan Alor vor CNY, Petronas Twin Towers, KL Tower, große Wäsche-Runde.',
+          '<strong>06.–07.02. (CNY!):</strong> Batu Caves (offen!), Thean Hou Tempel (Lampions!) & Löwentänze in Pavilion / Suria KLCC.',
+          '<strong>Mo 08.02. (Puffer-/Solo-Tag):</strong> Eltern genießen Pool/Mall, du ziehst entspannt allein durch KL!'
+        ]
+      },
+      {
+        id: 'finale', num: 6, dates: 'Di 09.02. – Sa 13.02.', ci: '2027-02-09', co: '2027-02-13', nights: 4,
+        colorKey: 'kl', city: 'Penang / George Town (4N · Altstadt & Streetfood)', weather: '☀️ 31–32 °C · Trockenzeit-Sonne! (Meer trüb/Quallen → Pool nutzen!)',
+        badge: '🚆 ETS EP9124 + 4N Penang', hotelKey: 'finale', hotelOpts: MP_STAGE_OPTIONS.finale_penang, isTwoRooms: true,
+        transport: {
+          title: '🚆 KTMB ETS Platinum EP9124 + Fähre: KL → Penang (Di 09.02.)',
+          meta: 'Offizieller Fahrplan 2027: 09:35 KL Sentral → 13:40 Butterworth + 15 Min. Fähre! ⚠️ Verkauf läuft seit 02.11.2026 – sofort buchen (Backup: Privat-Transfer / Flug)!',
+          links: [
+            { label: '🚆 KTMB EP9124 jetzt prüfen ↗', url: 'https://online.ktmb.com.my/' },
+            { label: '📄 Fahrplan 2027 (PDF) ↗', url: 'https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Tren-ETS-1-Jan-2027-Northbound.pdf' },
+            { label: '✈️ Flug-Backup KUL→PEN ↗', url: buildFlightsUrl('KUL', 'PEN', '2027-02-09', 3) }
+          ]
+        },
+        dayPlan: [
+          '<strong>Di 09.02.:</strong> 09:35 ETS Platinum → 13:40 Butterworth → 15 Min. Fähre → Einchecken im Royale Chulan (direkt am Hafen!).',
+          '<strong>Mi 10.02.:</strong> UNESCO-Altstadt George Town, Street Art, Clan Jetties & legendäres Penang Streetfood.',
+          '<strong>Do 11.02.:</strong> Morgens <strong>Penang Hill Standseilbahn</strong> → Pool-Pause → abends <strong>Kek Lok Si Tempel</strong> (2027-Lichterzeiten vor Ort prüfen).',
+          '<strong>Fr 12.02. (Entspannter Tag):</strong> Kein Zwang – Pool, Café, kleine Souvenir-Runde, früh packen für Sa-Mittag-Flug! <em>(Info: Am Chew Jetty gibt es seit Jahren kein offizielles Feuerwerk mehr → kein Grund, bis 14.02. zu bleiben!)</em>'
+        ]
+      },
+      {
+        id: 'sgn_end', num: 7, dates: 'Sa 13.02. – Mo 15.02.', ci: '2027-02-13', co: '2027-02-15', nights: 2,
+        colorKey: 'saigon', city: 'Saigon Finale (2N Sicherheits-Puffer & Ausklang!)', weather: '☀️ 32 °C · alles nach Tết wieder offen',
+        badge: '🛡️ 2N Puffer vor Heimflug', hotelKey: 'sgn_end', hotelOpts: MP_STAGE_OPTIONS.sgn_end, isTwoRooms: true,
+        transport: {
+          title: 'Flug 4 (alle 3): Penang (PEN) → Saigon (SGN) · AK 1502 (Sa 13.02.)',
+          meta: 'Einziger täglicher Direktflug (12:05 → 13:00, ~240–330 € für 3P inkl. Gepäck)! Abflug schon am 13.02. = voller Sicherheits-Puffer vor dem DE-Heimflug am 15.02.!',
+          links: [
+            { label: '🔎 Google Flights PEN→SGN 13.02. ↗', url: buildFlightsUrl('PEN', 'SGN', '2027-02-13', 3) },
+            { label: 'AirAsia ↗', url: 'https://www.airasia.com/en/gb' },
+            { label: '↩️ Jurek SGN→DAD 15.02. ↗', url: buildFlightsUrl('SGN', 'DAD', '2027-02-15', 1) }
+          ]
+        },
+        dayPlan: [
+          '<strong>Sa 13.02.:</strong> Landung schon 13:00 Uhr in Saigon → entspannt ins Stadthotel mit Pool, Füße hochlegen!',
+          '<strong>So 14.02. (Traum-Abschlusstag!):</strong> Kein Koffer-Stress! Massage, Rooftop-Pool, letztes richtig schönes Familien-Abschiedsessen in Saigon.',
+          '<strong>Mo 15.02.:</strong> Ausgeschlafen & stressfrei zum Flughafen (Eltern → Deutschland, Jurek → Da Nang).'
+        ]
+      }
+    ];
+  }
 
   if (isAlt) {
     // Alter Plan (1+10+4+10+3+1 = 29N exakt)
@@ -869,9 +1061,9 @@ function getStages(st) {
           ]
         },
         dayPlan: [
-          '<strong>Di 09.02.:</strong> Zugfahrt + 15 Min. Fähre → Einchecken in George Town (legendäre Streetfood-Stände öffnen nach CNY wieder!).',
-          '<strong>Mi–Fr (10.–12.02.):</strong> UNESCO-Altstadt, Penang Hill Standseilbahn & abends <strong>Kek Lok Si Tempel</strong> (10.000+ Lichter, bis 20.02.!).',
-          '<strong>Sa 13.02.:</strong> Nachts <strong>Jade Emperor’s Birthday Feuerwerk am Chew Jetty</strong> (zu Fuß vom Royale Chulan!).'
+          '<strong>Di 09.02.:</strong> Zugfahrt (ETS EP9124, 09:35→13:40) + 15 Min. Fähre → Einchecken in George Town (Streetfood-Stände öffnen nach CNY wieder!).',
+          '<strong>Mi–Fr (10.–12.02.):</strong> UNESCO-Altstadt, Penang Hill Standseilbahn & abends <strong>Kek Lok Si Tempel</strong> (2027er Lichter-Daten vor Ort prüfen!).',
+          '<strong>Sa 13.02.:</strong> Hokkien-Neujahrsabend rund um die Clan Jetties <em>(Hinweis: seit Jahren aus Sicherheitsgründen kein offizielles Feuerwerk mehr!)</em>.'
         ]
       },
     {
@@ -915,6 +1107,24 @@ function getStageHotelCost(ht, nights) {
 
 function getUrgentItems(st) {
   const v = normalizeVariantId(st.variant);
+  if (v === 'meta_v6') {
+    return [
+      { group: 'red', key: 'v6_ets', title: '1. SOFORT: KTMB ETS Platinum EP9124 (Di 09.02., 09:35→13:40)', note: 'Verkauf läuft seit 02.11.2026! (online.ktmb.com.my · Backup: Privat-Transfer/Flug)' },
+      { group: 'red', key: 'v6_sin_bwn', title: '2. Flug SIN → BWN (So 31.01., BI 422 · 12:10→14:20)', note: 'Auch als Royal Brunei Multi-City (SIN→BWN→KUL) gegenrechnen!' },
+      { group: 'red', key: 'v6_bwn_kul', title: '3. Flug BWN → KUL (Mi 03.02., BI 873 · 17:55→20:25)', note: 'Lässt euch einen entspannten Mittwochvormittag in Brunei' },
+      { group: 'red', key: 'v6_pen_sgn', title: '4. Flug PEN → SGN (Sa 13.02., AK 1502 · 12:05→13:00)', note: 'Einziger täglicher Direktflug – 2N Puffer vor Heimflug 15.02.!' },
+      { group: 'red', key: 'v6_dad_sin', title: '5. Flug DAD → SIN (Di 26.01., 3P) & SGN → DAD (Mo 18.01., 2P)', note: 'Inkl. Aufgabegepäck vergleichen + Jureks Zubringer DAD↔SGN (17.01. / 15.02.) prüfen!' },
+      { group: 'red', key: 'v6_evisa', title: '6. 🚨 Jureks Vietnam-E-Visum klären (Tết 04.–10.02.!)', note: 'Falls Single-Entry: direkt am 26.01. nach Ausreise auf evisa.gov.vn beantragen!' },
+      { group: 'red', key: 'v6_sg_ht', title: '7. Singapur-Hotel 26.–31.01. (5N, 2 Z.) – MIT Fenster!', note: 'Rest Bugis ausdrücklich mit Fenster buchen (o. Village Bugis 32 m²)' },
+      { group: 'amber', key: 'v6_oasia', title: 'Oasia Suites KL (03.–09.02., 6N · 2-Bed Junior Suite)', note: '78 m², 2 Bäder, 2 geschlossene Schlafzimmer, Waschmaschine/Trockner!' },
+      { group: 'amber', key: 'v6_pen_ht', title: 'Penang Royale Chulan (09.–13.02., 4N, 2 Z.)', note: 'Mit kostenloser Stornierung sichern – direkt an der Fähre!' },
+      { group: 'amber', key: 'v6_sgn_end', title: 'Saigon Stadthotel mit Pool (13.–15.02., 2N) & Start (17.–18.01.)', note: '2 entspannte Abschlussnächte mit Pool & kostenloser Stornierung' },
+      { group: 'amber', key: 'v6_dad_bwn', title: 'Da Nang (18.–26.01., 8N) & Brunei (31.01.–03.02., 3N)', note: 'Dolphin (Meliá-Pool ggf. vor Ort testen!) + Brunei Free-Cancel parken' },
+      { group: 'amber', key: 'v6_wishes', title: 'Mutti & Papi nach ihrem persönlichen #1 Herzenswunsch fragen', note: 'Am 23.12. ist harter Planungsschluss für die Route!' },
+      { group: 'amber', key: 'v6_hsa', title: 'SG HSA Medikamente (14 Tage vorab!) + Auslandskrankenversicherung', note: 'hsa.gov.sg checken · separate Jahrespolice für Eltern (nicht nur KK!)' },
+      { group: 'amber', key: 'v6_cards', title: '4 Gratis-Einreisekarten im Kalender vormerken (72h vorher)', note: 'SGAC, MDAC, Brunei E-Arrival, VN Pre-Arrival + Viettel ASEAN15' }
+    ];
+  }
   if (v === 'ultra_budget_alt') {
     return [
       { group: 'red', key: 'u_sgn_dad', title: 'SGN → DAD (18.01., 2P)', note: 'Sun PhuQuoc 81 € (T3) / VNA' },
@@ -1109,7 +1319,10 @@ function renderStages() {
       : `<div class="hotel-photo-placeholder"><span class="ph-icon">${h.icon || '🏨'}</span><span class="ph-name">${h.name}</span><span class="ph-note">${h.roomSize}</span></div>`;
 
     let actionBtns = '';
-    if (h.customUrl) {
+    if (h.searchCity) {
+      const sUrl = `https://www.booking.com/searchresults.de.html?ss=${encodeURIComponent(h.searchCity)}&checkin=${st.ci}&checkout=${st.co}&group_adults=3&no_rooms=2&nflt=pool%3D1%3Breview_score%3D80`;
+      actionBtns = `<a href="${sUrl}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">🏨 Geprüfte Pool-Hotels (3P / 2 Z.) auf Booking ↗</a>`;
+    } else if (h.customUrl) {
       actionBtns = `<a href="${h.customUrl}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">🏨 Geprüfte Resorts auf Booking öffnen ↗</a>`;
     } else if (h.isSplitRadisson) {
       actionBtns = `
@@ -1317,12 +1530,12 @@ function setupMpListeners() {
     if (typeof window.confirm === 'function' && !window.confirm('Alle Häkchen und Hotel-Auswahlen zurücksetzen?')) return;
     mpState = {
       ...MP_DEFAULT_STATE,
-      hotels: { ...MP_VARIANTS.smart_penang.defaultHotels },
+      hotels: { ...MP_VARIANTS.meta_v6.defaultHotels },
       urgentChecked: {}
     };
     saveMpState();
     renderAllMp();
-    showToast('Zurückgesetzt auf Preis-Leistungs-Sieger!');
+    showToast('Zurückgesetzt auf Variante 6 (ChatGPT-6.3-Favorit)!');
   });
 }
 
