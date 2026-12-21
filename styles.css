@@ -4861,6 +4861,115 @@ html[data-theme="dark"] .mp-urgent-item.is-done {
   color: #86EFAC;
 }
 
+/* =========================================
+   v21 5-Variant Pros & Cons Panel (Light + Dark)
+   ========================================= */
+.mp-variant-grid-5 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .mp-variant-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mp-pros-cons-box {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.mp-pc-head {
+  font-size: 0.96rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.mp-pc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .mp-pc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mp-pc-col {
+  border-radius: 12px;
+  padding: 12px 13px;
+  font-size: 0.86rem;
+  line-height: 1.46;
+}
+
+.mp-pc-col ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mp-pc-title {
+  font-weight: 700;
+  font-size: 0.87rem;
+}
+
+.mp-pc-pro {
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+  color: #14532D;
+}
+
+.mp-pc-con {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #7F1D1D;
+}
+
+.mp-pc-verdict {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+html[data-theme="dark"] .mp-pros-cons-box {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .mp-pc-pro {
+  background: #0D281D;
+  border-color: #22C55E;
+  color: #BBF7D0;
+}
+
+html[data-theme="dark"] .mp-pc-con {
+  background: #2C1215;
+  border-color: #B91C1C;
+  color: #FECACA;
+}
+
+html[data-theme="dark"] .mp-pc-verdict {
+  background: #162032;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
 @media print {
   html[data-theme="dark"] {
     --bg: #FFFFFF;
@@ -4896,7 +5005,11 @@ html[data-theme="dark"] .mp-urgent-item.is-done {
   html[data-theme="dark"] .pill-green,
   html[data-theme="dark"] .mp-win-card,
   html[data-theme="dark"] .mp-budget-note,
-  html[data-theme="dark"] .mp-urgent-item {
+  html[data-theme="dark"] .mp-urgent-item,
+  html[data-theme="dark"] .mp-pros-cons-box,
+  html[data-theme="dark"] .mp-pc-pro,
+  html[data-theme="dark"] .mp-pc-con,
+  html[data-theme="dark"] .mp-pc-verdict {
     background: #FFFFFF !important;
     color: #1E293B !important;
   }

@@ -17,7 +17,7 @@
       document.documentElement.dataset.theme = 'dark';
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="jurek-private-ribbon no-print">
@@ -88,17 +88,18 @@
       </div>
     </section>
 
-    <!-- Section 2: Variant Switcher & Live Budget -->
+    <!-- Section 2: 5-Variant Switcher, Pros/Cons & Live Budget -->
     <section id="mp-variant-section" class="section">
       <div class="section-header">
-        <span class="section-eyebrow">Schritt 1 · Finale wählen &amp; Budget checken</span>
-        <h2>🔄 Penang (Kultur &amp; Lichter) vs. Langkawi (Strand &amp; Meer)</h2>
+        <span class="section-eyebrow">Schritt 1 · Alle 5 Varianten ehrlich vergleichen (alle exakt 29 Nächte)</span>
+        <h2>🔄 5 Varianten zum Durchklicken (~3.700 € bis ~5.640 €)</h2>
         <p class="section-sub">
-          Die ersten 23 Nächte sind fix und optimal. Nur für das <strong>5-Nächte-Finale (09.–14.02.)</strong> entscheidet ihr zwischen dem 5-Agenten-Sieger <strong>Penang</strong> oder purem Bade-Meer auf <strong>Langkawi</strong>.
+          Tipp einfach jede Variante an – direkt darunter siehst du <strong>alle Vorteile UND ehrlichen Nachteile (warum ich sie nicht als #1 vorgeschlagen habe)</strong>! <em>(Transparenz zu Singapur: 4N statt 5N spart ca. 220–360 €; erst zusammen mit einem kompakteren SG-Hotel statt JEN sind es ~930 € – deshalb starten die klugen Varianten direkt mit 4N Singapur!)</em>
         </p>
       </div>
 
-      <div id="mp-variant-switcher" class="mp-variant-grid"></div>
+      <div id="mp-variant-switcher" class="mp-variant-grid mp-variant-grid-5"></div>
+      <div id="mp-pros-cons-box" class="mp-pros-cons-box"></div>
 
       <div class="jurek-controls-box" style="margin-top: 12px;">
         <div class="jurek-controls-title">Jureks Gegenrechnung (nur für deine Netto-Zahl):</div>
@@ -128,18 +129,18 @@
         </div>
         <div class="master-total-card">
           <div class="mt-label">Hotels (2 Z. / Suite)</div>
-          <div class="mt-value" id="mp-sum-hotels">~4.526 €</div>
-          <div class="mt-sub" id="mp-sum-nights">29N Eltern / 20N Jurek</div>
+          <div class="mt-value" id="mp-sum-hotels">~3.273 €</div>
+          <div class="mt-sub" id="mp-sum-nights">29N Eltern / 19N Jurek</div>
         </div>
         <div class="master-total-card is-main-total">
           <div class="mt-label">Vorab gesamt (alle 3)</div>
-          <div class="mt-value" id="mp-sum-total">~5.916 €</div>
-          <div class="mt-sub" id="mp-sum-avg">ca. ~1.972 € / Person</div>
+          <div class="mt-value" id="mp-sum-total">~4.663 €</div>
+          <div class="mt-sub" id="mp-sum-avg">ca. ~1.554 € / Person</div>
         </div>
         <div class="master-total-card">
           <div class="mt-label">Jurek netto (eigener Anteil)</div>
-          <div class="mt-value" id="mp-sum-jurek-net">~1.908 €</div>
-          <div class="mt-sub" id="mp-sum-jurek-gross">brutto ~2.108 € (−200 €)</div>
+          <div class="mt-value" id="mp-sum-jurek-net">~1.422 €</div>
+          <div class="mt-sub" id="mp-sum-jurek-gross">brutto ~1.622 € (−200 €)</div>
         </div>
       </div>
       <div class="mp-budget-note">
@@ -245,7 +246,7 @@
 
   <div class="sticky-bottom-bar no-print">
     <div class="sticky-progress">
-      <span id="mp-sticky-total">Vorab: ~5.916 € (3 P.)</span>
+      <span id="mp-sticky-total">Vorab: ~4.663 € (3 P.)</span>
       <span id="mp-sticky-progress" class="sticky-likes">0 von 13 erledigt</span>
     </div>
     <a href="#mp-urgent-section" class="btn btn-confirm-sm">Zur Liste</a>
@@ -253,6 +254,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="masterplan.js?v=20"></script>
+  <script src="masterplan.js?v=21"></script>
 </body>
 </html>
