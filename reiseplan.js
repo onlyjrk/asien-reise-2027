@@ -1,10 +1,9 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v28: Alle Hotels je Station strikt nach Priorität & Preis-Leistungs-Verhältnis sortiert
- * (1. = bestes Preis-Leistungs-Verhältnis → bis Luxus-Upgrade), 100 % live geprüfte Preise (23.12.)
- * & je 8 echte Booking.com-Zimmer-, Pool- & Badfotos pro Hotel!
+ * v29: Hotel-Auswahl-Buttons direkt unter den Fotos (sofort intuitiv beim Durchklicken!),
+ * strikt nach Preis-Leistung sortiert (1. = beste Empfehlung) & 216 echte Booking.com-Fotos!
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v28';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v29';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
 
@@ -757,7 +756,7 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
     : buildBookingUrl(h.bookingUrl, st.ci, st.co, 2, 1);
 
   const swapHtml = opts.length > 1 ? `
-    <div class="hotel-swap-wrap" style="margin-top:10px;">
+    <div class="hotel-swap-wrap" style="margin-top:0; margin-bottom:6px;">
       <div class="hotel-swap-label">Nach Preis-Leistung sortiert (1. = beste Empfehlung · ${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}, Eltern-Preis):</div>
       <div class="hotel-swap-pills">
         ${opts.map((optId, idx) => {
@@ -781,6 +780,8 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
   return `
     ${renderGalleryHtml(h, st)}
     <div class="stop-card-body">
+      ${swapHtml}
+
       <div class="stop-header-row">
         <span class="priority-badge badge-teal">${rankBadge}</span>
         <span class="zudritt-deal-tag">${h.tag}</span>
@@ -801,8 +802,6 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
           <span>🛏️ ${h.roomNote}</span>
         </div>
       </div>
-
-      ${swapHtml}
 
       <div style="margin-top:8px;">
         <a href="${bookUrl}" target="_blank" rel="noopener" class="fam-booking-subtle">Auf Booking.com ansehen ↗</a>
