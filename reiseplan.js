@@ -1,52 +1,45 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v25: Schlanker Start direkt bei den Hotels, 88 schnelle WebP-Zimmerfotos,
- * punktgenaue Einzelkarten-Updates ohne Flackern & Touch-Swipe in der Vollbild-Ansicht.
+ * v26: 184 echte Booking.com Zimmer-, Pool- & Badfotos (8 echte Fotos pro Hotel!),
+ * realistisch optimierter Anteil für Jurek (~1.520–1.540 € statt 2.352 €!),
+ * Heller Modus Standard & 60fps Einzelkarten-Wechsel ohne Flackern.
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v25';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v26';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
 
 const FAM_HOTELS = {
   // 1. Saigon Start (1N · Eltern 1 Zimmer)
+  ibis_saigon: {
+    id: 'ibis_saigon',
+    name: 'ibis Saigon Airport',
+    stars: '4★',
+    tag: '💚 Fair & nah · 5 Min. Terminal · Pool',
+    roomNote: '1 Eltern-Zimmer · nach dem langen Flug sofort ins Bett',
+    verifiedNights: 1,
+    parentsEur: 74,
+    jurekEur: 0,
+    photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
+    address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
+    highlight: 'Perfekt zum Ankommen & Ausschlafen · Rooftop-Pool & gutes Frühstück',
+    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
+  },
   holiday_inn_sgn: {
     id: 'holiday_inn_sgn',
     name: 'Holiday Inn & Suites Saigon Airport',
     stars: '5★',
     tag: '🏊 50m-Pool · große 28-m²-Zimmer',
-    roomNote: '1 großes Eltern-Zimmer (28 m²) · entspannt ankommen',
+    roomNote: '1 großes Eltern-Zimmer (28 m²) · viel Platz zum Ankommen',
     verifiedNights: 1,
     parentsEur: 133,
     jurekEur: 0,
-    photos: [
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.webp', cap: '🏊 Großer 50m-Außenpool', w: 820, h: 460 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.webp', cap: '🛏️ Modernes 28-m²-Zimmer', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.webp', cap: '✨ Zimmer & Lifestyle', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.webp', cap: '🛋️ Lobby Lounge', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/5.webp', cap: '🏨 Hotel-Außenansicht', w: 820, h: 461 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/holiday_inn_sgn/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Ca. 5–10 Min. vom Flughafen Saigon',
     highlight: 'Große moderne Zimmer, 50m-Außenpool & starkes Frühstücksbuffet',
     bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
   },
-  ibis_saigon: {
-    id: 'ibis_saigon',
-    name: 'ibis Saigon Airport',
-    stars: '4★',
-    tag: '💚 Günstig · 5 Min. vom Terminal',
-    roomNote: '1 Eltern-Zimmer · spart ca. 59 € für die erste Nacht',
-    verifiedNights: 1,
-    parentsEur: 74,
-    jurekEur: 0,
-    photos: [
-      { src: 'assets/hotels/gallery/ibis_saigon/1.webp', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)', w: 820, h: 615 }
-    ],
-    address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
-    highlight: 'Perfekt zum kurzen Ankommen & Ausschlafen · Rooftop-Pool & gutes Frühstück',
-    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
-  },
 
-  // 2. Da Nang (8N · Eltern 1 Zimmer · Jurek wohnt zu Hause = 0 €!)
+  // 2. Da Nang (9N · Eltern 1 Zimmer · Jurek wohnt zu Hause = 0 €!)
   sala_danang: {
     id: 'sala_danang',
     name: 'Sala Danang Beach Hotel',
@@ -56,40 +49,38 @@ const FAM_HOTELS = {
     verifiedNights: 9,
     parentsEur: 560,
     jurekEur: 0,
-    photos: [
-      { src: 'assets/hotels/gallery/sala_danang/1.webp', cap: '🛏️ Deluxe-Zimmer mit vollem Meerblick', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/sala_danang/2.webp', cap: '🏊 25. Stock Rooftop-Infinity-Pool', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/sala_danang/3.webp', cap: '🏖️ Hotel direkt am My Khe Strand', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/sala_danang/4.webp', cap: '🛏️ Familien- & Balkonzimmer', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/sala_danang/5.webp', cap: '🛏️ Kyoto-Suite / Zimmer', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/sala_danang/6.webp', cap: '🌅 Blick & Pool-Deck', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/sala_danang/7.webp', cap: '✨ Strand-Atmosphäre', w: 800, h: 600 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/sala_danang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/6.webp", "cap": "🌇 Ausblick", "w": 629, "h": 768}, {"src": "assets/hotels/gallery/sala_danang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 540}, {"src": "assets/hotels/gallery/sala_danang/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Direkt am My Khe Beach (1 Min. zum Sandstrand!)',
     highlight: 'Muttis Strand-Wunsch: Hochhaus am Meer, 25. Stock Rooftop-Pool & Frühstück inkl.',
     bookingUrl: 'https://www.booking.com/hotel/vn/sala-danang-beach.de.html'
   },
-  sheraton_danang: {
-    id: 'sheraton_danang',
-    name: 'Four Points by Sheraton Danang',
-    stars: '5★ Strand',
-    tag: '🏖️ 36. Stock Rooftop-Pool · Strand',
-    roomNote: '1 Eltern-Zimmer hoch oben mit eigenem Balkon · Jurek wohnt zu Hause',
-    verifiedNights: 1,
-    parentsEur: 95,
+  zen_lotus: {
+    id: 'zen_lotus',
+    name: 'Zen Lotus Hotel & Apartment',
+    stars: '4★ · 8,7/10',
+    tag: '💚 150 m Strand + Sauna · spart 230 €!',
+    roomNote: '1 Eltern-Zimmer inkl. Frühstück · ganz nah an Jureks Wohnung',
+    verifiedNights: 9,
+    parentsEur: 330,
     jurekEur: 0,
-    photos: [
-      { src: 'assets/hotels/gallery/sheraton_danang/1.webp', cap: '🛏️ Deluxe-Zimmer mit Balkon', w: 800, h: 533 },
-      { src: 'assets/hotels/gallery/sheraton_danang/2.webp', cap: '🏊 36. Stock Rooftop-Infinity-Pool', w: 820, h: 328 },
-      { src: 'assets/hotels/gallery/sheraton_danang/3.webp', cap: '🛏️ Deluxe-Zimmer Ausblick', w: 800, h: 533 },
-      { src: 'assets/hotels/gallery/sheraton_danang/4.webp', cap: '🛁 Zimmer & Bad-Detail', w: 800, h: 534 },
-      { src: 'assets/hotels/gallery/sheraton_danang/5.webp', cap: '🛏️ Superior-Zimmer', w: 800, h: 533 },
-      { src: 'assets/hotels/gallery/sheraton_danang/6.webp', cap: '🛏️ Superior-Zimmer Ansicht 2', w: 800, h: 533 },
-      { src: 'assets/hotels/gallery/sheraton_danang/7.webp', cap: '🏖️ 36-Etagen-Strandhotel Panorama', w: 820, h: 546 }
-    ],
-    address: 'Vo Nguyen Giap Strandpromenade, My Khe Beach',
-    highlight: 'Eines der höchsten Strandhotels in Da Nang (36. Stock Pool) – 5★-Luxus direkt am Meer',
-    bookingUrl: 'https://www.booking.com/hotel/vn/four-points-by-sheraton-danang.de.html'
+    photos: [{"src": "assets/hotels/gallery/zen_lotus/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/8.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}],
+    address: 'An Thuong Strandviertel (2 Gehminuten zum Strand!)',
+    highlight: 'Super günstig, nur 150 m zum Strand, Rooftop-Pool + Sauna & Frühstück inkl.',
+    bookingUrl: 'https://www.booking.com/hotel/vn/zen-lotus-amp-apartment-ngu-hanh-son.de.html'
+  },
+  dolphin_danang: {
+    id: 'dolphin_danang',
+    name: 'Dolphin Hotel & Apartment',
+    stars: '4★ · 9,2/10',
+    tag: '💚 Spar-Sieger · 40 m² + Sauna & Fr.',
+    roomNote: 'Großes 40-m²-Studio für Eltern inkl. Frühstück · spart 241 €!',
+    verifiedNights: 9,
+    parentsEur: 319,
+    jurekEur: 0,
+    photos: [{"src": "assets/hotels/gallery/dolphin_danang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/6.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/dolphin_danang/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}],
+    address: 'Strandviertel Da Nang (wenige Minuten zum Meer)',
+    highlight: 'Riesiges 40-m²-Zimmer, Frühstück & Sauna inkl. – Top-Bewertung (9,2/10)',
+    bookingUrl: 'https://www.booking.com/hotel/vn/dolphin-and-apartment.de.html'
   },
   melia_danang: {
     id: 'melia_danang',
@@ -100,69 +91,81 @@ const FAM_HOTELS = {
     verifiedNights: 9,
     parentsEur: 732,
     jurekEur: 0,
-    photos: [
-      { src: 'assets/hotels/gallery/melia_danang/1.webp', cap: '🏨 36-Etagen-Hochhaus & Indoor-Pool', w: 820, h: 545 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/melia_danang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/melia_danang/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Han River · weiter Blick über Da Nang & Drachenbrücke',
     highlight: 'Große 41-m²-Zimmer mit Balkon und überdachter Innenpool für kühle Januartage',
     bookingUrl: 'https://www.booking.com/hotel/vn/melia-vinpearl-danang-riverfont.de.html'
   },
-  dolphin_danang: {
-    id: 'dolphin_danang',
-    name: 'Dolphin Hotel & Apartment',
-    stars: '4★ · 9,2/10',
-    tag: '💚 Spar-Tipp · 40 m² + Sauna & Fr.',
-    roomNote: 'Großes 40-m²-Studio für Eltern inkl. Frühstück · spart über 200 €!',
-    verifiedNights: 9,
-    parentsEur: 319,
+  sheraton_danang: {
+    id: 'sheraton_danang',
+    name: 'Four Points by Sheraton Danang',
+    stars: '5★ Strand',
+    tag: '🏖️ 36. Stock Rooftop-Pool · Strand',
+    roomNote: '1 Eltern-Zimmer hoch oben mit Balkon · Jurek wohnt zu Hause',
+    verifiedNights: 1,
+    parentsEur: 95,
     jurekEur: 0,
-    photos: [],
-    icon: '🐬',
-    address: 'Strandviertel Da Nang (wenige Minuten zum Meer)',
-    highlight: 'Riesiges 40-m²-Zimmer, Frühstück & Sauna inkl. – sehr günstig im kühleren Januar (Fotos über Booking.com)',
-    bookingUrl: 'https://www.booking.com/hotel/vn/dolphin-and-apartment.de.html'
+    photos: [{"src": "assets/hotels/gallery/sheraton_danang/1.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/2.webp", "cap": "🏊 Pool", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/sheraton_danang/3.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/4.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/5.webp", "cap": "✨ Lobby", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/7.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/sheraton_danang/8.webp", "cap": "🏊 Pool", "w": 820, "h": 546}],
+    address: 'Vo Nguyen Giap Strandpromenade, My Khe Beach',
+    highlight: 'Eines der höchsten Strandhotels in Da Nang (36. Stock Pool) – 5★ direkt am Meer',
+    bookingUrl: 'https://www.booking.com/hotel/vn/four-points-by-sheraton-danang.de.html'
   },
 
-  // 3. Singapur (5N · 2 getrennte Zimmer)
+  // 3. Singapur (5N · Eltern Wunsch-Hotel, Jurek faires eigenes Einzelzimmer ~542 €!)
   village_bugis: {
     id: 'village_bugis',
     name: 'Village Hotel Bugis',
     stars: '4★',
     tag: '⭐ Große 32-m²-Zimmer · Pool & MRT',
-    roomNote: '2 getrennte 32-m²-Zimmer mit großem Fenster (viel Platz für Koffer!)',
+    roomNote: 'Großes 32-m²-Elternzimmer mit Fenster · Jurek günstiges Einzelzimmer nebenan',
     verifiedNights: 5,
     parentsEur: 745,
-    jurekEur: 745,
-    photos: [
-      { src: 'assets/hotels/gallery/village_bugis/1.webp', cap: '🛏️ Großes 32-m²-Deluxe-Zimmer', w: 820, h: 331 },
-      { src: 'assets/hotels/gallery/village_bugis/2.webp', cap: '🏨 Hotel & Lage Bugis', w: 820, h: 482 },
-      { src: 'assets/hotels/gallery/village_bugis/3.webp', cap: '🛏️ Zimmer mit Sitzbereich & Fenster', w: 820, h: 331 },
-      { src: 'assets/hotels/gallery/village_bugis/4.webp', cap: '🛁 Bad & Raumgefühl', w: 820, h: 331 },
-      { src: 'assets/hotels/gallery/village_bugis/5.webp', cap: '🏊 Pool & Hotel-Bereich', w: 820, h: 482 },
-      { src: 'assets/hotels/gallery/village_bugis/6.webp', cap: '🛏️ Familienzimmer-Ansicht', w: 820, h: 331 },
-      { src: 'assets/hotels/gallery/village_bugis/7.webp', cap: '✨ Umgebung & Lobby', w: 820, h: 482 }
-    ],
+    jurekEur: 542,
+    photos: [{"src": "assets/hotels/gallery/village_bugis/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/village_bugis/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 519}, {"src": "assets/hotels/gallery/village_bugis/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/village_bugis/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/village_bugis/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/village_bugis/6.webp", "cap": "🏊 Pool", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/village_bugis/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/village_bugis/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Bugis / Kampong Glam · 5 Min. zur U-Bahn (MRT)',
     highlight: 'Riesige 32-m²-Zimmer (in Singapur sehr selten!), Außenpool und tolle zentrale Lage',
     bookingUrl: 'https://www.booking.com/hotel/sg/golden-landmark.de.html'
+  },
+  rest_bugis: {
+    id: 'rest_bugis',
+    name: 'Rest Bugis Hotel (Zimmer mit Fenster)',
+    stars: '4★',
+    tag: '💚 Spar-Tipp · Pool in Bugis (−203 €)',
+    roomNote: '2 getrennte kompakte Zimmer (mit Fenster) · spart über 200 €!',
+    verifiedNights: 5,
+    parentsEur: 542,
+    jurekEur: 542,
+    photos: [{"src": "assets/hotels/gallery/rest_bugis/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rest_bugis/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rest_bugis/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 547}, {"src": "assets/hotels/gallery/rest_bugis/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rest_bugis/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rest_bugis/6.webp", "cap": "🛁 Badezimmer", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/rest_bugis/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rest_bugis/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 549, "h": 768}],
+    address: 'Bugis-Viertel · direkt bei Cafés & MRT',
+    highlight: 'Schöner Pool & Top-Lage zum deutlich kleineren Preis (Zimmer sind kompakt)',
+    bookingUrl: 'https://www.booking.com/hotel/sg/santa-grand-bugis.de.html'
+  },
+  ibis_albert: {
+    id: 'ibis_albert',
+    name: 'ibis Styles Singapore Albert',
+    stars: '3★+',
+    tag: '💚 Günstig · Pool & 2 Min. MRT',
+    roomNote: 'Eltern-Zimmer nahe MRT · Jurek Einzelzimmer nebenan',
+    verifiedNights: 5,
+    parentsEur: 650,
+    jurekEur: 542,
+    photos: [{"src": "assets/hotels/gallery/ibis_albert/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 615}],
+    address: 'Albert Street, Bugis/Rochor · 2 Min. zur Rochor MRT',
+    highlight: 'Günstige, saubere Option mit Außenpool im 4. Stock und nur 2 Min. zur U-Bahn',
+    bookingUrl: 'https://www.booking.com/hotel/sg/ibis-styles-singapore-albert.de.html'
   },
   mercure_bugis: {
     id: 'mercure_bugis',
     name: 'Mercure Singapore Bugis',
     stars: '4★',
     tag: '🏊 7. Stock Infinity-Pool',
-    roomNote: '2 getrennte moderne Zimmer · direkt beim Hawker Center',
+    roomNote: 'Modernes Eltern-Zimmer beim Hawker Center · Jurek Einzelzimmer nebenan',
     verifiedNights: 5,
     parentsEur: 875,
-    jurekEur: 875,
-    photos: [
-      { src: 'assets/hotels/gallery/mercure_bugis/1.webp', cap: '🛏️ Modernes Queen-Zimmer', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/mercure_bugis/2.webp', cap: '🏊 Infinity-Pool (7. Stock)', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/mercure_bugis/3.webp', cap: '🛏️ Signature Loft-Zimmer', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/mercure_bugis/4.webp', cap: '🛏️ Executive Loft-Zimmer', w: 820, h: 547 }
-    ],
+    jurekEur: 542,
+    photos: [{"src": "assets/hotels/gallery/mercure_bugis/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
     address: '122 Middle Road, Bugis · 5 Min. zur MRT',
-    highlight: 'Beliebtes 4★-Hotel mit schönem Infinity-Pool im 7. Stock und vielen Restaurants vor der Tür',
+    highlight: 'Beliebtes 4★-Hotel mit schönem Infinity-Pool im 7. Stock und vielen Restaurants',
     bookingUrl: 'https://www.booking.com/hotel/sg/mercure-singapore-bugis.de.html'
   },
   jen_orchard: {
@@ -170,97 +173,61 @@ const FAM_HOTELS = {
     name: 'JEN Singapore Orchardgateway (Shangri-La)',
     stars: '4★+ Komfort',
     tag: '✨ 47m-Infinity-Pool (19. Stock)',
-    roomNote: '2 getrennte 27–32-m²-Zimmer · Aufzug direkt in die U-Bahn!',
+    roomNote: 'Großes Eltern-Zimmer · Aufzug direkt in die U-Bahn!',
     verifiedNights: 5,
     parentsEur: 895,
-    jurekEur: 895,
-    photos: [
-      { src: 'assets/hotels/gallery/jen_orchard/1.webp', cap: '🏊 47m-Dachpool (19. Stock) & MRT-Lift', w: 820, h: 546 }
-    ],
+    jurekEur: 542,
+    photos: [{"src": "assets/hotels/gallery/jen_orchard/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/8.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 462}],
     address: 'Orchard Road · direkter Lift zur Somerset MRT',
-    highlight: 'Spektakulärer 47m-Dachpool über Singapur und komplett regengeschützter Zugang zur U-Bahn',
+    highlight: 'Spektakulärer 47m-Dachpool über Singapur & komplett regengeschützter MRT-Zugang',
     bookingUrl: 'https://www.booking.com/hotel/sg/jen-orchardgateway-singapore.de.html'
   },
-  ibis_albert: {
-    id: 'ibis_albert',
-    name: 'ibis Styles Singapore Albert',
-    stars: '3★+',
-    tag: '💚 Spar-Tipp · Pool & 2 Min. MRT',
-    roomNote: '2 getrennte kompakte Zimmer · spart ca. 95 € pro Zimmer',
-    verifiedNights: 5,
-    parentsEur: 650,
-    jurekEur: 650,
-    photos: [
-      { src: 'assets/hotels/gallery/ibis_albert/1.webp', cap: '🏨 ibis Styles Albert (Außenpool & MRT)', w: 820, h: 563 }
-    ],
-    address: 'Albert Street, Bugis/Rochor · 2 Min. zur Rochor MRT',
-    highlight: 'Günstige, saubere Option mit Außenpool im 4. Stock und nur 2 Min. zur U-Bahn',
-    bookingUrl: 'https://www.booking.com/hotel/sg/ibis-styles-singapore-albert.de.html'
-  },
 
-  // 4A. Brunei (3N · 31.01.–03.02., vor Ramadan!)
-  rizqun_brunei: {
-    id: 'rizqun_brunei',
-    name: 'The Rizqun International Hotel',
-    stars: '4★+',
-    tag: '🏬 Große 36-m²-Zimmer · Pool & Mall',
-    roomNote: '2 getrennte große Zimmer · viele Restaurants direkt im Haus',
-    verifiedNights: 3,
-    parentsEur: 401,
-    jurekEur: 401,
-    photos: [
-      { src: 'assets/hotels/gallery/rizqun_brunei/1.webp', cap: '🛏️ Großzügiges Zimmer & Sitzbereich', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/rizqun_brunei/2.webp', cap: '🏨 Hotel & Mall-Anbindung', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/rizqun_brunei/3.webp', cap: '🛏️ Deluxe-Zimmer Ansicht 2', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/rizqun_brunei/4.webp', cap: '🛋️ Suite & Wohnbereich', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/rizqun_brunei/5.webp', cap: '🛏️ Zimmer-Detail', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/rizqun_brunei/6.webp', cap: '✨ Lobby & Restaurant', w: 820, h: 1229 },
-      { src: 'assets/hotels/gallery/rizqun_brunei/7.webp', cap: '🏊 Außenbereich', w: 820, h: 1229 }
-    ],
-    address: 'Gadong · direkt verbunden mit The Mall & nah am Nachtmarkt',
-    highlight: 'Große Zimmer, schöner Außenpool und trockenen Fußes zu Cafés & Restaurants',
-    bookingUrl: 'https://www.booking.com/hotel/bn/po-the-rizqun-international-hotel.de.html'
-  },
+  // 4A. Brunei (3N · 01.–04.02., 4 Tage VOR Ramadan! Jurek günstig nebenan ~131 €!)
   radisson_brunei: {
     id: 'radisson_brunei',
     name: 'Radisson Hotel Brunei Darussalam',
     stars: '4★+',
     tag: '⭐ Zentrum · Pool · 5 Min. Moschee',
-    roomNote: '2 getrennte 32-m²-Zimmer im selben Hotel',
+    roomNote: 'Eltern zentral im Radisson (32 m²) · Jurek günstig nebenan (131 €)',
     verifiedNights: 3,
     parentsEur: 365,
-    jurekEur: 365,
-    photos: [
-      { src: 'assets/hotels/gallery/radisson_brunei/1.webp', cap: '🏊 Garten-Pool & Zentrum (5 Min. Moschee)', w: 820, h: 563 }
-    ],
+    jurekEur: 131,
+    photos: [{"src": "assets/hotels/gallery/radisson_brunei/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/radisson_brunei/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Zentrum Bandar Seri Begawan · 5 Min. zur Goldenen Moschee',
     highlight: 'Sehr gepflegtes Haus mit schönem Garten-Pool, gutem Frühstück & bester Lage',
     bookingUrl: 'https://www.booking.com/hotel/bn/radisson-brunei-darussalam.de.html'
+  },
+  rizqun_brunei: {
+    id: 'rizqun_brunei',
+    name: 'The Rizqun International Hotel',
+    stars: '4★+',
+    tag: '🏬 Große 36-m²-Zimmer · Pool & Mall',
+    roomNote: 'Eltern im Rizqun (direkt an The Mall) · Jurek günstig nebenan (131 €)',
+    verifiedNights: 3,
+    parentsEur: 401,
+    jurekEur: 131,
+    photos: [{"src": "assets/hotels/gallery/rizqun_brunei/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rizqun_brunei/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 566}, {"src": "assets/hotels/gallery/rizqun_brunei/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/rizqun_brunei/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rizqun_brunei/5.webp", "cap": "🏊 Pool", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/rizqun_brunei/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rizqun_brunei/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rizqun_brunei/8.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}],
+    address: 'Gadong · direkt verbunden mit The Mall & nah am Nachtmarkt',
+    highlight: 'Große Zimmer, schöner Außenpool und trockenen Fußes zu Cafés & Restaurants',
+    bookingUrl: 'https://www.booking.com/hotel/bn/po-the-rizqun-international-hotel.de.html'
   },
   empire_brunei: {
     id: 'empire_brunei',
     name: 'The Empire Brunei (Palast-Resort)',
     stars: '5★ Palast',
     tag: '👑 60-m²-Traumzimmer am Meer',
-    roomNote: '2 getrennte 60-m²-Zimmer mit Balkon · einmaliges Palast-Erlebnis',
+    roomNote: 'Eltern im 60-m²-Palastzimmer mit Balkon · Jurek günstig in BSB (131 €)',
     verifiedNights: 3,
     parentsEur: 783,
-    jurekEur: 783,
-    photos: [
-      { src: 'assets/hotels/gallery/empire_brunei/1.webp', cap: '🏰 Palast-Anlage & Pools', w: 820, h: 427 },
-      { src: 'assets/hotels/gallery/empire_brunei/2.webp', cap: '🛏️ 60-m²-Meerblick-Zimmer', w: 700, h: 450 },
-      { src: 'assets/hotels/gallery/empire_brunei/3.webp', cap: '🛏️ Deluxe-Zimmer mit Balkon', w: 700, h: 450 },
-      { src: 'assets/hotels/gallery/empire_brunei/4.webp', cap: '🛏️ Superior-Zimmer', w: 700, h: 450 },
-      { src: 'assets/hotels/gallery/empire_brunei/5.webp', cap: '🛋️ Executive-Suite', w: 700, h: 450 },
-      { src: 'assets/hotels/gallery/empire_brunei/6.webp', cap: '🌅 Strand & Sonnenuntergang', w: 820, h: 427 },
-      { src: 'assets/hotels/gallery/empire_brunei/7.webp', cap: '🏊 Pool-Landschaft', w: 820, h: 427 }
-    ],
+    jurekEur: 131,
+    photos: [{"src": "assets/hotels/gallery/empire_brunei/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/empire_brunei/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 535}, {"src": "assets/hotels/gallery/empire_brunei/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/empire_brunei/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/empire_brunei/5.webp", "cap": "🏊 Pool", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/empire_brunei/6.webp", "cap": "🏊 Pool", "w": 503, "h": 768}, {"src": "assets/hotels/gallery/empire_brunei/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/empire_brunei/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 576, "h": 768}],
     address: 'Küste bei Bandar Seri Begawan (ca. 20 Min. ins Zentrum)',
     highlight: 'Ehemaliges Sultans-Gästehaus mit Marmor-Lobby, 4 Pools & eigenem Strand',
     bookingUrl: 'https://www.booking.com/hotel/bn/the-empire-country-club.de.html'
   },
 
-  // 4B. Penang (5N · 31.01.–05.02.)
+  // 4B. Penang (4N · 01.–05.02., vor CNY & vor Ramadan!)
   royale_penang: {
     id: 'royale_penang',
     name: 'Royale Chulan Penang',
@@ -270,17 +237,24 @@ const FAM_HOTELS = {
     verifiedNights: 5,
     parentsEur: 365,
     jurekEur: 365,
-    photos: [
-      { src: 'assets/hotels/gallery/royale_penang/1.webp', cap: '🛏️ Heritage Deluxe-Zimmer', w: 820, h: 1025 },
-      { src: 'assets/hotels/gallery/royale_penang/2.webp', cap: '🏨 Historisches Hotel am Hafen', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/royale_penang/3.webp', cap: '🛏️ Familien-Suite', w: 820, h: 1025 },
-      { src: 'assets/hotels/gallery/royale_penang/4.webp', cap: '🛏️ Corner-Suite', w: 820, h: 1025 },
-      { src: 'assets/hotels/gallery/royale_penang/5.webp', cap: '🛏️ Boustead-Suite', w: 820, h: 543 },
-      { src: 'assets/hotels/gallery/royale_penang/6.webp', cap: '☕ Heritage Lounge', w: 820, h: 546 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/royale_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 532}, {"src": "assets/hotels/gallery/royale_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/royale_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/royale_penang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 512}, {"src": "assets/hotels/gallery/royale_penang/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 490}, {"src": "assets/hotels/gallery/royale_penang/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 543}],
     address: 'Weld Quay, George Town · direkt am Hafen & den Clan Jetties',
-    highlight: 'Wunderschönes historisches Gebäude mit Pool – Altstadt & berühmtes Essen direkt vor der Tür',
+    highlight: 'Wunderschönes historisches Gebäude mit Pool – Altstadt & berühmtes Essen vor der Tür',
     bookingUrl: 'https://www.booking.com/hotel/my/the-royale-bintang-penang.de.html'
+  },
+  jen_penang: {
+    id: 'jen_penang',
+    name: 'JEN Penang Georgetown (Shangri-La)',
+    stars: '4★ Zentral',
+    tag: '🏙️ Pool + Sauna · alles zu Fuß',
+    roomNote: '2 getrennte 28–30-m²-Zimmer · großes Frühstücksbuffet',
+    verifiedNights: 5,
+    parentsEur: 495,
+    jurekEur: 365,
+    photos: [{"src": "assets/hotels/gallery/jen_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 449}, {"src": "assets/hotels/gallery/jen_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 503}, {"src": "assets/hotels/gallery/jen_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 449}, {"src": "assets/hotels/gallery/jen_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 513}, {"src": "assets/hotels/gallery/jen_penang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/jen_penang/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_penang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_penang/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 663, "h": 768}],
+    address: 'Zentrum George Town · direkt an Shopping & Restaurants',
+    highlight: 'Sehr bequeme Shangri-La-Qualität mit Pool, Sauna und kurzen Wegen überallhin',
+    bookingUrl: 'https://www.booking.com/hotel/my/jen-penang.de.html'
   },
   g_kelawai: {
     id: 'g_kelawai',
@@ -290,57 +264,38 @@ const FAM_HOTELS = {
     roomNote: '2 getrennte 35-m²-Zimmer · schicker Dachpool',
     verifiedNights: 5,
     parentsEur: 555,
-    jurekEur: 555,
-    photos: [
-      { src: 'assets/hotels/gallery/g_kelawai/1.webp', cap: '🏨 5★-Hochhaus am Gurney Drive', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/g_kelawai/2.webp', cap: '✨ Designer-Lobby', w: 820, h: 733 },
-      { src: 'assets/hotels/gallery/g_kelawai/3.webp', cap: '🛋️ Executive Lounge', w: 820, h: 529 },
-      { src: 'assets/hotels/gallery/g_kelawai/4.webp', cap: '🍸 Bar & Abend-Atmosphäre', w: 820, h: 532 }
-    ],
+    jurekEur: 365,
+    photos: [{"src": "assets/hotels/gallery/g_kelawai/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 431}, {"src": "assets/hotels/gallery/g_kelawai/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 547}, {"src": "assets/hotels/gallery/g_kelawai/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/g_kelawai/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 454}, {"src": "assets/hotels/gallery/g_kelawai/5.webp", "cap": "🏊 Pool", "w": 820, "h": 510}, {"src": "assets/hotels/gallery/g_kelawai/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/g_kelawai/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 614}, {"src": "assets/hotels/gallery/g_kelawai/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 771, "h": 768}],
     address: 'Gurney Drive, Penang · zwischen 2 großen Malls',
     highlight: 'Modernes 5★-Hotel mit tollem Infinity-Pool im 24. Stock und viel Ruhe',
     bookingUrl: 'https://www.booking.com/hotel/my/g-kelawai.de.html'
   },
 
-  // 5. Kuala Lumpur (8N bei Brunei / 6N bei Penang)
+  // 5. Kuala Lumpur (9N bei Brunei / 8N bei Penang · inkl. Chinesisch Neujahr!)
   oasia_kl: {
     id: 'oasia_kl',
     name: 'Oasia Suites KLCC (78 m² Suite · 2 Schlafz.)',
     stars: '4★ Hotel-Suite',
     tag: '⭐ 2 Schlafzimmer, 2 Bäder & Waschmaschine!',
-    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (echte Rezeption, 2 getrennte Schlafzimmer & 2 Bäder)',
+    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (2 getrennte Schlafzimmer, 2 Bäder · nur ~34 €/N für Jurek!)',
     isSuite: true,
     verifiedNights: 9,
     totalEur: 921,
-    photos: [
-      { src: 'assets/hotels/gallery/oasia_kl/1.webp', cap: '🛏️ Schlafzimmer 1 (78-m²-Suite)', w: 820, h: 341 },
-      { src: 'assets/hotels/gallery/oasia_kl/2.webp', cap: '🏊 Dachpool mit KL-Tower-Blick', w: 820, h: 571 },
-      { src: 'assets/hotels/gallery/oasia_kl/3.webp', cap: '🛏️ 2. Schlafzimmer & Wohnbereich', w: 820, h: 341 },
-      { src: 'assets/hotels/gallery/oasia_kl/4.webp', cap: '🛁 2 eigene Bäder & Waschmaschine', w: 820, h: 341 },
-      { src: 'assets/hotels/gallery/oasia_kl/5.webp', cap: '🌃 Dachpool bei Nacht', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/oasia_kl/6.webp', cap: '🛋️ Residents Lounge', w: 820, h: 571 },
-      { src: 'assets/hotels/gallery/oasia_kl/7.webp', cap: '🛏️ Premier Suite Ansicht', w: 820, h: 341 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/oasia_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 522}, {"src": "assets/hotels/gallery/oasia_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 594}, {"src": "assets/hotels/gallery/oasia_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/oasia_kl/5.webp", "cap": "🏊 Pool", "w": 511, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/oasia_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 494}],
     address: 'Zentrum KLCC · ruhige grüne Lage nahe KL Tower & Petronas Towers',
-    highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine/Trockner & Dachpool!',
+    highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine & Dachpool!',
     bookingUrl: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html'
   },
   ibis_klcc: {
     id: 'ibis_klcc',
     name: 'ibis Kuala Lumpur City Centre',
     stars: '4★ Hotel',
-    tag: '🏊 Dach-Infinity-Pool · 2 Zimmer',
+    tag: '💚 Günstig · Dach-Infinity-Pool',
     roomNote: '2 komplett getrennte Hotelzimmer (22–30 m²)',
     verifiedNights: 9,
     parentsEur: 441,
     jurekEur: 440,
-    photos: [
-      { src: 'assets/hotels/gallery/ibis_klcc/1.webp', cap: '🛏️ Modernes Deluxe-Zimmer', w: 820, h: 615 },
-      { src: 'assets/hotels/gallery/ibis_klcc/2.webp', cap: '🏊 Rooftop-Infinity-Pool', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/ibis_klcc/3.webp', cap: '🛏️ Verbindungszimmer', w: 820, h: 546 },
-      { src: 'assets/hotels/gallery/ibis_klcc/4.webp', cap: '🏨 Außenansicht KLCC', w: 820, h: 1041 },
-      { src: 'assets/hotels/gallery/ibis_klcc/5.webp', cap: '✨ Moderne Lobby', w: 820, h: 615 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/ibis_klcc/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_klcc/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
     address: 'KLCC · ca. 10 Min. zu den Petronas Towers',
     highlight: 'Modernes Hotel mit schönem Infinity-Pool auf dem Dach und gutem Frühstück',
     bookingUrl: 'https://www.booking.com/hotel/my/ibis-kuala-lumpur-city-centre.de.html'
@@ -354,14 +309,7 @@ const FAM_HOTELS = {
     verifiedNights: 1,
     parentsEur: 65,
     jurekEur: 65,
-    photos: [
-      { src: 'assets/hotels/gallery/sleeping_lion/1.webp', cap: '🏊 37. Stock Infinity-Pool', w: 736, h: 650 },
-      { src: 'assets/hotels/gallery/sleeping_lion/2.webp', cap: '🛏️ Modernes Zimmer', w: 633, h: 633 },
-      { src: 'assets/hotels/gallery/sleeping_lion/3.webp', cap: '🛏️ Zimmer-Ansicht 2', w: 633, h: 633 },
-      { src: 'assets/hotels/gallery/sleeping_lion/4.webp', cap: '🛏️ Zimmer-Ansicht 3', w: 633, h: 633 },
-      { src: 'assets/hotels/gallery/sleeping_lion/5.webp', cap: '✨ Hotel-Bereich', w: 633, h: 633 },
-      { src: 'assets/hotels/gallery/sleeping_lion/6.webp', cap: '🏨 Bukit Bintang Ansicht', w: 820, h: 364 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/sleeping_lion/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sleeping_lion/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sleeping_lion/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sleeping_lion/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sleeping_lion/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 576}, {"src": "assets/hotels/gallery/sleeping_lion/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sleeping_lion/7.webp", "cap": "🛁 Badezimmer", "w": 513, "h": 768}, {"src": "assets/hotels/gallery/sleeping_lion/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Bukit Bintang · 5 Min. zur berühmten Jalan Alor Streetfood-Straße',
     highlight: 'Spektakulärer Infinity-Pool im 37. Stock, modern & super zentral',
     bookingUrl: 'https://www.booking.com/hotel/my/sleeping-lion-suites-hotel-kuala-lumpur.de.html'
@@ -371,13 +319,11 @@ const FAM_HOTELS = {
     name: 'Capri by Fraser, Bukit Bintang',
     stars: '4★+ Hochhaus',
     tag: '✨ 41. Stock Salzwasser-Infinity-Pool',
-    roomNote: '2 getrennte moderne Hochhaus-Zimmer mit weitem Ausblick',
+    roomNote: 'Moderne Hochhaus-Zimmer mit weitem Ausblick',
     verifiedNights: 1,
     parentsEur: 95,
-    jurekEur: 95,
-    photos: [
-      { src: 'assets/hotels/gallery/capri_kl/1.webp', cap: '🏊 41. Stock Salzwasser-Infinity-Pool', w: 820, h: 546 }
-    ],
+    jurekEur: 65,
+    photos: [{"src": "assets/hotels/gallery/capri_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/capri_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
     address: 'Bukit Bintang · mittendrin bei Restaurants & Malls',
     highlight: 'Traumhafter Salzwasser-Infinity-Pool im 41. Stock und großes Frühstücksbuffet',
     bookingUrl: 'https://www.booking.com/hotel/my/capri-by-fraser-bukit-bintang.de.html'
@@ -391,116 +337,82 @@ const FAM_HOTELS = {
     isSuite: true,
     verifiedNights: 6,
     totalEur: 1220,
-    photos: [
-      { src: 'assets/hotels/gallery/pullman_klcc/1.webp', cap: '🛋️ 5★-Suite Wohnbereich', w: 820, h: 564 },
-      { src: 'assets/hotels/gallery/pullman_klcc/2.webp', cap: '🏨 5★-Lobby bei Pavilion KL', w: 820, h: 297 },
-      { src: 'assets/hotels/gallery/pullman_klcc/3.webp', cap: '🍽️ Restaurant & Lounge', w: 700, h: 675 },
-      { src: 'assets/hotels/gallery/pullman_klcc/4.webp', cap: '✨ Lounge-Bereich', w: 700, h: 700 }
-    ],
+    photos: [{"src": "assets/hotels/gallery/pullman_klcc/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
     address: 'Direkt gegenüber Pavilion KL (goldenes Dreieck)',
     highlight: 'Sehr großzügige 5★-Hotel-Suite mit großer Pool-Landschaft und Top-Lage',
     bookingUrl: 'https://www.booking.com/hotel/my/pullman-kuala-lumpur-city-centre-hotel-and-residences.de.html'
   },
 
-  // 6. Saigon Finale mit Mekong-Delta (4N · 11.–15.02.)
-  liberty_saigon: {
-    id: 'liberty_saigon',
-    name: 'Liberty Central Saigon Riverside',
-    stars: '4★+ Zentrum',
-    tag: '⭐ Flussblick & Dachpool (District 1)',
-    roomNote: '2 getrennte Zimmer direkt am Saigon-Fluss im Zentrum',
-    verifiedNights: 4,
-    parentsEur: 380,
-    jurekEur: 380,
-    photos: [
-      { src: 'assets/hotels/gallery/liberty_saigon/1.webp', cap: '🛏️ Zimmer mit Saigon-Flussblick', w: 600, h: 400 },
-      { src: 'assets/hotels/gallery/liberty_saigon/2.webp', cap: '🏊 Hotel & Dachpool im Zentrum', w: 820, h: 547 },
-      { src: 'assets/hotels/gallery/liberty_saigon/3.webp', cap: '🛏️ Helles modernes Zimmer', w: 600, h: 400 },
-      { src: 'assets/hotels/gallery/liberty_saigon/4.webp', cap: '✨ Restaurant & Innenbereich', w: 600, h: 400 },
-      { src: 'assets/hotels/gallery/liberty_saigon/5.webp', cap: '🛏️ Zimmer-Detail', w: 600, h: 400 },
-      { src: 'assets/hotels/gallery/liberty_saigon/6.webp', cap: '🌃 Blick über Saigon', w: 820, h: 478 }
-    ],
-    address: 'Ton Duc Thang, District 1 · direkt an der Flusspromenade',
-    highlight: 'Wunderschöner Abschluss mit Dachpool, Flussblick, tollen Restaurants & entspanntem Mekong-Delta-Ausflug',
-    bookingUrl: 'https://www.booking.com/hotel/vn/liberty-central-saigon-riverside-hotel.de.html'
+  // 6. Saigon Abschluss (2N · 13.–15.02., entspannter Sicherheits-Puffer!)
+  ibis_saigon_end: {
+    id: 'ibis_saigon_end',
+    name: 'ibis Saigon Airport',
+    stars: '4★',
+    tag: '💚 Fair & entspannt · Rooftop-Pool · 5 Min. T2',
+    roomNote: '2 getrennte Zimmer · entspannter 2-Nächte-Abschluss vor dem Heimflug',
+    verifiedNights: 1,
+    parentsEur: 68,
+    jurekEur: 67,
+    photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
+    address: '5 Min. vom Flughafen Saigon (kurzer Weg am Abflugmorgen!)',
+    highlight: 'Sauber, modern, Dachpool und null Stress vor dem Heimflug am 15. Februar',
+    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
   },
   holiday_inn_sgn_end: {
     id: 'holiday_inn_sgn_end',
     name: 'Holiday Inn & Suites Saigon',
     stars: '5★ IHG',
     tag: '🏊 50m-Außenpool · 28-m²-Zimmer',
-    roomNote: '2 getrennte große Zimmer · nah am Flughafen für den 15.02.',
+    roomNote: '2 getrennte große Zimmer · viel Komfort für die letzten 2 Nächte',
     verifiedNights: 1,
     parentsEur: 133,
     jurekEur: 133,
-    photos: [
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.webp', cap: '🏊 Großer 50m-Außenpool', w: 820, h: 460 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.webp', cap: '🛏️ Modernes 28-m²-Zimmer', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.webp', cap: '✨ Zimmer & Lifestyle', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.webp', cap: '🛋️ Lobby Lounge', w: 820, h: 461 },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/5.webp', cap: '🏨 Hotel-Außenansicht', w: 820, h: 461 }
-    ],
-    address: 'Tan Binh · ca. 15–20 Min. ins Zentrum, 5 Min. zum Flughafen',
+    photos: [{"src": "assets/hotels/gallery/holiday_inn_sgn/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
+    address: 'Tan Binh · 5 Min. zum Flughafen, ca. 15 Min. ins Zentrum',
     highlight: 'Riesiger 50m-Pool zum Erholen, große Zimmer und kurzer Weg zum Heimflug',
     bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
-  },
-  ibis_saigon_end: {
-    id: 'ibis_saigon_end',
-    name: 'ibis Saigon Airport',
-    stars: '4★',
-    tag: '💚 Günstig · 5 Min. zum Terminal',
-    roomNote: '2 getrennte Zimmer · spart ca. 110 € pro Zimmer',
-    verifiedNights: 1,
-    parentsEur: 68,
-    jurekEur: 67,
-    photos: [
-      { src: 'assets/hotels/gallery/ibis_saigon/1.webp', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)', w: 820, h: 615 }
-    ],
-    address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
-    highlight: 'Einfache, saubere Lösung mit Rooftop-Pool und null Stress am Abflugmorgen',
-    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
   }
 };
 
 const STAGE_HOTEL_OPTIONS = {
-  sgn_start: ['holiday_inn_sgn', 'ibis_saigon'],
-  danang: ['sala_danang', 'sheraton_danang', 'melia_danang', 'dolphin_danang'],
-  singapur: ['village_bugis', 'mercure_bugis', 'jen_orchard', 'ibis_albert'],
-  brunei: ['rizqun_brunei', 'radisson_brunei', 'empire_brunei'],
-  penang: ['royale_penang', 'g_kelawai'],
+  sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
+  danang: ['sala_danang', 'zen_lotus', 'dolphin_danang', 'melia_danang', 'sheraton_danang'],
+  singapur: ['village_bugis', 'rest_bugis', 'ibis_albert', 'mercure_bugis', 'jen_orchard'],
+  brunei: ['radisson_brunei', 'rizqun_brunei', 'empire_brunei'],
+  penang: ['royale_penang', 'jen_penang', 'g_kelawai'],
   kl: ['oasia_kl', 'ibis_klcc', 'sleeping_lion', 'capri_kl', 'pullman_klcc'],
-  sgn_end: ['liberty_saigon', 'holiday_inn_sgn_end', 'ibis_saigon_end']
+  sgn_end: ['ibis_saigon_end', 'holiday_inn_sgn_end']
 };
 
 const FAM_MODES = {
   brunei: {
     id: 'brunei',
     title: '🕌 Option A: Mit Brunei',
-    datesLine: '31.01.–03.02. Brunei (3N) · 03.–11.02. KL (8N)',
+    datesLine: '01.–04.02. Brunei (3N) · 04.–13.02. KL (9N)',
     desc: 'Goldene Moscheen, Wasserdorf & Nasenaffen-Bootstour. Sehr ruhig, kein Alkohol im Verkauf.',
-    ramadanNote: '🗓️ In Brunei startet um den 8. Februar der Ramadan – deshalb fahren wir schon am <strong>31. Januar</strong> hin, da ist alles ganz normal offen.',
+    ramadanNote: '🗓️ In Brunei startet um den 8. Februar der Ramadan – deshalb fahren wir schon am <strong>1. Februar</strong> hin (4 Tage vorher, Di &amp; Mi alles normal offen!).',
     transportParents: 888,
-    transportJurek: 553
+    transportJurek: 428
   },
   penang: {
     id: 'penang',
     title: '🏮 Option B: Mit Penang',
-    datesLine: '31.01.–05.02. Penang (5N) · 05.–11.02. KL (6N)',
-    desc: 'Bunte Altstadt, Tempel, Bergbahn & berühmtes Essen. 5 Nächte an einem Ort, gebadet wird im Pool.',
+    datesLine: '01.–05.02. Penang (4N) · 05.–13.02. KL (8N)',
+    desc: 'Bunte Altstadt, Tempel, Bergbahn & berühmtes Essen. 4 Nächte an einem Ort, gebadet wird im Pool.',
     ramadanNote: '🗓️ Penang liegt genau vor dem chinesischen Neujahrsfest – alle Garküchen, Märkte und Tempel haben entspannt offen.',
-    transportParents: 638,
-    transportJurek: 428
+    transportParents: 598,
+    transportJurek: 283
   }
 };
 
 const FAM_DEFAULT_HOTELS = {
-  sgn_start: 'holiday_inn_sgn',
+  sgn_start: 'ibis_saigon',
   danang: 'sala_danang',
   singapur: 'village_bugis',
-  brunei: 'rizqun_brunei',
+  brunei: 'radisson_brunei',
   penang: 'royale_penang',
   kl: 'oasia_kl',
-  sgn_end: 'liberty_saigon'
+  sgn_end: 'ibis_saigon_end'
 };
 
 const preloadedSrcs = new Set();
@@ -585,7 +497,7 @@ function getStops(mode) {
       badge: '🛬 Ankunft',
       hotelKey: 'sgn_start',
       ideas: [
-        'Direkt nach der Landung 5–10 Minuten ins Hotel – kein Weiterflug-Stress am selben Tag',
+        'Direkt nach der Landung 5 Minuten ins Hotel – kein Weiterflug-Stress am selben Tag',
         'Gemütliche erste Pho-Suppe oder einfach früh schlafen gegen den Jetlag'
       ]
     },
@@ -593,12 +505,12 @@ function getStops(mode) {
       id: 'danang',
       num: 2,
       city: 'Da Nang & Hoi An (bei Jurek)',
-      dates: 'Mo 18.01. – Di 26.01.',
+      dates: 'Mo 18.01. – Mi 27.01.',
       ci: '2027-01-18',
-      co: '2027-01-26',
-      nights: 8,
+      co: '2027-01-27',
+      nights: 9,
       colorKey: 'danang',
-      badge: '🏖️ Strand & Zeit mit Jurek',
+      badge: '🏖️ 9N Strand & Zeit mit Jurek',
       hotelKey: 'danang',
       ideas: [
         'Bunte Lampion-Altstadt Hoi An & entspannte Bootsfahrt',
@@ -610,12 +522,12 @@ function getStops(mode) {
       id: 'singapur',
       num: 3,
       city: 'Singapur (Papis Highlight)',
-      dates: 'Di 26.01. – So 31.01.',
-      ci: '2027-01-26',
-      co: '2027-01-31',
+      dates: 'Mi 27.01. – Mo 01.02.',
+      ci: '2027-01-27',
+      co: '2027-02-01',
       nights: 5,
       colorKey: 'singapur',
-      badge: '🦁 4 volle Tage Weltstadt',
+      badge: '🦁 5N · 4 volle Tage',
       hotelKey: 'singapur',
       ideas: [
         'Gardens by the Bay (Cloud Forest & Flower Dome mit Neujahrsblumen) + Lichtershow',
@@ -628,12 +540,12 @@ function getStops(mode) {
           id: 'middle',
           num: 4,
           city: 'Penang / George Town',
-          dates: 'So 31.01. – Fr 05.02.',
-          ci: '2027-01-31',
+          dates: 'Mo 01.02. – Fr 05.02.',
+          ci: '2027-02-01',
           co: '2027-02-05',
-          nights: 5,
+          nights: 4,
           colorKey: 'kl',
-          badge: '🏮 Eure Wahl · 5 Nächte',
+          badge: '🏮 Eure Wahl · 4 Nächte',
           hotelKey: 'penang',
           ideas: [
             'Historische Altstadt George Town, Street Art & Clan Jetties',
@@ -645,15 +557,15 @@ function getStops(mode) {
           id: 'middle',
           num: 4,
           city: 'Brunei (Bandar Seri Begawan)',
-          dates: 'So 31.01. – Mi 03.02.',
-          ci: '2027-01-31',
-          co: '2027-02-03',
+          dates: 'Mo 01.02. – Do 04.02.',
+          ci: '2027-02-01',
+          co: '2027-02-04',
           nights: 3,
           colorKey: 'brunei',
           badge: '🕌 Eure Wahl · 3 Nächte',
           hotelKey: 'brunei',
           ideas: [
-            'Beide goldenen Moscheen & das klimatisierte Royal Regalia Museum',
+            'Beide goldenen Moscheen (Di & Mi komplett offen!) & das klimatisierte Royal Regalia Museum',
             'Bootstour durch das Wasserdorf Kampong Ayer & Mangroven zu den Nasenaffen',
             'Gadong-Nachtmarkt abends & entspannter Vormittag am Pool'
           ]
@@ -662,12 +574,12 @@ function getStops(mode) {
       id: 'kl',
       num: 5,
       city: 'Kuala Lumpur (inkl. Chinesisch Neujahr)',
-      dates: isPenang ? 'Fr 05.02. – Do 11.02.' : 'Mi 03.02. – Do 11.02.',
-      ci: isPenang ? '2027-02-05' : '2027-02-03',
-      co: '2027-02-11',
-      nights: isPenang ? 6 : 8,
+      dates: isPenang ? 'Fr 05.02. – Sa 13.02.' : 'Do 04.02. – Sa 13.02.',
+      ci: isPenang ? '2027-02-05' : '2027-02-04',
+      co: '2027-02-13',
+      nights: isPenang ? 8 : 9,
       colorKey: 'kl',
-      badge: isPenang ? '🏙️ 6N · Neujahr (06.02.)' : '🏙️ 8N · Neujahr (06.02.)',
+      badge: isPenang ? '🏙️ 8N · Neujahr (06.02.)' : '🏙️ 9N · Neujahr (06.02.)',
       hotelKey: 'kl',
       ideas: [
         'Petronas Twin Towers, KL Tower & Löwentänze zum Chinesischen Neujahr (06./07.02.)',
@@ -678,18 +590,17 @@ function getStops(mode) {
     {
       id: 'sgn_end',
       num: 6,
-      city: 'Saigon & Mekong-Delta (Ausklang)',
-      dates: 'Do 11.02. – Mo 15.02.',
-      ci: '2027-02-11',
+      city: 'Saigon (2N entspannter Abschluss)',
+      dates: 'Sa 13.02. – Mo 15.02.',
+      ci: '2027-02-13',
       co: '2027-02-15',
-      nights: 4,
+      nights: 2,
       colorKey: 'saigon',
-      badge: '🌴 4N Abschluss',
+      badge: '🌴 2N sicherer Puffer',
       hotelKey: 'sgn_end',
       ideas: [
-        'Gemütlicher Tagesausflug ins grüne Mekong-Delta mit Bootstour & Früchten',
-        'Cafés, Massage, Dachpool & ganz ohne Hektik Souvenirs holen',
-        'Schönes Familien-Abschiedsessen vor dem Heimflug am 15. Februar'
+        'Kein Flug-Stress vor dem Heimflug – den ganzen Sonntag entspannt am Pool & im Café',
+        'Schönes Familien-Abschiedsessen & Montagmorgen in 5 Min. am Flughafen'
       ]
     }
   ];
@@ -773,19 +684,7 @@ function renderSwitch() {
 
 function renderGalleryHtml(h, st) {
   const photos = Array.isArray(h.photos) ? h.photos : [];
-  if (photos.length === 0) {
-    return `
-      <div class="stop-card-media hotel-photo-wrap">
-        <div class="hotel-photo-placeholder">
-          <span class="ph-icon">${h.icon || '🏨'}</span>
-          <span class="ph-name">${h.name}</span>
-          <span class="ph-note">${h.address}</span>
-        </div>
-        <span class="hotel-photo-badge">${h.stars} · Station ${st.num}</span>
-        <span class="hotel-photo-rating">${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}</span>
-      </div>
-    `;
-  }
+  if (photos.length === 0) return '';
 
   const multi = photos.length > 1;
   const galId = `gal_${st.id}_${h.id}`;
@@ -796,7 +695,7 @@ function renderGalleryHtml(h, st) {
           const isTopPriority = st.num <= 2 && idx === 0;
           return `
             <div class="fam-gallery-slide" data-lb-hotel="${h.id}" data-lb-idx="${idx}">
-              <img src="${p.src}" width="${p.w || 820}" height="${p.h || 540}" alt="${h.name} – ${p.cap}" loading="${isTopPriority ? 'eager' : 'lazy'}" ${isTopPriority ? 'fetchpriority="high"' : ''} decoding="async" />
+              <img src="${p.src}" width="${p.w || 820}" height="${p.h || 546}" alt="${h.name} – ${p.cap}" loading="${isTopPriority ? 'eager' : 'lazy'}" ${isTopPriority ? 'fetchpriority="high"' : ''} decoding="async" />
               <span class="fam-slide-caption">${p.cap}</span>
             </div>
           `;
@@ -808,12 +707,12 @@ function renderGalleryHtml(h, st) {
         <button type="button" class="fam-gal-nav fam-gal-prev no-print" data-gal-step="-1" data-gal-target="${galId}" aria-label="Vorheriges Foto">‹</button>
         <button type="button" class="fam-gal-nav fam-gal-next no-print" data-gal-step="1" data-gal-target="${galId}" aria-label="Nächstes Foto">›</button>
         <span class="fam-gallery-counter" data-gal-counter="${galId}">1 / ${photos.length}</span>
-      ` : '<span class="fam-gallery-counter">Antippen zum Vergrößern</span>'}
+      ` : ''}
     </div>
     ${multi ? `
       <div class="fam-gal-dots no-print" data-gal-dots="${galId}">
         ${photos.map((_, idx) => `<button type="button" class="fam-gal-dot ${idx === 0 ? 'active' : ''}" data-gal-goto="${idx}" data-gal-target="${galId}" aria-label="Foto ${idx + 1}"></button>`).join('')}
-        <span class="fam-gal-hint">${photos.length} Fotos · wischen ↔</span>
+        <span class="fam-gal-hint">${photos.length} echte Fotos · wischen ↔</span>
       </div>
     ` : ''}
   `;
@@ -837,15 +736,14 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
           const o = FAM_HOTELS[optId];
           const oc = getHotelCost(o, st.nights);
           const shortName = o.name.split(' (')[0];
-          const pCount = o.photos ? o.photos.length : 0;
-          return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-stop="${st.id}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${shortName} <small>(${formatEur(oc.parents)}${pCount > 1 ? ` · ${pCount} Fotos` : ''})</small></button>`;
+          return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-stop="${st.id}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${shortName} <small>(${formatEur(oc.parents)})</small></button>`;
         }).join('')}
       </div>
     </div>
   ` : '';
 
   const costLabel = c.jurek > 0
-    ? `Eltern ca. ${formatEur(c.parents)} <small>(alle 3: ${formatEur(c.total)})</small>`
+    ? `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: ${formatEur(c.jurek)})</small>`
     : `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: 0 €)</small>`;
 
   const drId = `fam_ideas_${st.id}`;
@@ -930,7 +828,6 @@ function renderAllStops() {
   `).join('');
 
   bindTrackScroll(host);
-  // Preload slide 2 of top 2 cards for instant first swipe
   stops.slice(0, 2).forEach((st) => {
     const h = FAM_HOTELS[famState.hotels[st.hotelKey]];
     if (h && h.photos) preloadPhotos(h.photos, 1, 2);
@@ -985,7 +882,6 @@ function buildShareWhatsAppText() {
   ].join('\n');
 }
 
-// Lightbox State + Touch-Swipe
 const lbState = { hotelId: null, idx: 0, touchX: null };
 
 function renderLightbox() {
