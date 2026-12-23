@@ -1,11 +1,11 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * 1 Plan mit 1 klarem Umschalter: Brunei (vor Ramadan) oder Penang (vor CNY/Ramadan).
- * Swipeable Hotel- & Zimmer-Galerien + nur 1 Booking.com-Link pro Hotel.
+ * v25: Schlanker Start direkt bei den Hotels, 88 schnelle WebP-Zimmerfotos,
+ * punktgenaue Einzelkarten-Updates ohne Flackern & Touch-Swipe in der Vollbild-Ansicht.
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v24';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v25';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
-const PARENTS_POCKET_EUR = 1650; // Realistischer Richtwert für 2 Pers. über 29 Tage inkl. Reserve
+const PARENTS_POCKET_EUR = 1650;
 
 const FAM_HOTELS = {
   // 1. Saigon Start (1N · Eltern 1 Zimmer)
@@ -19,10 +19,11 @@ const FAM_HOTELS = {
     parentsEur: 133,
     jurekEur: 0,
     photos: [
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.jpg', cap: '🏊 Großer 50m-Außenpool' },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.jpg', cap: '🛏️ Modernes 28-m²-Zimmer' },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.jpg', cap: '✨ Wohnbereich & Komfort' },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.jpg', cap: '🏨 Hotel-Außenansicht' }
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.webp', cap: '🏊 Großer 50m-Außenpool', w: 820, h: 460 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.webp', cap: '🛏️ Modernes 28-m²-Zimmer', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.webp', cap: '✨ Zimmer & Lifestyle', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.webp', cap: '🛋️ Lobby Lounge', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/5.webp', cap: '🏨 Hotel-Außenansicht', w: 820, h: 461 }
     ],
     address: 'Ca. 5–10 Min. vom Flughafen Saigon',
     highlight: 'Große moderne Zimmer, 50m-Außenpool & starkes Frühstücksbuffet',
@@ -33,12 +34,12 @@ const FAM_HOTELS = {
     name: 'ibis Saigon Airport',
     stars: '4★',
     tag: '💚 Günstig · 5 Min. vom Terminal',
-    roomNote: '1 Eltern-Zimmer · nach dem langen Flug sofort ins Bett',
+    roomNote: '1 Eltern-Zimmer · spart ca. 59 € für die erste Nacht',
     verifiedNights: 1,
     parentsEur: 74,
     jurekEur: 0,
     photos: [
-      { src: 'assets/hotels/ibis_saigon.jpg', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)' }
+      { src: 'assets/hotels/gallery/ibis_saigon/1.webp', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)', w: 820, h: 615 }
     ],
     address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
     highlight: 'Perfekt zum kurzen Ankommen & Ausschlafen · Rooftop-Pool & gutes Frühstück',
@@ -56,11 +57,13 @@ const FAM_HOTELS = {
     parentsEur: 560,
     jurekEur: 0,
     photos: [
-      { src: 'assets/hotels/gallery/sala_danang/2.jpg', cap: '🛏️ Deluxe-Zimmer mit vollem Meerblick!' },
-      { src: 'assets/hotels/sala.jpg', cap: '🏊 25. Stock Rooftop-Infinity-Pool' },
-      { src: 'assets/hotels/gallery/sala_danang/1.jpg', cap: '🏖️ Hotel direkt am My Khe Strand' },
-      { src: 'assets/hotels/gallery/sala_danang/3.jpg', cap: '🛏️ Balkon- & Familienzimmer' },
-      { src: 'assets/hotels/gallery/sala_danang/4.jpg', cap: '🌅 Ausblick & Atmosphäre' }
+      { src: 'assets/hotels/gallery/sala_danang/1.webp', cap: '🛏️ Deluxe-Zimmer mit vollem Meerblick', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/sala_danang/2.webp', cap: '🏊 25. Stock Rooftop-Infinity-Pool', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/sala_danang/3.webp', cap: '🏖️ Hotel direkt am My Khe Strand', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/sala_danang/4.webp', cap: '🛏️ Familien- & Balkonzimmer', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/sala_danang/5.webp', cap: '🛏️ Kyoto-Suite / Zimmer', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/sala_danang/6.webp', cap: '🌅 Blick & Pool-Deck', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/sala_danang/7.webp', cap: '✨ Strand-Atmosphäre', w: 800, h: 600 }
     ],
     address: 'Direkt am My Khe Beach (1 Min. zum Sandstrand!)',
     highlight: 'Muttis Strand-Wunsch: Hochhaus am Meer, 25. Stock Rooftop-Pool & Frühstück inkl.',
@@ -76,11 +79,13 @@ const FAM_HOTELS = {
     parentsEur: 95,
     jurekEur: 0,
     photos: [
-      { src: 'assets/hotels/gallery/sheraton_danang/2.jpg', cap: '🛏️ Deluxe-Zimmer mit Balkon' },
-      { src: 'assets/hotels/sheraton.jpg', cap: '🏊 36. Stock Rooftop-Infinity-Pool' },
-      { src: 'assets/hotels/gallery/sheraton_danang/3.jpg', cap: '🛏️ Zimmer-Ansicht & Ausblick' },
-      { src: 'assets/hotels/gallery/sheraton_danang/4.jpg', cap: '🛏️ Superior-Zimmer' },
-      { src: 'assets/hotels/gallery/sheraton_danang/1.jpg', cap: '🏖️ Hochhaus direkt an der Strandpromenade' }
+      { src: 'assets/hotels/gallery/sheraton_danang/1.webp', cap: '🛏️ Deluxe-Zimmer mit Balkon', w: 800, h: 533 },
+      { src: 'assets/hotels/gallery/sheraton_danang/2.webp', cap: '🏊 36. Stock Rooftop-Infinity-Pool', w: 820, h: 328 },
+      { src: 'assets/hotels/gallery/sheraton_danang/3.webp', cap: '🛏️ Deluxe-Zimmer Ausblick', w: 800, h: 533 },
+      { src: 'assets/hotels/gallery/sheraton_danang/4.webp', cap: '🛁 Zimmer & Bad-Detail', w: 800, h: 534 },
+      { src: 'assets/hotels/gallery/sheraton_danang/5.webp', cap: '🛏️ Superior-Zimmer', w: 800, h: 533 },
+      { src: 'assets/hotels/gallery/sheraton_danang/6.webp', cap: '🛏️ Superior-Zimmer Ansicht 2', w: 800, h: 533 },
+      { src: 'assets/hotels/gallery/sheraton_danang/7.webp', cap: '🏖️ 36-Etagen-Strandhotel Panorama', w: 820, h: 546 }
     ],
     address: 'Vo Nguyen Giap Strandpromenade, My Khe Beach',
     highlight: 'Eines der höchsten Strandhotels in Da Nang (36. Stock Pool) – 5★-Luxus direkt am Meer',
@@ -96,7 +101,7 @@ const FAM_HOTELS = {
     parentsEur: 732,
     jurekEur: 0,
     photos: [
-      { src: 'assets/hotels/melia.jpg', cap: '🏨 36-Etagen-Hochhaus am Han River (41-m²-Zimmer & Indoor-Pool)' }
+      { src: 'assets/hotels/gallery/melia_danang/1.webp', cap: '🏨 36-Etagen-Hochhaus & Indoor-Pool', w: 820, h: 545 }
     ],
     address: 'Han River · weiter Blick über Da Nang & Drachenbrücke',
     highlight: 'Große 41-m²-Zimmer mit Balkon und überdachter Innenpool für kühle Januartage',
@@ -114,7 +119,7 @@ const FAM_HOTELS = {
     photos: [],
     icon: '🐬',
     address: 'Strandviertel Da Nang (wenige Minuten zum Meer)',
-    highlight: 'Riesiges 40-m²-Zimmer, Frühstück & Sauna inkl. – sehr günstig im kühleren Januar (Zimmerfotos unten auf Booking.com)',
+    highlight: 'Riesiges 40-m²-Zimmer, Frühstück & Sauna inkl. – sehr günstig im kühleren Januar (Fotos über Booking.com)',
     bookingUrl: 'https://www.booking.com/hotel/vn/dolphin-and-apartment.de.html'
   },
 
@@ -124,15 +129,18 @@ const FAM_HOTELS = {
     name: 'Village Hotel Bugis',
     stars: '4★',
     tag: '⭐ Große 32-m²-Zimmer · Pool & MRT',
-    roomNote: '2 getrennte 32-m²-Zimmer mit großem Fenster (bequem Platz für Koffer!)',
+    roomNote: '2 getrennte 32-m²-Zimmer mit großem Fenster (viel Platz für Koffer!)',
     verifiedNights: 5,
     parentsEur: 745,
     jurekEur: 745,
     photos: [
-      { src: 'assets/hotels/gallery/village_bugis/2.jpg', cap: '🛏️ Großes 32-m²-Deluxe-Zimmer mit Fenster' },
-      { src: 'assets/hotels/gallery/village_bugis/1.jpg', cap: '🏨 Hotel & Lage im Viertel Bugis' },
-      { src: 'assets/hotels/gallery/village_bugis/3.jpg', cap: '🛏️ Zimmer-Ansicht & Sitzbereich' },
-      { src: 'assets/hotels/gallery/village_bugis/4.jpg', cap: '🛁 Helles Bad & Raumgefühl' }
+      { src: 'assets/hotels/gallery/village_bugis/1.webp', cap: '🛏️ Großes 32-m²-Deluxe-Zimmer', w: 820, h: 331 },
+      { src: 'assets/hotels/gallery/village_bugis/2.webp', cap: '🏨 Hotel & Lage Bugis', w: 820, h: 482 },
+      { src: 'assets/hotels/gallery/village_bugis/3.webp', cap: '🛏️ Zimmer mit Sitzbereich & Fenster', w: 820, h: 331 },
+      { src: 'assets/hotels/gallery/village_bugis/4.webp', cap: '🛁 Bad & Raumgefühl', w: 820, h: 331 },
+      { src: 'assets/hotels/gallery/village_bugis/5.webp', cap: '🏊 Pool & Hotel-Bereich', w: 820, h: 482 },
+      { src: 'assets/hotels/gallery/village_bugis/6.webp', cap: '🛏️ Familienzimmer-Ansicht', w: 820, h: 331 },
+      { src: 'assets/hotels/gallery/village_bugis/7.webp', cap: '✨ Umgebung & Lobby', w: 820, h: 482 }
     ],
     address: 'Bugis / Kampong Glam · 5 Min. zur U-Bahn (MRT)',
     highlight: 'Riesige 32-m²-Zimmer (in Singapur sehr selten!), Außenpool und tolle zentrale Lage',
@@ -148,10 +156,10 @@ const FAM_HOTELS = {
     parentsEur: 875,
     jurekEur: 875,
     photos: [
-      { src: 'assets/hotels/gallery/mercure_bugis/1.jpg', cap: '🛏️ Modernes Queen-Zimmer' },
-      { src: 'assets/hotels/mercure_bugis.jpg', cap: '🏊 Infinity-Pool im 7. Stock' },
-      { src: 'assets/hotels/gallery/mercure_bugis/2.jpg', cap: '🛏️ Signature Loft-Zimmer' },
-      { src: 'assets/hotels/gallery/mercure_bugis/3.jpg', cap: '🛏️ Executive Loft-Ansicht' }
+      { src: 'assets/hotels/gallery/mercure_bugis/1.webp', cap: '🛏️ Modernes Queen-Zimmer', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/mercure_bugis/2.webp', cap: '🏊 Infinity-Pool (7. Stock)', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/mercure_bugis/3.webp', cap: '🛏️ Signature Loft-Zimmer', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/mercure_bugis/4.webp', cap: '🛏️ Executive Loft-Zimmer', w: 820, h: 547 }
     ],
     address: '122 Middle Road, Bugis · 5 Min. zur MRT',
     highlight: 'Beliebtes 4★-Hotel mit schönem Infinity-Pool im 7. Stock und vielen Restaurants vor der Tür',
@@ -167,7 +175,7 @@ const FAM_HOTELS = {
     parentsEur: 895,
     jurekEur: 895,
     photos: [
-      { src: 'assets/hotels/jen_orchard.jpg', cap: '🏊 47m-Dachpool über Singapur (19. Stock)' }
+      { src: 'assets/hotels/gallery/jen_orchard/1.webp', cap: '🏊 47m-Dachpool (19. Stock) & MRT-Lift', w: 820, h: 546 }
     ],
     address: 'Orchard Road · direkter Lift zur Somerset MRT',
     highlight: 'Spektakulärer 47m-Dachpool über Singapur und komplett regengeschützter Zugang zur U-Bahn',
@@ -183,7 +191,7 @@ const FAM_HOTELS = {
     parentsEur: 650,
     jurekEur: 650,
     photos: [
-      { src: 'assets/hotels/ibis_albert.jpg', cap: '🏨 ibis Styles Albert (Außenpool & zentrale Lage)' }
+      { src: 'assets/hotels/gallery/ibis_albert/1.webp', cap: '🏨 ibis Styles Albert (Außenpool & MRT)', w: 820, h: 563 }
     ],
     address: 'Albert Street, Bugis/Rochor · 2 Min. zur Rochor MRT',
     highlight: 'Günstige, saubere Option mit Außenpool im 4. Stock und nur 2 Min. zur U-Bahn',
@@ -201,10 +209,13 @@ const FAM_HOTELS = {
     parentsEur: 401,
     jurekEur: 401,
     photos: [
-      { src: 'assets/hotels/gallery/rizqun_brunei/2.jpg', cap: '🛏️ Großzügiges Zimmer & Sitzbereich' },
-      { src: 'assets/hotels/gallery/rizqun_brunei/1.jpg', cap: '🏨 Hotel & direkte Mall-Anbindung' },
-      { src: 'assets/hotels/gallery/rizqun_brunei/3.jpg', cap: '🛏️ Helles Deluxe-Zimmer' },
-      { src: 'assets/hotels/gallery/rizqun_brunei/4.jpg', cap: '✨ Suite- & Wohnbereich' }
+      { src: 'assets/hotels/gallery/rizqun_brunei/1.webp', cap: '🛏️ Großzügiges Zimmer & Sitzbereich', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/rizqun_brunei/2.webp', cap: '🏨 Hotel & Mall-Anbindung', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/rizqun_brunei/3.webp', cap: '🛏️ Deluxe-Zimmer Ansicht 2', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/rizqun_brunei/4.webp', cap: '🛋️ Suite & Wohnbereich', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/rizqun_brunei/5.webp', cap: '🛏️ Zimmer-Detail', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/rizqun_brunei/6.webp', cap: '✨ Lobby & Restaurant', w: 820, h: 1229 },
+      { src: 'assets/hotels/gallery/rizqun_brunei/7.webp', cap: '🏊 Außenbereich', w: 820, h: 1229 }
     ],
     address: 'Gadong · direkt verbunden mit The Mall & nah am Nachtmarkt',
     highlight: 'Große Zimmer, schöner Außenpool und trockenen Fußes zu Cafés & Restaurants',
@@ -220,7 +231,7 @@ const FAM_HOTELS = {
     parentsEur: 365,
     jurekEur: 365,
     photos: [
-      { src: 'assets/hotels/radisson_brunei.jpg', cap: '🏊 Garten-Pool & Zentrum Bandar Seri Begawan' }
+      { src: 'assets/hotels/gallery/radisson_brunei/1.webp', cap: '🏊 Garten-Pool & Zentrum (5 Min. Moschee)', w: 820, h: 563 }
     ],
     address: 'Zentrum Bandar Seri Begawan · 5 Min. zur Goldenen Moschee',
     highlight: 'Sehr gepflegtes Haus mit schönem Garten-Pool, gutem Frühstück & bester Lage',
@@ -236,10 +247,13 @@ const FAM_HOTELS = {
     parentsEur: 783,
     jurekEur: 783,
     photos: [
-      { src: 'assets/hotels/gallery/empire_brunei/1.jpg', cap: '🏰 Palast-Anlage & Pool-Landschaft' },
-      { src: 'assets/hotels/gallery/empire_brunei/2.jpg', cap: '🛏️ 60-m²-Meerblick-Zimmer' },
-      { src: 'assets/hotels/gallery/empire_brunei/3.jpg', cap: '🛏️ Deluxe-Zimmer mit Balkon' },
-      { src: 'assets/hotels/gallery/empire_brunei/4.jpg', cap: '🌅 Eigener Sonnenuntergangs-Strand' }
+      { src: 'assets/hotels/gallery/empire_brunei/1.webp', cap: '🏰 Palast-Anlage & Pools', w: 820, h: 427 },
+      { src: 'assets/hotels/gallery/empire_brunei/2.webp', cap: '🛏️ 60-m²-Meerblick-Zimmer', w: 700, h: 450 },
+      { src: 'assets/hotels/gallery/empire_brunei/3.webp', cap: '🛏️ Deluxe-Zimmer mit Balkon', w: 700, h: 450 },
+      { src: 'assets/hotels/gallery/empire_brunei/4.webp', cap: '🛏️ Superior-Zimmer', w: 700, h: 450 },
+      { src: 'assets/hotels/gallery/empire_brunei/5.webp', cap: '🛋️ Executive-Suite', w: 700, h: 450 },
+      { src: 'assets/hotels/gallery/empire_brunei/6.webp', cap: '🌅 Strand & Sonnenuntergang', w: 820, h: 427 },
+      { src: 'assets/hotels/gallery/empire_brunei/7.webp', cap: '🏊 Pool-Landschaft', w: 820, h: 427 }
     ],
     address: 'Küste bei Bandar Seri Begawan (ca. 20 Min. ins Zentrum)',
     highlight: 'Ehemaliges Sultans-Gästehaus mit Marmor-Lobby, 4 Pools & eigenem Strand',
@@ -257,10 +271,12 @@ const FAM_HOTELS = {
     parentsEur: 365,
     jurekEur: 365,
     photos: [
-      { src: 'assets/hotels/gallery/royale_penang/2.jpg', cap: '🛏️ Helles Heritage-Deluxe-Zimmer' },
-      { src: 'assets/hotels/gallery/royale_penang/1.jpg', cap: '🏨 Historisches Hotel am Hafen' },
-      { src: 'assets/hotels/gallery/royale_penang/3.jpg', cap: '🛏️ Geräumige Suite' },
-      { src: 'assets/hotels/gallery/royale_penang/4.jpg', cap: '☕ Heritage Lounge' }
+      { src: 'assets/hotels/gallery/royale_penang/1.webp', cap: '🛏️ Heritage Deluxe-Zimmer', w: 820, h: 1025 },
+      { src: 'assets/hotels/gallery/royale_penang/2.webp', cap: '🏨 Historisches Hotel am Hafen', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/royale_penang/3.webp', cap: '🛏️ Familien-Suite', w: 820, h: 1025 },
+      { src: 'assets/hotels/gallery/royale_penang/4.webp', cap: '🛏️ Corner-Suite', w: 820, h: 1025 },
+      { src: 'assets/hotels/gallery/royale_penang/5.webp', cap: '🛏️ Boustead-Suite', w: 820, h: 543 },
+      { src: 'assets/hotels/gallery/royale_penang/6.webp', cap: '☕ Heritage Lounge', w: 820, h: 546 }
     ],
     address: 'Weld Quay, George Town · direkt am Hafen & den Clan Jetties',
     highlight: 'Wunderschönes historisches Gebäude mit Pool – Altstadt & berühmtes Essen direkt vor der Tür',
@@ -276,8 +292,10 @@ const FAM_HOTELS = {
     parentsEur: 555,
     jurekEur: 555,
     photos: [
-      { src: 'assets/hotels/gallery/g_kelawai/3.jpg', cap: '🏨 Modernes 5★-Hochhaus am Gurney Drive' },
-      { src: 'assets/hotels/gallery/g_kelawai/2.jpg', cap: '✨ Schicke Designer-Lobby' }
+      { src: 'assets/hotels/gallery/g_kelawai/1.webp', cap: '🏨 5★-Hochhaus am Gurney Drive', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/g_kelawai/2.webp', cap: '✨ Designer-Lobby', w: 820, h: 733 },
+      { src: 'assets/hotels/gallery/g_kelawai/3.webp', cap: '🛋️ Executive Lounge', w: 820, h: 529 },
+      { src: 'assets/hotels/gallery/g_kelawai/4.webp', cap: '🍸 Bar & Abend-Atmosphäre', w: 820, h: 532 }
     ],
     address: 'Gurney Drive, Penang · zwischen 2 großen Malls',
     highlight: 'Modernes 5★-Hotel mit tollem Infinity-Pool im 24. Stock und viel Ruhe',
@@ -295,10 +313,13 @@ const FAM_HOTELS = {
     verifiedNights: 9,
     totalEur: 921,
     photos: [
-      { src: 'assets/hotels/gallery/oasia_kl/2.jpg', cap: '🛏️ Schlafzimmer 1 (2-Bed Junior Suite, 78 m²)' },
-      { src: 'assets/hotels/gallery/oasia_kl/1.jpg', cap: '🏊 Rooftop-Pool mit Blick auf den KL Tower' },
-      { src: 'assets/hotels/gallery/oasia_kl/3.jpg', cap: '🛋️ Wohnzimmer & 2. Schlafzimmer' },
-      { src: 'assets/hotels/gallery/oasia_kl/4.jpg', cap: '🛁 2 eigene Bäder & Waschmaschine/Trockner' }
+      { src: 'assets/hotels/gallery/oasia_kl/1.webp', cap: '🛏️ Schlafzimmer 1 (78-m²-Suite)', w: 820, h: 341 },
+      { src: 'assets/hotels/gallery/oasia_kl/2.webp', cap: '🏊 Dachpool mit KL-Tower-Blick', w: 820, h: 571 },
+      { src: 'assets/hotels/gallery/oasia_kl/3.webp', cap: '🛏️ 2. Schlafzimmer & Wohnbereich', w: 820, h: 341 },
+      { src: 'assets/hotels/gallery/oasia_kl/4.webp', cap: '🛁 2 eigene Bäder & Waschmaschine', w: 820, h: 341 },
+      { src: 'assets/hotels/gallery/oasia_kl/5.webp', cap: '🌃 Dachpool bei Nacht', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/oasia_kl/6.webp', cap: '🛋️ Residents Lounge', w: 820, h: 571 },
+      { src: 'assets/hotels/gallery/oasia_kl/7.webp', cap: '🛏️ Premier Suite Ansicht', w: 820, h: 341 }
     ],
     address: 'Zentrum KLCC · ruhige grüne Lage nahe KL Tower & Petronas Towers',
     highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine/Trockner & Dachpool!',
@@ -314,10 +335,11 @@ const FAM_HOTELS = {
     parentsEur: 441,
     jurekEur: 440,
     photos: [
-      { src: 'assets/hotels/gallery/ibis_klcc/2.jpg', cap: '🛏️ Modernes Deluxe-Zimmer' },
-      { src: 'assets/hotels/gallery/ibis_klcc/1.jpg', cap: '🏊 Rooftop-Infinity-Pool über KL' },
-      { src: 'assets/hotels/gallery/ibis_klcc/3.jpg', cap: '🛏️ Getrennte / Verbindungszimmer' },
-      { src: 'assets/hotels/gallery/ibis_klcc/4.jpg', cap: '🏨 Moderne Lobby' }
+      { src: 'assets/hotels/gallery/ibis_klcc/1.webp', cap: '🛏️ Modernes Deluxe-Zimmer', w: 820, h: 615 },
+      { src: 'assets/hotels/gallery/ibis_klcc/2.webp', cap: '🏊 Rooftop-Infinity-Pool', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/ibis_klcc/3.webp', cap: '🛏️ Verbindungszimmer', w: 820, h: 546 },
+      { src: 'assets/hotels/gallery/ibis_klcc/4.webp', cap: '🏨 Außenansicht KLCC', w: 820, h: 1041 },
+      { src: 'assets/hotels/gallery/ibis_klcc/5.webp', cap: '✨ Moderne Lobby', w: 820, h: 615 }
     ],
     address: 'KLCC · ca. 10 Min. zu den Petronas Towers',
     highlight: 'Modernes Hotel mit schönem Infinity-Pool auf dem Dach und gutem Frühstück',
@@ -333,10 +355,12 @@ const FAM_HOTELS = {
     parentsEur: 65,
     jurekEur: 65,
     photos: [
-      { src: 'assets/hotels/sleeping_lion.jpg', cap: '🏊 37. Stock Infinity-Pool über KL' },
-      { src: 'assets/hotels/gallery/sleeping_lion/2.jpg', cap: '🛏️ Modernes Zimmer' },
-      { src: 'assets/hotels/gallery/sleeping_lion/3.jpg', cap: '🛏️ Zimmer-Ansicht' },
-      { src: 'assets/hotels/gallery/sleeping_lion/1.jpg', cap: '🏨 Hotel-Ansicht Bukit Bintang' }
+      { src: 'assets/hotels/gallery/sleeping_lion/1.webp', cap: '🏊 37. Stock Infinity-Pool', w: 736, h: 650 },
+      { src: 'assets/hotels/gallery/sleeping_lion/2.webp', cap: '🛏️ Modernes Zimmer', w: 633, h: 633 },
+      { src: 'assets/hotels/gallery/sleeping_lion/3.webp', cap: '🛏️ Zimmer-Ansicht 2', w: 633, h: 633 },
+      { src: 'assets/hotels/gallery/sleeping_lion/4.webp', cap: '🛏️ Zimmer-Ansicht 3', w: 633, h: 633 },
+      { src: 'assets/hotels/gallery/sleeping_lion/5.webp', cap: '✨ Hotel-Bereich', w: 633, h: 633 },
+      { src: 'assets/hotels/gallery/sleeping_lion/6.webp', cap: '🏨 Bukit Bintang Ansicht', w: 820, h: 364 }
     ],
     address: 'Bukit Bintang · 5 Min. zur berühmten Jalan Alor Streetfood-Straße',
     highlight: 'Spektakulärer Infinity-Pool im 37. Stock, modern & super zentral',
@@ -352,7 +376,7 @@ const FAM_HOTELS = {
     parentsEur: 95,
     jurekEur: 95,
     photos: [
-      { src: 'assets/hotels/capri_kl.jpg', cap: '🏊 41. Stock Salzwasser-Infinity-Pool' }
+      { src: 'assets/hotels/gallery/capri_kl/1.webp', cap: '🏊 41. Stock Salzwasser-Infinity-Pool', w: 820, h: 546 }
     ],
     address: 'Bukit Bintang · mittendrin bei Restaurants & Malls',
     highlight: 'Traumhafter Salzwasser-Infinity-Pool im 41. Stock und großes Frühstücksbuffet',
@@ -368,9 +392,10 @@ const FAM_HOTELS = {
     verifiedNights: 6,
     totalEur: 1220,
     photos: [
-      { src: 'assets/hotels/gallery/pullman_klcc/1.jpg', cap: '🛋️ Großzügiges 5★-Suite-Wohnzimmer' },
-      { src: 'assets/hotels/gallery/pullman_klcc/2.jpg', cap: '🏨 5★-Lobby direkt bei Pavilion KL' },
-      { src: 'assets/hotels/gallery/pullman_klcc/3.jpg', cap: '🍽️ Restaurant & Lounge' }
+      { src: 'assets/hotels/gallery/pullman_klcc/1.webp', cap: '🛋️ 5★-Suite Wohnbereich', w: 820, h: 564 },
+      { src: 'assets/hotels/gallery/pullman_klcc/2.webp', cap: '🏨 5★-Lobby bei Pavilion KL', w: 820, h: 297 },
+      { src: 'assets/hotels/gallery/pullman_klcc/3.webp', cap: '🍽️ Restaurant & Lounge', w: 700, h: 675 },
+      { src: 'assets/hotels/gallery/pullman_klcc/4.webp', cap: '✨ Lounge-Bereich', w: 700, h: 700 }
     ],
     address: 'Direkt gegenüber Pavilion KL (goldenes Dreieck)',
     highlight: 'Sehr großzügige 5★-Hotel-Suite mit großer Pool-Landschaft und Top-Lage',
@@ -388,10 +413,12 @@ const FAM_HOTELS = {
     parentsEur: 380,
     jurekEur: 380,
     photos: [
-      { src: 'assets/hotels/gallery/liberty_saigon/1.jpg', cap: '🛏️ Zimmer mit traumhaftem Saigon-Flussblick!' },
-      { src: 'assets/hotels/gallery/liberty_saigon/2.jpg', cap: '🏊 Hotel & Dachpool im Zentrum' },
-      { src: 'assets/hotels/gallery/liberty_saigon/3.jpg', cap: '🛏️ Helles modernes Zimmer' },
-      { src: 'assets/hotels/gallery/liberty_saigon/4.jpg', cap: '✨ Innenbereich & Restaurant' }
+      { src: 'assets/hotels/gallery/liberty_saigon/1.webp', cap: '🛏️ Zimmer mit Saigon-Flussblick', w: 600, h: 400 },
+      { src: 'assets/hotels/gallery/liberty_saigon/2.webp', cap: '🏊 Hotel & Dachpool im Zentrum', w: 820, h: 547 },
+      { src: 'assets/hotels/gallery/liberty_saigon/3.webp', cap: '🛏️ Helles modernes Zimmer', w: 600, h: 400 },
+      { src: 'assets/hotels/gallery/liberty_saigon/4.webp', cap: '✨ Restaurant & Innenbereich', w: 600, h: 400 },
+      { src: 'assets/hotels/gallery/liberty_saigon/5.webp', cap: '🛏️ Zimmer-Detail', w: 600, h: 400 },
+      { src: 'assets/hotels/gallery/liberty_saigon/6.webp', cap: '🌃 Blick über Saigon', w: 820, h: 478 }
     ],
     address: 'Ton Duc Thang, District 1 · direkt an der Flusspromenade',
     highlight: 'Wunderschöner Abschluss mit Dachpool, Flussblick, tollen Restaurants & entspanntem Mekong-Delta-Ausflug',
@@ -407,10 +434,11 @@ const FAM_HOTELS = {
     parentsEur: 133,
     jurekEur: 133,
     photos: [
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.jpg', cap: '🏊 Großer 50m-Außenpool' },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.jpg', cap: '🛏️ Modernes 28-m²-Zimmer' },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.jpg', cap: '✨ Wohnbereich & Komfort' },
-      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.jpg', cap: '🏨 Hotel-Außenansicht' }
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.webp', cap: '🏊 Großer 50m-Außenpool', w: 820, h: 460 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.webp', cap: '🛏️ Modernes 28-m²-Zimmer', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.webp', cap: '✨ Zimmer & Lifestyle', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.webp', cap: '🛋️ Lobby Lounge', w: 820, h: 461 },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/5.webp', cap: '🏨 Hotel-Außenansicht', w: 820, h: 461 }
     ],
     address: 'Tan Binh · ca. 15–20 Min. ins Zentrum, 5 Min. zum Flughafen',
     highlight: 'Riesiger 50m-Pool zum Erholen, große Zimmer und kurzer Weg zum Heimflug',
@@ -426,7 +454,7 @@ const FAM_HOTELS = {
     parentsEur: 68,
     jurekEur: 67,
     photos: [
-      { src: 'assets/hotels/ibis_saigon.jpg', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)' }
+      { src: 'assets/hotels/gallery/ibis_saigon/1.webp', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)', w: 820, h: 615 }
     ],
     address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
     highlight: 'Einfache, saubere Lösung mit Rooftop-Pool und null Stress am Abflugmorgen',
@@ -435,7 +463,7 @@ const FAM_HOTELS = {
 };
 
 const STAGE_HOTEL_OPTIONS = {
-  sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
+  sgn_start: ['holiday_inn_sgn', 'ibis_saigon'],
   danang: ['sala_danang', 'sheraton_danang', 'melia_danang', 'dolphin_danang'],
   singapur: ['village_bugis', 'mercure_bugis', 'jen_orchard', 'ibis_albert'],
   brunei: ['rizqun_brunei', 'radisson_brunei', 'empire_brunei'],
@@ -448,25 +476,25 @@ const FAM_MODES = {
   brunei: {
     id: 'brunei',
     title: '🕌 Option A: Mit Brunei',
-    datesLine: '31.01.–03.02. Brunei (3N) · 03.–11.02. Kuala Lumpur (8N)',
-    desc: 'Goldene Moscheen, ein riesiges Dorf auf Stelzen, Bootstour zu den Nasenaffen. Sehr ruhig, nach zwei Tagen hat man das meiste gesehen. Alkohol gibt es dort nicht zu kaufen.',
-    ramadanNote: '🗓️ <strong>Gut zu wissen (Timing):</strong> In Brunei beginnt um den 8. Februar der Ramadan, dann ist tagsüber vieles geschlossen. Deshalb fahren wir schon am <strong>31. Januar</strong> hin – da ist alles ganz normal offen.',
+    datesLine: '31.01.–03.02. Brunei (3N) · 03.–11.02. KL (8N)',
+    desc: 'Goldene Moscheen, Wasserdorf & Nasenaffen-Bootstour. Sehr ruhig, kein Alkohol im Verkauf.',
+    ramadanNote: '🗓️ In Brunei startet um den 8. Februar der Ramadan – deshalb fahren wir schon am <strong>31. Januar</strong> hin, da ist alles ganz normal offen.',
     transportParents: 888,
     transportJurek: 553
   },
   penang: {
     id: 'penang',
     title: '🏮 Option B: Mit Penang',
-    datesLine: '31.01.–05.02. Penang (5N) · 05.–11.02. Kuala Lumpur (6N)',
-    desc: 'Bunte Altstadt, Tempel, Bergbahn und berühmtes Essen. Lebendiger, fünf Nächte an einem Ort. Gebadet wird im Pool. Für euch beide rund 400 € günstiger.',
-    ramadanNote: '🗓️ <strong>Gut zu wissen (Timing):</strong> Penang liegt genau vor dem chinesischen Neujahrsfest – alle bunten Garküchen, Märkte und Tempel haben entspannt offen, und wir genießen danach das Neujahrsfest in Kuala Lumpur!',
+    datesLine: '31.01.–05.02. Penang (5N) · 05.–11.02. KL (6N)',
+    desc: 'Bunte Altstadt, Tempel, Bergbahn & berühmtes Essen. 5 Nächte an einem Ort, gebadet wird im Pool.',
+    ramadanNote: '🗓️ Penang liegt genau vor dem chinesischen Neujahrsfest – alle Garküchen, Märkte und Tempel haben entspannt offen.',
     transportParents: 638,
     transportJurek: 428
   }
 };
 
 const FAM_DEFAULT_HOTELS = {
-  sgn_start: 'ibis_saigon',
+  sgn_start: 'holiday_inn_sgn',
   danang: 'sala_danang',
   singapur: 'village_bugis',
   brunei: 'rizqun_brunei',
@@ -474,6 +502,20 @@ const FAM_DEFAULT_HOTELS = {
   kl: 'oasia_kl',
   sgn_end: 'liberty_saigon'
 };
+
+const preloadedSrcs = new Set();
+function preloadPhotos(photos, fromIdx, count) {
+  if (!Array.isArray(photos)) return;
+  for (let i = 0; i < count; i++) {
+    const p = photos[fromIdx + i];
+    if (p && p.src && !preloadedSrcs.has(p.src)) {
+      preloadedSrcs.add(p.src);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = p.src;
+    }
+  }
+}
 
 function isPlainObject(v) {
   return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
@@ -535,17 +577,15 @@ function getStops(mode) {
       id: 'sgn_start',
       num: 1,
       city: 'Saigon (Ankommen)',
-      shortDesc: 'Nach dem langen Flug direkt duschen, gut schlafen & entspannt starten.',
       dates: 'So 17.01. – Mo 18.01.',
       ci: '2027-01-17',
       co: '2027-01-18',
       nights: 1,
       colorKey: 'saigon',
-      badge: '🛬 Ankunft in Vietnam',
+      badge: '🛬 Ankunft',
       hotelKey: 'sgn_start',
-      isTwoRooms: false,
       ideas: [
-        'Direkt nach der Landung 5 Minuten ins Hotel – kein Weiterflug-Stress am selben Tag',
+        'Direkt nach der Landung 5–10 Minuten ins Hotel – kein Weiterflug-Stress am selben Tag',
         'Gemütliche erste Pho-Suppe oder einfach früh schlafen gegen den Jetlag'
       ]
     },
@@ -553,7 +593,6 @@ function getStops(mode) {
       id: 'danang',
       num: 2,
       city: 'Da Nang & Hoi An (bei Jurek)',
-      shortDesc: '8 entspannte Nächte am Strand bei mir – inkl. Lampion-Altstadt Hoi An.',
       dates: 'Mo 18.01. – Di 26.01.',
       ci: '2027-01-18',
       co: '2027-01-26',
@@ -561,18 +600,16 @@ function getStops(mode) {
       colorKey: 'danang',
       badge: '🏖️ Strand & Zeit mit Jurek',
       hotelKey: 'danang',
-      isTwoRooms: false,
       ideas: [
-        'Bummeln durch die bunte Lampion-Altstadt Hoi An & entspannte Bootsfahrt',
+        'Bunte Lampion-Altstadt Hoi An & entspannte Bootsfahrt',
         'Marmorberge, Lady Buddha & Strandspaziergänge direkt vor dem Hotel',
-        'Ein ganz normaler Alltagstag bei mir: mein Frühstücksladen, Markt & Da Nang erleben'
+        'Ein ganz normaler Alltagstag bei mir: Frühstücksladen, Markt & Da Nang erleben'
       ]
     },
     {
       id: 'singapur',
       num: 3,
       city: 'Singapur (Papis Highlight)',
-      shortDesc: '5 Nächte Zeit für Gardens by the Bay, Marina Bay & berühmte Hawker-Küchen.',
       dates: 'Di 26.01. – So 31.01.',
       ci: '2027-01-26',
       co: '2027-01-31',
@@ -580,11 +617,10 @@ function getStops(mode) {
       colorKey: 'singapur',
       badge: '🦁 4 volle Tage Weltstadt',
       hotelKey: 'singapur',
-      isTwoRooms: true,
       ideas: [
-        'Gardens by the Bay (Cloud Forest & Flower Dome mit Neujahrsblumen) + abends die Lichtershow',
-        'Aussicht über die Marina Bay, Bootsfahrt auf dem Singapore River & Chinatown mit Lampions',
-        'Botanischer Orchideengarten & gemütlich durch die Hawker Center probieren'
+        'Gardens by the Bay (Cloud Forest & Flower Dome mit Neujahrsblumen) + Lichtershow',
+        'Aussicht über Marina Bay, Bootsfahrt auf dem River & Chinatown mit Lampions',
+        'Orchideengarten & entspannt durch die berühmten Hawker Center probieren'
       ]
     },
     isPenang
@@ -592,19 +628,16 @@ function getStops(mode) {
           id: 'middle',
           num: 4,
           city: 'Penang / George Town',
-          shortDesc: '5 Nächte bunte UNESCO-Altstadt, Bergbahn, Tempel & legendäres Essen.',
           dates: 'So 31.01. – Fr 05.02.',
           ci: '2027-01-31',
           co: '2027-02-05',
           nights: 5,
           colorKey: 'kl',
           badge: '🏮 Eure Wahl · 5 Nächte',
-          isSwitchStop: true,
           hotelKey: 'penang',
-          isTwoRooms: true,
           ideas: [
-            'Spaziergang durch die historische Altstadt George Town, Street Art & Pfahlbauten (Clan Jetties)',
-            'Mit der Standseilbahn hoch auf den Penang Hill & Besuch des großen Kek-Lok-Si-Tempels',
+            'Historische Altstadt George Town, Street Art & Clan Jetties',
+            'Standseilbahn hoch auf den Penang Hill & großer Kek-Lok-Si-Tempel',
             'Nachmittags entspannt am Hotel-Pool (das Meer dort ist nicht zum Baden geeignet)'
           ]
         }
@@ -612,29 +645,23 @@ function getStops(mode) {
           id: 'middle',
           num: 4,
           city: 'Brunei (Bandar Seri Begawan)',
-          shortDesc: '3 ruhige Nächte mit goldenen Moscheen, Wasserdorf & Nasenaffen-Bootstour.',
           dates: 'So 31.01. – Mi 03.02.',
           ci: '2027-01-31',
           co: '2027-02-03',
           nights: 3,
           colorKey: 'brunei',
           badge: '🕌 Eure Wahl · 3 Nächte',
-          isSwitchStop: true,
           hotelKey: 'brunei',
-          isTwoRooms: true,
           ideas: [
-            'Die beiden berühmten goldenen Moscheen & das klimatisierte Royal Regalia Museum',
-            'Bootstour durch das riesige Pfahlbau-Wasserdorf Kampong Ayer & Mangroven-Fahrt zu den Nasenaffen',
-            'Gemütlicher Abend auf dem Gadong-Nachtmarkt & entspannter Vormittag am Hotel-Pool'
+            'Beide goldenen Moscheen & das klimatisierte Royal Regalia Museum',
+            'Bootstour durch das Wasserdorf Kampong Ayer & Mangroven zu den Nasenaffen',
+            'Gadong-Nachtmarkt abends & entspannter Vormittag am Pool'
           ]
         },
     {
       id: 'kl',
       num: 5,
       city: 'Kuala Lumpur (inkl. Chinesisch Neujahr)',
-      shortDesc: isPenang
-        ? '6 Nächte in unserer großen 2-Schlafzimmer-Suite – mit Neujahrs-Lampions & Pool.'
-        : '8 entspannte Nächte in unserer großen 2-Schlafzimmer-Suite – mit Neujahrs-Lampions & Pool.',
       dates: isPenang ? 'Fr 05.02. – Do 11.02.' : 'Mi 03.02. – Do 11.02.',
       ci: isPenang ? '2027-02-05' : '2027-02-03',
       co: '2027-02-11',
@@ -642,30 +669,27 @@ function getStops(mode) {
       colorKey: 'kl',
       badge: isPenang ? '🏙️ 6N · Neujahr (06.02.)' : '🏙️ 8N · Neujahr (06.02.)',
       hotelKey: 'kl',
-      isTwoRooms: true,
       ideas: [
-        'Petronas Twin Towers, KL Tower & am 6./7. Februar Löwentänze & Lampions zum Chinesischen Neujahr',
-        'Batu Caves, Thean-Hou-Tempel & ein gemütlicher Tagesausflug ins historische Malakka',
-        'Viel Raum zum Durchatmen: Wäsche waschen in der Suite, Dachpool & jeder macht auch mal sein Ding'
+        'Petronas Twin Towers, KL Tower & Löwentänze zum Chinesischen Neujahr (06./07.02.)',
+        'Batu Caves, Thean-Hou-Tempel & Tagesausflug ins historische Malakka',
+        'Wäsche waschen in der Suite, Dachpool & viel Luft zum Durchatmen'
       ]
     },
     {
       id: 'sgn_end',
       num: 6,
       city: 'Saigon & Mekong-Delta (Ausklang)',
-      shortDesc: '4 entspannte Abschlussnächte im Warmen mit Pool, Mekong-Bootstour & Abschiedsessen.',
       dates: 'Do 11.02. – Mo 15.02.',
       ci: '2027-02-11',
       co: '2027-02-15',
       nights: 4,
       colorKey: 'saigon',
-      badge: '🌴 4N entspannter Abschluss',
+      badge: '🌴 4N Abschluss',
       hotelKey: 'sgn_end',
-      isTwoRooms: true,
       ideas: [
-        'Gemütlicher Tagesausflug ins grüne Mekong-Delta mit Bootstour & tropischen Früchten',
-        'Schöne Cafés, Massage, Dachpool & ganz ohne Hektik Souvenirs holen',
-        'Ein letztes großes Familien-Abschiedsessen vor dem entspannten Heimflug am 15. Februar'
+        'Gemütlicher Tagesausflug ins grüne Mekong-Delta mit Bootstour & Früchten',
+        'Cafés, Massage, Dachpool & ganz ohne Hektik Souvenirs holen',
+        'Schönes Familien-Abschiedsessen vor dem Heimflug am 15. Februar'
       ]
     }
   ];
@@ -700,8 +724,6 @@ function computeTotalsFor(mode, hotelsMap) {
 
   const parentsPre = hotelsParents + m.transportParents;
   const jurekPre = hotelsJurek + m.transportJurek;
-  const totalPre = parentsPre + jurekPre;
-
   return {
     mode: m,
     nightsTotal,
@@ -710,24 +732,8 @@ function computeTotalsFor(mode, hotelsMap) {
     parentsPre,
     parentsWithPocket: parentsPre + PARENTS_POCKET_EUR,
     jurekPre,
-    totalPre
+    totalPre: parentsPre + jurekPre
   };
-}
-
-function renderOverview() {
-  const host = document.getElementById('fam-overview-grid');
-  if (!host) return;
-  const stops = getStops(famState.mode);
-  host.innerHTML = stops.map((st) => `
-    <a href="#stop-${st.id}" class="fam-overview-card ${st.isSwitchStop ? 'is-switch-stop' : ''}">
-      <div class="fam-ov-top">
-        <span>Station ${st.num} · ${st.dates}</span>
-        <span>${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}</span>
-      </div>
-      <div class="fam-ov-title">${st.city}</div>
-      <div class="fam-ov-desc">${st.shortDesc}</div>
-    </a>
-  `).join('');
 }
 
 function renderSwitch() {
@@ -740,14 +746,11 @@ function renderSwitch() {
   const diffParents = brTotals.parentsPre - peTotals.parentsPre;
 
   const cards = [
-    {
-      m: FAM_MODES.brunei,
-      pricePill: `Eltern ca. ${formatEur(brTotals.parentsPre)}`
-    },
+    { m: FAM_MODES.brunei, pricePill: `Eltern ca. ${formatEur(brTotals.parentsPre)}` },
     {
       m: FAM_MODES.penang,
       pricePill: diffParents > 0
-        ? `Eltern ca. ${formatEur(peTotals.parentsPre)} (ca. ${formatEur(diffParents)} günstiger)`
+        ? `Eltern ca. ${formatEur(peTotals.parentsPre)} (−${formatEur(diffParents)})`
         : `Eltern ca. ${formatEur(peTotals.parentsPre)}`
     }
   ];
@@ -764,8 +767,7 @@ function renderSwitch() {
   `).join('');
 
   if (noteEl) {
-    const activeMode = FAM_MODES[famState.mode] || FAM_MODES.brunei;
-    noteEl.innerHTML = activeMode.ramadanNote;
+    noteEl.innerHTML = (FAM_MODES[famState.mode] || FAM_MODES.brunei).ramadanNote;
   }
 }
 
@@ -789,13 +791,16 @@ function renderGalleryHtml(h, st) {
   const galId = `gal_${st.id}_${h.id}`;
   return `
     <div class="fam-gallery-shell" data-gal-shell="${galId}" data-hotel-id="${h.id}">
-      <div class="fam-gallery-track" data-gal-track="${galId}">
-        ${photos.map((p, idx) => `
-          <div class="fam-gallery-slide" data-lb-hotel="${h.id}" data-lb-idx="${idx}">
-            <img src="${p.src}" alt="${h.name} – ${p.cap}" loading="${st.num <= 2 && idx === 0 ? 'eager' : 'lazy'}" decoding="async" />
-            <span class="fam-slide-caption">${p.cap}</span>
-          </div>
-        `).join('')}
+      <div class="fam-gallery-track" data-gal-track="${galId}" data-gal-hotel="${h.id}">
+        ${photos.map((p, idx) => {
+          const isTopPriority = st.num <= 2 && idx === 0;
+          return `
+            <div class="fam-gallery-slide" data-lb-hotel="${h.id}" data-lb-idx="${idx}">
+              <img src="${p.src}" width="${p.w || 820}" height="${p.h || 540}" alt="${h.name} – ${p.cap}" loading="${isTopPriority ? 'eager' : 'lazy'}" ${isTopPriority ? 'fetchpriority="high"' : ''} decoding="async" />
+              <span class="fam-slide-caption">${p.cap}</span>
+            </div>
+          `;
+        }).join('')}
       </div>
       <span class="hotel-photo-badge">${h.stars} · Station ${st.num}</span>
       <span class="hotel-photo-rating">${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}</span>
@@ -808,15 +813,87 @@ function renderGalleryHtml(h, st) {
     ${multi ? `
       <div class="fam-gal-dots no-print" data-gal-dots="${galId}">
         ${photos.map((_, idx) => `<button type="button" class="fam-gal-dot ${idx === 0 ? 'active' : ''}" data-gal-goto="${idx}" data-gal-target="${galId}" aria-label="Foto ${idx + 1}"></button>`).join('')}
-        <span class="fam-gal-hint">← wischen für mehr Fotos →</span>
+        <span class="fam-gal-hint">${photos.length} Fotos · wischen ↔</span>
       </div>
     ` : ''}
   `;
 }
 
-function attachGalleryScrollSync() {
-  document.querySelectorAll('[data-gal-track]').forEach((track) => {
+function buildStopCardInnerHtml(st, isDrawerOpen) {
+  const opts = STAGE_HOTEL_OPTIONS[st.hotelKey] || [];
+  const selId = famState.hotels[st.hotelKey] || opts[0];
+  const h = FAM_HOTELS[selId] || FAM_HOTELS[opts[0]];
+  const c = getHotelCost(h, st.nights);
+
+  const bookUrl = h.isSuite
+    ? buildBookingUrl(h.bookingUrl, st.ci, st.co, 3, 2)
+    : buildBookingUrl(h.bookingUrl, st.ci, st.co, 2, 1);
+
+  const swapHtml = opts.length > 1 ? `
+    <div class="hotel-swap-wrap" style="margin-top:10px;">
+      <div class="hotel-swap-label">Anderes Hotel &amp; Zimmer ansehen (${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}, Eltern-Preis):</div>
+      <div class="hotel-swap-pills">
+        ${opts.map((optId) => {
+          const o = FAM_HOTELS[optId];
+          const oc = getHotelCost(o, st.nights);
+          const shortName = o.name.split(' (')[0];
+          const pCount = o.photos ? o.photos.length : 0;
+          return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-stop="${st.id}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${shortName} <small>(${formatEur(oc.parents)}${pCount > 1 ? ` · ${pCount} Fotos` : ''})</small></button>`;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  const costLabel = c.jurek > 0
+    ? `Eltern ca. ${formatEur(c.parents)} <small>(alle 3: ${formatEur(c.total)})</small>`
+    : `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: 0 €)</small>`;
+
+  const drId = `fam_ideas_${st.id}`;
+  return `
+    ${renderGalleryHtml(h, st)}
+    <div class="stop-card-body">
+      <div class="stop-header-row">
+        <span class="priority-badge badge-teal">${st.badge}</span>
+        <span class="zudritt-deal-tag">${h.tag}</span>
+        <span class="nights-badge">${st.dates}</span>
+      </div>
+      <h3>${st.city}</h3>
+
+      <div class="selected-hotel-box">
+        <div class="selected-hotel-top">
+          <strong>🏨 ${h.name}</strong>
+          <span class="selected-hotel-cost">${costLabel}</span>
+        </div>
+        <div class="hotel-address-box">
+          <div><strong>Lage:</strong> ${h.address}</div>
+          <div>${h.highlight}</div>
+        </div>
+        <div class="fam-hotel-sub">
+          <span>🛏️ ${h.roomNote}</span>
+        </div>
+      </div>
+
+      ${swapHtml}
+
+      <div style="margin-top:8px;">
+        <a href="${bookUrl}" target="_blank" rel="noopener" class="fam-booking-subtle">Auf Booking.com ansehen ↗</a>
+      </div>
+
+      <details class="fam-ideas-drawer" data-fam-drawer="${drId}" ${isDrawerOpen ? 'open' : ''}>
+        <summary>✨ Ideen für hier (aufklappen)</summary>
+        <ul>
+          ${st.ideas.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+        <div class="fam-ideas-foot">Nichts davon ist Pflicht – ganz entspannt.</div>
+      </details>
+    </div>
+  `;
+}
+
+function bindTrackScroll(rootEl) {
+  rootEl.querySelectorAll('[data-gal-track]').forEach((track) => {
     const id = track.dataset.galTrack;
+    const h = FAM_HOTELS[track.dataset.galHotel];
     let raf = null;
     track.addEventListener('scroll', () => {
       if (raf) return;
@@ -825,99 +902,54 @@ function attachGalleryScrollSync() {
         const w = track.clientWidth || 1;
         const idx = Math.round(track.scrollLeft / w);
         const total = track.children.length;
-        const counter = document.querySelector(`[data-gal-counter="${id}"]`);
+        const counter = rootEl.querySelector(`[data-gal-counter="${id}"]`);
         if (counter) counter.textContent = `${Math.min(idx + 1, total)} / ${total}`;
-        const dotsWrap = document.querySelector(`[data-gal-dots="${id}"]`);
+        const dotsWrap = rootEl.querySelector(`[data-gal-dots="${id}"]`);
         if (dotsWrap) {
           dotsWrap.querySelectorAll('.fam-gal-dot').forEach((d, di) => {
             d.classList.toggle('active', di === idx);
           });
         }
+        if (h && h.photos) preloadPhotos(h.photos, idx + 1, 2);
       });
     }, { passive: true });
   });
 }
 
-function renderStops() {
+function renderAllStops() {
   const host = document.getElementById('fam-stops-container');
   if (!host) return;
   const openDrawers = new Set();
   host.querySelectorAll('details[data-fam-drawer][open]').forEach((d) => openDrawers.add(d.dataset.famDrawer));
 
   const stops = getStops(famState.mode);
-  host.innerHTML = stops.map((st) => {
-    const opts = STAGE_HOTEL_OPTIONS[st.hotelKey] || [];
-    const selId = famState.hotels[st.hotelKey] || opts[0];
-    const h = FAM_HOTELS[selId] || FAM_HOTELS[opts[0]];
-    const c = getHotelCost(h, st.nights);
+  host.innerHTML = stops.map((st) => `
+    <article id="stop-${st.id}" class="itinerary-stop-card fam-stop-card border-${st.colorKey}">
+      ${buildStopCardInnerHtml(st, openDrawers.has(`fam_ideas_${st.id}`))}
+    </article>
+  `).join('');
 
-    const bookUrl = h.isSuite
-      ? buildBookingUrl(h.bookingUrl, st.ci, st.co, 3, 2)
-      : buildBookingUrl(h.bookingUrl, st.ci, st.co, 2, 1);
+  bindTrackScroll(host);
+  // Preload slide 2 of top 2 cards for instant first swipe
+  stops.slice(0, 2).forEach((st) => {
+    const h = FAM_HOTELS[famState.hotels[st.hotelKey]];
+    if (h && h.photos) preloadPhotos(h.photos, 1, 2);
+  });
+}
 
-    const swapHtml = opts.length > 1 ? `
-      <div class="hotel-swap-wrap" style="margin-top:10px;">
-        <div class="hotel-swap-label">Anderes Hotel &amp; Zimmer ansehen (${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}, Eltern-Preis):</div>
-        <div class="hotel-swap-pills">
-          ${opts.map((optId) => {
-            const o = FAM_HOTELS[optId];
-            const oc = getHotelCost(o, st.nights);
-            const shortName = o.name.split(' (')[0];
-            return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${shortName} <small>(${formatEur(oc.parents)})</small></button>`;
-          }).join('')}
-        </div>
-      </div>
-    ` : '';
-
-    const costLabel = c.jurek > 0
-      ? `Eltern ca. ${formatEur(c.parents)} <small>(alle 3: ${formatEur(c.total)})</small>`
-      : `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: 0 €)</small>`;
-
-    const drId = `fam_ideas_${st.id}`;
-    return `
-      <article id="stop-${st.id}" class="itinerary-stop-card border-${st.colorKey}">
-        ${renderGalleryHtml(h, st)}
-        <div class="stop-card-body">
-          <div class="stop-header-row">
-            <span class="priority-badge badge-teal">${st.badge}</span>
-            <span class="zudritt-deal-tag">${h.tag}</span>
-            <span class="nights-badge">${st.dates}</span>
-          </div>
-          <h3>${st.city}</h3>
-
-          <div class="selected-hotel-box">
-            <div class="selected-hotel-top">
-              <strong>🏨 ${h.name}</strong>
-              <span class="selected-hotel-cost">${costLabel}</span>
-            </div>
-            <div class="hotel-address-box">
-              <div><strong>Lage:</strong> ${h.address}</div>
-              <div>${h.highlight}</div>
-            </div>
-            <div class="fam-hotel-sub">
-              <span>🛏️ ${h.roomNote}</span>
-            </div>
-          </div>
-
-          ${swapHtml}
-
-          <div style="margin-top:8px;">
-            <a href="${bookUrl}" target="_blank" rel="noopener" class="fam-booking-subtle">Booking.com-Seite öffnen (falls du noch mehr Infos willst) ↗</a>
-          </div>
-
-          <details class="fam-ideas-drawer" data-fam-drawer="${drId}" ${openDrawers.has(drId) ? 'open' : ''}>
-            <summary>✨ 2–3 Ideen, was wir hier machen können (aufklappen)</summary>
-            <ul>
-              ${st.ideas.map((item) => `<li>${item}</li>`).join('')}
-            </ul>
-            <div class="fam-ideas-foot">Nichts davon ist Pflicht – wir machen es ganz entspannt nach Lust und Laune.</div>
-          </details>
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  attachGalleryScrollSync();
+function updateSingleStopCard(stopId) {
+  const card = document.getElementById(`stop-${stopId}`);
+  const st = getStops(famState.mode).find((x) => x.id === stopId);
+  if (!card || !st) {
+    renderAllStops();
+    return;
+  }
+  const drawer = card.querySelector('details[data-fam-drawer]');
+  const wasOpen = Boolean(drawer && drawer.open);
+  card.innerHTML = buildStopCardInnerHtml(st, wasOpen);
+  bindTrackScroll(card);
+  const h = FAM_HOTELS[famState.hotels[st.hotelKey]];
+  if (h && h.photos) preloadPhotos(h.photos, 0, 3);
 }
 
 function renderCosts() {
@@ -944,18 +976,17 @@ function buildShareWhatsAppText() {
     return `• ${st.city} (${st.nights}N): ${h ? h.name.split(' (')[0] : ''}`;
   });
   return [
-    'Hallo Jurek! Wir haben uns die Reise-Seite & die Zimmer angeschaut 😊',
-    `Unser Favorit gerade: ${famState.mode === 'penang' ? 'Option B (Mit Penang)' : 'Option A (Mit Brunei)'}`,
+    'Hallo Jurek! Unsere Hotel-Auswahl gerade 😊',
+    `Route: ${famState.mode === 'penang' ? 'Option B (Mit Penang)' : 'Option A (Mit Brunei)'}`,
     '',
     ...lines,
     '',
-    `Richtwert für uns beide vorab: ca. ${formatEur(t.parentsPre)} (alle 3 zusammen ca. ${formatEur(t.totalPre)})`,
-    'Lass uns dazu gerne in Ruhe telefonieren!'
+    `Eltern vorab ca. ${formatEur(t.parentsPre)} (alle 3 ca. ${formatEur(t.totalPre)})`
   ].join('\n');
 }
 
-// Lightbox State
-const lbState = { hotelId: null, idx: 0 };
+// Lightbox State + Touch-Swipe
+const lbState = { hotelId: null, idx: 0, touchX: null };
 
 function renderLightbox() {
   const modal = document.getElementById('fam-lightbox');
@@ -972,6 +1003,7 @@ function renderLightbox() {
   document.getElementById('fam-lb-cap').textContent = p.cap;
   document.getElementById('fam-lb-prev').style.display = total > 1 ? 'inline-flex' : 'none';
   document.getElementById('fam-lb-next').style.display = total > 1 ? 'inline-flex' : 'none';
+  preloadPhotos(h.photos, (idx + 1) % total, 2);
   modal.classList.add('open');
 }
 
@@ -987,19 +1019,17 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
 function renderAllFam() {
-  renderOverview();
   renderSwitch();
-  renderStops();
+  renderAllStops();
   renderCosts();
 }
 
 function setupListeners() {
   document.addEventListener('click', (e) => {
-    // 1. Brunei / Penang Switch
     const modeBtn = e.target.closest('[data-fam-mode]');
     if (modeBtn) {
       const next = modeBtn.dataset.famMode === 'penang' ? 'penang' : 'brunei';
@@ -1007,26 +1037,27 @@ function setupListeners() {
         famState.mode = next;
         saveFamState();
         renderAllFam();
-        showToast(next === 'penang' ? 'Umgeschaltet auf: Mit Penang' : 'Umgeschaltet auf: Mit Brunei');
+        showToast(next === 'penang' ? 'Mit Penang' : 'Mit Brunei');
       }
       return;
     }
 
-    // 2. Hotel Swap
     const swapBtn = e.target.closest('[data-fam-swap-key]');
     if (swapBtn) {
+      const stopId = swapBtn.dataset.famSwapStop;
       const k = swapBtn.dataset.famSwapKey;
       const id = swapBtn.dataset.famSwapId;
       if (STAGE_HOTEL_OPTIONS[k] && STAGE_HOTEL_OPTIONS[k].includes(id)) {
         famState.hotels[k] = id;
         saveFamState();
-        renderAllFam();
-        showToast(`Hotel & Zimmer geladen: ${FAM_HOTELS[id].name.split(' (')[0]}`);
+        updateSingleStopCard(stopId);
+        renderSwitch();
+        renderCosts();
+        showToast(`${FAM_HOTELS[id].name.split(' (')[0]}`);
       }
       return;
     }
 
-    // 3. Gallery Next / Prev buttons
     const navBtn = e.target.closest('[data-gal-step]');
     if (navBtn) {
       const track = document.querySelector(`[data-gal-track="${navBtn.dataset.galTarget}"]`);
@@ -1040,7 +1071,6 @@ function setupListeners() {
       return;
     }
 
-    // 4. Gallery Dots
     const dotBtn = e.target.closest('[data-gal-goto]');
     if (dotBtn) {
       const track = document.querySelector(`[data-gal-track="${dotBtn.dataset.galTarget}"]`);
@@ -1051,16 +1081,15 @@ function setupListeners() {
       return;
     }
 
-    // 5. Lightbox open on slide click
     const slide = e.target.closest('[data-lb-hotel]');
     if (slide) {
       lbState.hotelId = slide.dataset.lbHotel;
       lbState.idx = Number(slide.dataset.lbIdx) || 0;
       renderLightbox();
-      return;
     }
   });
 
+  const lb = document.getElementById('fam-lightbox');
   document.getElementById('fam-lb-close')?.addEventListener('click', closeLightbox);
   document.getElementById('fam-lb-prev')?.addEventListener('click', () => {
     lbState.idx -= 1;
@@ -1070,36 +1099,39 @@ function setupListeners() {
     lbState.idx += 1;
     renderLightbox();
   });
-  document.getElementById('fam-lightbox')?.addEventListener('click', (e) => {
+  lb?.addEventListener('click', (e) => {
     if (e.target.id === 'fam-lightbox') closeLightbox();
   });
+  lb?.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length === 1) lbState.touchX = e.touches[0].clientX;
+  }, { passive: true });
+  lb?.addEventListener('touchend', (e) => {
+    if (lbState.touchX === null || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - lbState.touchX;
+    lbState.touchX = null;
+    if (Math.abs(dx) > 40) {
+      lbState.idx += dx < 0 ? 1 : -1;
+      renderLightbox();
+    }
+  }, { passive: true });
+
   document.addEventListener('keydown', (e) => {
-    const modal = document.getElementById('fam-lightbox');
-    if (!modal || !modal.classList.contains('open')) return;
+    if (!lb || !lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') { lbState.idx -= 1; renderLightbox(); }
     if (e.key === 'ArrowRight') { lbState.idx += 1; renderLightbox(); }
   });
 
-  const waBtn = document.getElementById('wa-share-btn');
-  if (waBtn) {
-    waBtn.addEventListener('click', () => {
-      window.open(`https://wa.me/?text=${encodeURIComponent(buildShareWhatsAppText())}`, '_blank', 'noopener');
-    });
-  }
+  document.getElementById('wa-share-btn')?.addEventListener('click', () => {
+    window.open(`https://wa.me/?text=${encodeURIComponent(buildShareWhatsAppText())}`, '_blank', 'noopener');
+  });
 
-  const prBtn = document.getElementById('print-plan-btn');
-  if (prBtn) prBtn.addEventListener('click', () => window.print());
-
-  const rstBtn = document.getElementById('reset-fam-btn');
-  if (rstBtn) {
-    rstBtn.addEventListener('click', () => {
-      famState = { mode: 'brunei', hotels: { ...FAM_DEFAULT_HOTELS } };
-      saveFamState();
-      renderAllFam();
-      showToast('Auswahl zurückgesetzt');
-    });
-  }
+  document.getElementById('reset-fam-btn')?.addEventListener('click', () => {
+    famState = { mode: 'brunei', hotels: { ...FAM_DEFAULT_HOTELS } };
+    saveFamState();
+    renderAllFam();
+    showToast('Auswahl zurückgesetzt');
+  });
 }
 
 function initTheme() {
