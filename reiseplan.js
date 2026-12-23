@@ -1,10 +1,11 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v26: 184 echte Booking.com Zimmer-, Pool- & Badfotos (8 echte Fotos pro Hotel!),
- * realistisch optimierter Anteil für Jurek (~1.520–1.540 € statt 2.352 €!),
- * Heller Modus Standard & 60fps Einzelkarten-Wechsel ohne Flackern.
+ * v27: 100 % live geprüfte Verfügbarkeiten & Preise (Stand 23.12.2026) —
+ * Diamond Sea Strand (503 € statt 1.102 € Sala), V Hotel Bencoolen / Aqueen / Citadines / Quincy
+ * statt ausverkauftem Village Bugis, Oasia 937 € & AC Marriott 804 € live, Royale Chulan 268 € & Cititel 179 €,
+ * echte Live-Flugpreise & je 8 echte Booking.com-Zimmer-, Pool- & Badfotos pro Hotel!
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v26';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v27';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
 
@@ -39,41 +40,55 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
   },
 
-  // 2. Da Nang (9N · Eltern 1 Zimmer · Jurek wohnt zu Hause = 0 €!)
-  sala_danang: {
-    id: 'sala_danang',
-    name: 'Sala Danang Beach Hotel',
-    stars: '4★+ Strand',
-    tag: '🏖️ 1 Min. Strand · 25. Stock Pool',
-    roomNote: '1 Eltern-Zimmer mit Frühstück · Jurek wohnt nebenan (0 €)',
+  // 2. Da Nang (9N: 18.–27.01. · live geprüft 23.12. · Jurek wohnt zu Hause = 0 €!)
+  diamond_sea: {
+    id: 'diamond_sea',
+    name: 'Diamond Sea Hotel',
+    stars: '4★ Strand · 8,9/10',
+    tag: '🏖️ Live-Sieger Strand · Rooftop-Pool & Fr.',
+    roomNote: '1 Eltern-Zimmer inkl. Frühstück & kostenloser Stornierung · Jurek nebenan (0 €)',
     verifiedNights: 9,
-    parentsEur: 560,
+    parentsEur: 503,
     jurekEur: 0,
-    photos: [{"src": "assets/hotels/gallery/sala_danang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sala_danang/6.webp", "cap": "🌇 Ausblick", "w": 629, "h": 768}, {"src": "assets/hotels/gallery/sala_danang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 540}, {"src": "assets/hotels/gallery/sala_danang/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
-    address: 'Direkt am My Khe Beach (1 Min. zum Sandstrand!)',
-    highlight: 'Muttis Strand-Wunsch: Hochhaus am Meer, 25. Stock Rooftop-Pool & Frühstück inkl.',
-    bookingUrl: 'https://www.booking.com/hotel/vn/sala-danang-beach.de.html'
+    photos: [{"src": "assets/hotels/gallery/diamond_sea/3.webp", "cap": "🛏️ Meerblick-Zimmer mit Balkon", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/5.webp", "cap": "🏊 Rooftop-Pool über dem Meer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/2.webp", "cap": "🌅 Blick auf Meer & Lady Buddha", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/6.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/1.webp", "cap": "🛁 Spa & Whirlpool", "w": 820, "h": 546}],
+    address: 'Direkt am My Khe Strand (1 Min. zum Meer!)',
+    highlight: '941 Bewertungen (8,9/10): direkt am Strand, Rooftop-Pool, Frühstück & kostenlose Stornierung!',
+    bookingUrl: 'https://www.booking.com/hotel/vn/diamond-sea.de.html'
   },
   zen_lotus: {
     id: 'zen_lotus',
     name: 'Zen Lotus Hotel & Apartment',
     stars: '4★ · 8,7/10',
-    tag: '💚 150 m Strand + Sauna · spart 230 €!',
-    roomNote: '1 Eltern-Zimmer inkl. Frühstück · ganz nah an Jureks Wohnung',
+    tag: '💚 150 m Strand + Sauna · spart 174 €!',
+    roomNote: '1 Eltern-Zimmer inkl. Frühstück & Storno · ganz nah bei Jurek',
     verifiedNights: 9,
-    parentsEur: 330,
+    parentsEur: 329,
     jurekEur: 0,
     photos: [{"src": "assets/hotels/gallery/zen_lotus/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/zen_lotus/8.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}],
-    address: 'An Thuong Strandviertel (2 Gehminuten zum Strand!)',
-    highlight: 'Super günstig, nur 150 m zum Strand, Rooftop-Pool + Sauna & Frühstück inkl.',
+    address: 'An Thuong Strandviertel (150 m zum My Khe Beach!)',
+    highlight: 'Live bestätigt 329 € komplett: 2 Min. zum Strand, Rooftop-Pool, Sauna & Frühstück inkl.',
     bookingUrl: 'https://www.booking.com/hotel/vn/zen-lotus-amp-apartment-ngu-hanh-son.de.html'
+  },
+  hadana_danang: {
+    id: 'hadana_danang',
+    name: 'Hadana Boutique Hotel Danang',
+    stars: '4★ · 9,1/10',
+    tag: '⭐ 9,1 Top-Bewertung · Pool & Frühstück',
+    roomNote: '1 Eltern-Zimmer inkl. Frühstück & kostenloser Stornierung · 1.099 Bewertungen!',
+    verifiedNights: 9,
+    parentsEur: 375,
+    jurekEur: 0,
+    photos: [{"src": "assets/hotels/gallery/hadana_danang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/hadana_danang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/hadana_danang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/hadana_danang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/hadana_danang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 563}, {"src": "assets/hotels/gallery/hadana_danang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/hadana_danang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/hadana_danang/8.webp", "cap": "✨ Lobby", "w": 820, "h": 546}],
+    address: 'Strandnahes Viertel Da Nang (ruhig & sehr gepflegt)',
+    highlight: 'Eine der besten Bewertungen in Da Nang (9,1/10) mit Pool, Frühstück & Storno für 375 €!',
+    bookingUrl: 'https://www.booking.com/hotel/vn/hadana-boutique.de.html'
   },
   dolphin_danang: {
     id: 'dolphin_danang',
     name: 'Dolphin Hotel & Apartment',
     stars: '4★ · 9,2/10',
-    tag: '💚 Spar-Sieger · 40 m² + Sauna & Fr.',
-    roomNote: 'Großes 40-m²-Studio für Eltern inkl. Frühstück · spart 241 €!',
+    tag: '💚 40 m² Studio + Sauna & Frühstück',
+    roomNote: 'Großes 40-m²-Studio für Eltern inkl. Frühstück',
     verifiedNights: 9,
     parentsEur: 319,
     jurekEur: 0,
@@ -111,62 +126,62 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/vn/four-points-by-sheraton-danang.de.html'
   },
 
-  // 3. Singapur (5N · Eltern Wunsch-Hotel, Jurek faires eigenes Einzelzimmer ~542 €!)
-  village_bugis: {
-    id: 'village_bugis',
-    name: 'Village Hotel Bugis',
-    stars: '4★',
-    tag: '⭐ Große 32-m²-Zimmer · Pool & MRT',
-    roomNote: 'Großes 32-m²-Elternzimmer mit Fenster · Jurek günstiges Einzelzimmer nebenan',
+  // 3. Singapur (5N: 27.01.–01.02. · live geprüft 23.12. · Village Bugis war ausverkauft!)
+  v_bencoolen: {
+    id: 'v_bencoolen',
+    name: 'V Hotel Bencoolen',
+    stars: '4★ · 8,4/10',
+    tag: '⭐ Live-Sieger · Lage 9,5 · Pool & MRT',
+    roomNote: '1 Eltern-Zimmer direkt im Zentrum (Jurek Solo nebenan ~525 €)',
     verifiedNights: 5,
-    parentsEur: 745,
-    jurekEur: 542,
-    photos: [{"src": "assets/hotels/gallery/village_bugis/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/village_bugis/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 519}, {"src": "assets/hotels/gallery/village_bugis/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/village_bugis/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/village_bugis/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/village_bugis/6.webp", "cap": "🏊 Pool", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/village_bugis/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/village_bugis/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
-    address: 'Bugis / Kampong Glam · 5 Min. zur U-Bahn (MRT)',
-    highlight: 'Riesige 32-m²-Zimmer (in Singapur sehr selten!), Außenpool und tolle zentrale Lage',
-    bookingUrl: 'https://www.booking.com/hotel/sg/golden-landmark.de.html'
+    parentsEur: 572,
+    jurekEur: 525,
+    photos: [{"src": "assets/hotels/gallery/v_bencoolen/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/v_bencoolen/2.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 518}, {"src": "assets/hotels/gallery/v_bencoolen/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/v_bencoolen/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/v_bencoolen/5.webp", "cap": "🏊 Pool", "w": 820, "h": 507}, {"src": "assets/hotels/gallery/v_bencoolen/6.webp", "cap": "🏊 Pool", "w": 820, "h": 530}, {"src": "assets/hotels/gallery/v_bencoolen/7.webp", "cap": "🛁 Badezimmer", "w": 549, "h": 768}, {"src": "assets/hotels/gallery/v_bencoolen/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}],
+    address: 'Bencoolen · nur 1 km ins Zentrum, direkt an der U-Bahn (MRT)',
+    highlight: '6.052 Bewertungen (Lage 9,5!): Außenpool, super zentral & 572 € live inkl. Steuern!',
+    bookingUrl: 'https://www.booking.com/hotel/sg/v-bencoolen.de.html'
   },
-  rest_bugis: {
-    id: 'rest_bugis',
-    name: 'Rest Bugis Hotel (Zimmer mit Fenster)',
-    stars: '4★',
-    tag: '💚 Spar-Tipp · Pool in Bugis (−203 €)',
-    roomNote: '2 getrennte kompakte Zimmer (mit Fenster) · spart über 200 €!',
+  aqueen_lavender: {
+    id: 'aqueen_lavender',
+    name: 'Aqueen Prestige Hotel Lavender',
+    stars: '4★ · 8,3/10',
+    tag: '💚 Spar-Sieger · Rooftop-Pool nahe MRT',
+    roomNote: '2 getrennte moderne Zimmer mit Dachpool · live inkl. Steuern!',
     verifiedNights: 5,
-    parentsEur: 542,
-    jurekEur: 542,
-    photos: [{"src": "assets/hotels/gallery/rest_bugis/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rest_bugis/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rest_bugis/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 547}, {"src": "assets/hotels/gallery/rest_bugis/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rest_bugis/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/rest_bugis/6.webp", "cap": "🛁 Badezimmer", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/rest_bugis/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/rest_bugis/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 549, "h": 768}],
-    address: 'Bugis-Viertel · direkt bei Cafés & MRT',
-    highlight: 'Schöner Pool & Top-Lage zum deutlich kleineren Preis (Zimmer sind kompakt)',
-    bookingUrl: 'https://www.booking.com/hotel/sg/santa-grand-bugis.de.html'
+    parentsEur: 525,
+    jurekEur: 525,
+    photos: [{"src": "assets/hotels/gallery/aqueen_lavender/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/aqueen_lavender/5.webp", "cap": "🏊 Pool", "w": 820, "h": 462}, {"src": "assets/hotels/gallery/aqueen_lavender/6.webp", "cap": "🏊 Pool", "w": 820, "h": 581}, {"src": "assets/hotels/gallery/aqueen_lavender/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}],
+    address: 'Lavender / Jalan Besar · wenige Minuten zur U-Bahn',
+    highlight: 'Günstigstes Top-4★-Hotel mit Rooftop-Pool in Singapur (8,3/10, live ab 510–537 € inkl. Steuern)',
+    bookingUrl: 'https://www.booking.com/hotel/sg/aqueen-prestige-lavender.de.html'
   },
-  ibis_albert: {
-    id: 'ibis_albert',
-    name: 'ibis Styles Singapore Albert',
-    stars: '3★+',
-    tag: '💚 Günstig · Pool & 2 Min. MRT',
-    roomNote: 'Eltern-Zimmer nahe MRT · Jurek Einzelzimmer nebenan',
+  citadines_rochor: {
+    id: 'citadines_rochor',
+    name: 'Citadines Rochor Singapore',
+    stars: '4★ · 8,4/10',
+    tag: '✨ 20 m² · Pool & kostenlose Stornierung',
+    roomNote: 'Modernes 20-m²-Zimmer mit kostenloser Stornierung (Jurek Solo ~525 €)',
     verifiedNights: 5,
-    parentsEur: 650,
-    jurekEur: 542,
-    photos: [{"src": "assets/hotels/gallery/ibis_albert/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_albert/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 615}],
-    address: 'Albert Street, Bugis/Rochor · 2 Min. zur Rochor MRT',
-    highlight: 'Günstige, saubere Option mit Außenpool im 4. Stock und nur 2 Min. zur U-Bahn',
-    bookingUrl: 'https://www.booking.com/hotel/sg/ibis-styles-singapore-albert.de.html'
+    parentsEur: 646,
+    jurekEur: 525,
+    photos: [{"src": "assets/hotels/gallery/citadines_rochor/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 721, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 798, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 582}, {"src": "assets/hotels/gallery/citadines_rochor/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
+    address: 'Rochor / Bugis · 1,6 km ins Zentrum, direkt an der MRT',
+    highlight: '6.253 Bewertungen (8,4/10): modernes Serviced Hotel, Pool & kostenlose Stornierung live!',
+    bookingUrl: 'https://www.booking.com/hotel/sg/citadines-rochor.de.html'
   },
-  mercure_bugis: {
-    id: 'mercure_bugis',
-    name: 'Mercure Singapore Bugis',
-    stars: '4★',
-    tag: '🏊 7. Stock Infinity-Pool',
-    roomNote: 'Modernes Eltern-Zimmer beim Hawker Center · Jurek Einzelzimmer nebenan',
+  quincy_sg: {
+    id: 'quincy_sg',
+    name: 'Quincy Hotel Singapore (Far East)',
+    stars: '4★+ · 8,8/10',
+    tag: '🏆 8,8 Top-Boutique · Orchard & Pool',
+    roomNote: 'Sehr gut bewertetes Boutique-Hotel an der Orchard Road (Jurek Solo ~525 €)',
     verifiedNights: 5,
-    parentsEur: 875,
-    jurekEur: 542,
-    photos: [{"src": "assets/hotels/gallery/mercure_bugis/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/mercure_bugis/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
-    address: '122 Middle Road, Bugis · 5 Min. zur MRT',
-    highlight: 'Beliebtes 4★-Hotel mit schönem Infinity-Pool im 7. Stock und vielen Restaurants',
-    bookingUrl: 'https://www.booking.com/hotel/sg/mercure-singapore-bugis.de.html'
+    parentsEur: 659,
+    jurekEur: 525,
+    photos: [{"src": "assets/hotels/gallery/quincy_sg/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/quincy_sg/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/quincy_sg/3.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/quincy_sg/4.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/quincy_sg/5.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/quincy_sg/6.webp", "cap": "🏨 Hotelansicht", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/quincy_sg/7.webp", "cap": "🏨 Hotelansicht", "w": 614, "h": 768}, {"src": "assets/hotels/gallery/quincy_sg/8.webp", "cap": "🏨 Hotel-Foto", "w": 820, "h": 546}],
+    address: 'Orchard-Viertel · stilvoll, ruhig & zentral',
+    highlight: 'Traum-Bewertung 8,8/10 (1.359 Bew.), toller Stadtblick-Pool & 236 € günstiger als JEN!',
+    bookingUrl: 'https://www.booking.com/hotel/sg/quincy.de.html'
   },
   jen_orchard: {
     id: 'jen_orchard',
@@ -176,7 +191,7 @@ const FAM_HOTELS = {
     roomNote: 'Großes Eltern-Zimmer · Aufzug direkt in die U-Bahn!',
     verifiedNights: 5,
     parentsEur: 895,
-    jurekEur: 542,
+    jurekEur: 525,
     photos: [{"src": "assets/hotels/gallery/jen_orchard/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_orchard/8.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 462}],
     address: 'Orchard Road · direkter Lift zur Somerset MRT',
     highlight: 'Spektakulärer 47m-Dachpool über Singapur & komplett regengeschützter MRT-Zugang',
@@ -227,34 +242,48 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/bn/the-empire-country-club.de.html'
   },
 
-  // 4B. Penang (4N · 01.–05.02., vor CNY & vor Ramadan!)
+  // 4B. Penang (4N · 01.–05.02. · live geprüft 23.12., vor CNY & vor Ramadan!)
   royale_penang: {
     id: 'royale_penang',
     name: 'Royale Chulan Penang',
-    stars: '4★ Heritage',
-    tag: '⭐ Altstadt-Charme & Pool (8,7/10)',
-    roomNote: '2 getrennte 28–35-m²-Zimmer · direkt an der UNESCO-Altstadt',
-    verifiedNights: 5,
-    parentsEur: 365,
-    jurekEur: 365,
+    stars: '4★ · 8,7/10',
+    tag: '⭐ Live 268 € · Pool & Frühstück inkl.!',
+    roomNote: '2 getrennte 28–35-m²-Zimmer inkl. Frühstück · direkt an der Altstadt',
+    verifiedNights: 4,
+    parentsEur: 268,
+    jurekEur: 268,
     photos: [{"src": "assets/hotels/gallery/royale_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 532}, {"src": "assets/hotels/gallery/royale_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/royale_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/royale_penang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 512}, {"src": "assets/hotels/gallery/royale_penang/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 490}, {"src": "assets/hotels/gallery/royale_penang/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 543}],
     address: 'Weld Quay, George Town · direkt am Hafen & den Clan Jetties',
-    highlight: 'Wunderschönes historisches Gebäude mit Pool – Altstadt & berühmtes Essen vor der Tür',
+    highlight: '3.645 Bewertungen (8,7/10): historisches Haus mit Salzwasser-Pool & Frühstück inkl.!',
     bookingUrl: 'https://www.booking.com/hotel/my/the-royale-bintang-penang.de.html'
   },
-  jen_penang: {
-    id: 'jen_penang',
-    name: 'JEN Penang Georgetown (Shangri-La)',
-    stars: '4★ Zentral',
-    tag: '🏙️ Pool + Sauna · alles zu Fuß',
-    roomNote: '2 getrennte 28–30-m²-Zimmer · großes Frühstücksbuffet',
-    verifiedNights: 5,
-    parentsEur: 495,
-    jurekEur: 365,
-    photos: [{"src": "assets/hotels/gallery/jen_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 449}, {"src": "assets/hotels/gallery/jen_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 503}, {"src": "assets/hotels/gallery/jen_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 449}, {"src": "assets/hotels/gallery/jen_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 513}, {"src": "assets/hotels/gallery/jen_penang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/jen_penang/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_penang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/jen_penang/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 663, "h": 768}],
-    address: 'Zentrum George Town · direkt an Shopping & Restaurants',
-    highlight: 'Sehr bequeme Shangri-La-Qualität mit Pool, Sauna und kurzen Wegen überallhin',
-    bookingUrl: 'https://www.booking.com/hotel/my/jen-penang.de.html'
+  cititel_penang: {
+    id: 'cititel_penang',
+    name: 'Cititel Penang',
+    stars: '4★ · 8,7/10',
+    tag: '💚 Spar-Knaller 179 € · Lage 9,3 · Pool',
+    roomNote: '2 getrennte Zimmer mitten in George Town · spart 89 € pro Zimmer!',
+    verifiedNights: 4,
+    parentsEur: 179,
+    jurekEur: 179,
+    photos: [{"src": "assets/hotels/gallery/cititel_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/cititel_penang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/8.webp", "cap": "🏨 Hotel-Foto", "w": 820, "h": 545}],
+    address: '600 m ins Zentrum George Town (Lage-Note 9,3!)',
+    highlight: '1.541 Bewertungen (8,7/10): Indoor-Pool, Top-Lage zu Fuß & live nur 179 € für 4 Nächte!',
+    bookingUrl: 'https://www.booking.com/hotel/my/cititel-penang.de.html'
+  },
+  citadines_bertam: {
+    id: 'citadines_bertam',
+    name: 'Citadines Connect Bertam Georgetown',
+    stars: '4★ · 9,0/10',
+    tag: '🏆 9,0 Top-Hotel · Rooftop-Pool & Storno',
+    roomNote: '2 getrennte moderne Studios mit kostenloser Stornierung',
+    verifiedNights: 4,
+    parentsEur: 295,
+    jurekEur: 295,
+    photos: [{"src": "assets/hotels/gallery/citadines_bertam/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_bertam/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_bertam/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_bertam/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_bertam/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_bertam/6.webp", "cap": "🏊 Pool", "w": 820, "h": 675}, {"src": "assets/hotels/gallery/citadines_bertam/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_bertam/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}],
+    address: '200 m ins Herz der Altstadt George Town',
+    highlight: 'Herausragende 9,0/10 Bewertung, schöner Rooftop-Pool & kostenlose Stornierung!',
+    bookingUrl: 'https://www.booking.com/hotel/my/citadines-connect-bertam-georgetown-penang.de.html'
   },
   g_kelawai: {
     id: 'g_kelawai',
@@ -271,26 +300,40 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/my/g-kelawai.de.html'
   },
 
-  // 5. Kuala Lumpur (9N bei Brunei / 8N bei Penang · inkl. Chinesisch Neujahr!)
+  // 5. Kuala Lumpur (9N bei Brunei / 8N bei Penang · live geprüft 23.12.!)
   oasia_kl: {
     id: 'oasia_kl',
     name: 'Oasia Suites KLCC (78 m² Suite · 2 Schlafz.)',
-    stars: '4★ Hotel-Suite',
-    tag: '⭐ 2 Schlafzimmer, 2 Bäder & Waschmaschine!',
-    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (2 getrennte Schlafzimmer, 2 Bäder · nur ~34 €/N für Jurek!)',
+    stars: '4★ · 8,2/10',
+    tag: '⭐ Live 937 € · 2 Schlafz., 2 Bäder & Storno!',
+    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (24h-Rezeption, Waschmaschine · Storno bis 28.01.!)',
     isSuite: true,
     verifiedNights: 9,
-    totalEur: 921,
+    totalEur: 937,
     photos: [{"src": "assets/hotels/gallery/oasia_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 522}, {"src": "assets/hotels/gallery/oasia_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 594}, {"src": "assets/hotels/gallery/oasia_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/oasia_kl/5.webp", "cap": "🏊 Pool", "w": 511, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/oasia_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 494}],
-    address: 'Zentrum KLCC · ruhige grüne Lage nahe KL Tower & Petronas Towers',
+    address: '300 m ins Zentrum KLCC · ruhige grüne Lage nahe KL Tower & Petronas Towers',
     highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine & Dachpool!',
     bookingUrl: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html'
+  },
+  ac_marriott_kl: {
+    id: 'ac_marriott_kl',
+    name: 'AC Hotel by Marriott Kuala Lumpur',
+    stars: '4★ · 8,8/10',
+    tag: '🏆 8,8 Marriott · 2 Zimmer + Pool & Storno!',
+    roomNote: '2 getrennte Marriott-Doppelzimmer (24h-Rezeption, Storno inkl. · 133 € günstiger!)',
+    verifiedNights: 9,
+    parentsEur: 402,
+    jurekEur: 402,
+    photos: [{"src": "assets/hotels/gallery/ac_marriott_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 562}, {"src": "assets/hotels/gallery/ac_marriott_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 510}, {"src": "assets/hotels/gallery/ac_marriott_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 612}, {"src": "assets/hotels/gallery/ac_marriott_kl/5.webp", "cap": "🏊 Pool", "w": 820, "h": 558}, {"src": "assets/hotels/gallery/ac_marriott_kl/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
+    address: 'Kuala Lumpur · 2,4 km Zentrum, direkte Bahn-Anbindung',
+    highlight: '2.531 Bewertungen (8,8/10!): echte Marriott-Qualität, Skyline-Pool & kostenlose Stornierung!',
+    bookingUrl: 'https://www.booking.com/hotel/my/ac-hotel-kuala-lumpur.de.html'
   },
   ibis_klcc: {
     id: 'ibis_klcc',
     name: 'ibis Kuala Lumpur City Centre',
     stars: '4★ Hotel',
-    tag: '💚 Günstig · Dach-Infinity-Pool',
+    tag: '🏊 Dach-Infinity-Pool · 2 Zimmer',
     roomNote: '2 komplett getrennte Hotelzimmer (22–30 m²)',
     verifiedNights: 9,
     parentsEur: 441,
@@ -328,20 +371,6 @@ const FAM_HOTELS = {
     highlight: 'Traumhafter Salzwasser-Infinity-Pool im 41. Stock und großes Frühstücksbuffet',
     bookingUrl: 'https://www.booking.com/hotel/my/capri-by-fraser-bukit-bintang.de.html'
   },
-  pullman_klcc: {
-    id: 'pullman_klcc',
-    name: 'Pullman KLCC (97 m² 5★-Suite · 2 Schlafz.)',
-    stars: '5★ Suite',
-    tag: '💎 97 m² Luxus-Suite bei Pavilion KL',
-    roomNote: '1 gemeinsame 97-m²-Suite (2 Schlafzimmer, Küche & 5★-Pool)',
-    isSuite: true,
-    verifiedNights: 6,
-    totalEur: 1220,
-    photos: [{"src": "assets/hotels/gallery/pullman_klcc/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/pullman_klcc/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
-    address: 'Direkt gegenüber Pavilion KL (goldenes Dreieck)',
-    highlight: 'Sehr großzügige 5★-Hotel-Suite mit großer Pool-Landschaft und Top-Lage',
-    bookingUrl: 'https://www.booking.com/hotel/my/pullman-kuala-lumpur-city-centre-hotel-and-residences.de.html'
-  },
 
   // 6. Saigon Abschluss (2N · 13.–15.02., entspannter Sicherheits-Puffer!)
   ibis_saigon_end: {
@@ -376,11 +405,11 @@ const FAM_HOTELS = {
 
 const STAGE_HOTEL_OPTIONS = {
   sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
-  danang: ['sala_danang', 'zen_lotus', 'dolphin_danang', 'melia_danang', 'sheraton_danang'],
-  singapur: ['village_bugis', 'rest_bugis', 'ibis_albert', 'mercure_bugis', 'jen_orchard'],
+  danang: ['diamond_sea', 'zen_lotus', 'hadana_danang', 'dolphin_danang', 'melia_danang', 'sheraton_danang'],
+  singapur: ['v_bencoolen', 'aqueen_lavender', 'citadines_rochor', 'quincy_sg', 'jen_orchard'],
   brunei: ['radisson_brunei', 'rizqun_brunei', 'empire_brunei'],
-  penang: ['royale_penang', 'jen_penang', 'g_kelawai'],
-  kl: ['oasia_kl', 'ibis_klcc', 'sleeping_lion', 'capri_kl', 'pullman_klcc'],
+  penang: ['royale_penang', 'cititel_penang', 'citadines_bertam', 'g_kelawai'],
+  kl: ['oasia_kl', 'ac_marriott_kl', 'ibis_klcc', 'sleeping_lion', 'capri_kl'],
   sgn_end: ['ibis_saigon_end', 'holiday_inn_sgn_end']
 };
 
@@ -389,26 +418,26 @@ const FAM_MODES = {
     id: 'brunei',
     title: '🕌 Option A: Mit Brunei',
     datesLine: '01.–04.02. Brunei (3N) · 04.–13.02. KL (9N)',
-    desc: 'Goldene Moscheen, Wasserdorf & Nasenaffen-Bootstour. Sehr ruhig, kein Alkohol im Verkauf.',
+    desc: 'Goldene Moscheen, Wasserdorf & Nasenaffen-Bootstour. Sehr ruhig, kein Alkohol im Verkauf. (Flüge nach Brunei sind allerdings spürbar teurer.)',
     ramadanNote: '🗓️ In Brunei startet um den 8. Februar der Ramadan – deshalb fahren wir schon am <strong>1. Februar</strong> hin (4 Tage vorher, Di &amp; Mi alles normal offen!).',
-    transportParents: 888,
-    transportJurek: 428
+    transportParents: 1250, // Live 23.12.: SGN-DAD 81 + DAD-SIN 165 + SIN-BWN 480 + BWN-KUL 287 + KUL-SGN 237
+    transportJurek: 610     // Live 23.12.: DAD-SIN 83 + SIN-BWN 240 + BWN-KUL 144 + KUL-SGN 118 + SGN-DAD 25
   },
   penang: {
     id: 'penang',
     title: '🏮 Option B: Mit Penang',
     datesLine: '01.–05.02. Penang (4N) · 05.–13.02. KL (8N)',
-    desc: 'Bunte Altstadt, Tempel, Bergbahn & berühmtes Essen. 4 Nächte an einem Ort, gebadet wird im Pool.',
+    desc: 'Bunte Altstadt, Tempel, Bergbahn & berühmtes Essen. 4 Nächte an einem Ort, gebadet wird im Pool – deutlich günstigere Flüge!',
     ramadanNote: '🗓️ Penang liegt genau vor dem chinesischen Neujahrsfest – alle Garküchen, Märkte und Tempel haben entspannt offen.',
-    transportParents: 598,
-    transportJurek: 283
+    transportParents: 784,  // Live 23.12.: SGN-DAD 81 + DAD-SIN 165 + SIN-PEN 208 + PEN-KUL 93 + KUL-SGN 237
+    transportJurek: 377     // Live 23.12.: DAD-SIN 83 + SIN-PEN 104 + PEN-KUL 47 + KUL-SGN 118 + SGN-DAD 25
   }
 };
 
 const FAM_DEFAULT_HOTELS = {
   sgn_start: 'ibis_saigon',
-  danang: 'sala_danang',
-  singapur: 'village_bugis',
+  danang: 'diamond_sea',
+  singapur: 'v_bencoolen',
   brunei: 'radisson_brunei',
   penang: 'royale_penang',
   kl: 'oasia_kl',
@@ -856,7 +885,7 @@ function renderCosts() {
     if (el) el.textContent = txt;
   };
   setText('cost-parents-pre', formatEur(t.parentsPre));
-  setText('cost-parents-sub', `Hotels (${formatEur(t.hotelsParents)}) + Flüge (${formatEur(t.mode.transportParents)})`);
+  setText('cost-parents-sub', `Hotels (${formatEur(t.hotelsParents)}) + Live-Flüge (${formatEur(t.mode.transportParents)})`);
   setText('cost-parents-all', formatEur(t.parentsWithPocket));
   setText('cost-jurek-pre', formatEur(t.jurekPre));
   setText('cost-total-pre', formatEur(t.totalPre));
