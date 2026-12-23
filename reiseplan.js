@@ -1,11 +1,10 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v27: 100 % live geprüfte Verfügbarkeiten & Preise (Stand 23.12.2026) —
- * Diamond Sea Strand (503 € statt 1.102 € Sala), V Hotel Bencoolen / Aqueen / Citadines / Quincy
- * statt ausverkauftem Village Bugis, Oasia 937 € & AC Marriott 804 € live, Royale Chulan 268 € & Cititel 179 €,
- * echte Live-Flugpreise & je 8 echte Booking.com-Zimmer-, Pool- & Badfotos pro Hotel!
+ * v28: Alle Hotels je Station strikt nach Priorität & Preis-Leistungs-Verhältnis sortiert
+ * (1. = bestes Preis-Leistungs-Verhältnis → bis Luxus-Upgrade), 100 % live geprüfte Preise (23.12.)
+ * & je 8 echte Booking.com-Zimmer-, Pool- & Badfotos pro Hotel!
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v27';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v28';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
 
@@ -405,10 +404,10 @@ const FAM_HOTELS = {
 
 const STAGE_HOTEL_OPTIONS = {
   sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
-  danang: ['diamond_sea', 'zen_lotus', 'hadana_danang', 'dolphin_danang', 'melia_danang', 'sheraton_danang'],
-  singapur: ['v_bencoolen', 'aqueen_lavender', 'citadines_rochor', 'quincy_sg', 'jen_orchard'],
+  danang: ['zen_lotus', 'dolphin_danang', 'hadana_danang', 'diamond_sea', 'melia_danang', 'sheraton_danang'],
+  singapur: ['v_bencoolen', 'aqueen_lavender', 'quincy_sg', 'citadines_rochor', 'jen_orchard'],
   brunei: ['radisson_brunei', 'rizqun_brunei', 'empire_brunei'],
-  penang: ['royale_penang', 'cititel_penang', 'citadines_bertam', 'g_kelawai'],
+  penang: ['cititel_penang', 'royale_penang', 'citadines_bertam', 'g_kelawai'],
   kl: ['oasia_kl', 'ac_marriott_kl', 'ibis_klcc', 'sleeping_lion', 'capri_kl'],
   sgn_end: ['ibis_saigon_end', 'holiday_inn_sgn_end']
 };
@@ -436,10 +435,10 @@ const FAM_MODES = {
 
 const FAM_DEFAULT_HOTELS = {
   sgn_start: 'ibis_saigon',
-  danang: 'diamond_sea',
+  danang: 'zen_lotus',
   singapur: 'v_bencoolen',
   brunei: 'radisson_brunei',
-  penang: 'royale_penang',
+  penang: 'cititel_penang',
   kl: 'oasia_kl',
   sgn_end: 'ibis_saigon_end'
 };
@@ -759,17 +758,20 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
 
   const swapHtml = opts.length > 1 ? `
     <div class="hotel-swap-wrap" style="margin-top:10px;">
-      <div class="hotel-swap-label">Anderes Hotel &amp; Zimmer ansehen (${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}, Eltern-Preis):</div>
+      <div class="hotel-swap-label">Nach Preis-Leistung sortiert (1. = beste Empfehlung · ${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}, Eltern-Preis):</div>
       <div class="hotel-swap-pills">
-        ${opts.map((optId) => {
+        ${opts.map((optId, idx) => {
           const o = FAM_HOTELS[optId];
           const oc = getHotelCost(o, st.nights);
           const shortName = o.name.split(' (')[0];
-          return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-stop="${st.id}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${shortName} <small>(${formatEur(oc.parents)})</small></button>`;
+          return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-stop="${st.id}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${idx + 1}. ${shortName} <small>(${formatEur(oc.parents)})</small></button>`;
         }).join('')}
       </div>
     </div>
   ` : '';
+
+  const rankNum = Math.max(1, opts.indexOf(selId) + 1);
+  const rankBadge = rankNum === 1 ? '🏆 #1 Preis-Leistung' : `Platz ${rankNum} Preis-Leistung`;
 
   const costLabel = c.jurek > 0
     ? `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: ${formatEur(c.jurek)})</small>`
@@ -780,7 +782,7 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
     ${renderGalleryHtml(h, st)}
     <div class="stop-card-body">
       <div class="stop-header-row">
-        <span class="priority-badge badge-teal">${st.badge}</span>
+        <span class="priority-badge badge-teal">${rankBadge}</span>
         <span class="zudritt-deal-tag">${h.tag}</span>
         <span class="nights-badge">${st.dates}</span>
       </div>
