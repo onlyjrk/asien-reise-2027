@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Euer fertiger Asien-Urlaub 2027 · Komplett-Reiseplan &amp; Buchungslinks</title>
-  <meta name="description" content="Buchungsfertiger 29-Nächte-Komplettplan (17.01.–15.02.2027) für Mutti &amp; Papi: Da Nang, Singapur, Zug nach Kuala Lumpur &amp; Brunei inkl. direkter Buchungslinks, Live-Rechner &amp; Zahlungs-Tipp." />
-  <meta property="og:title" content="Euer fertiger Asien-Urlaub 2027 ✈️🌴 · Komplett-Reiseplan" />
-  <meta property="og:description" content="29 Nächte (17.01.–15.02.2027): Da Nang, Singapur, Zug nach Kuala Lumpur &amp; Brunei – alle Hotels, Flüge &amp; Buchungslinks an einem Ort!" />
+  <title>Unsere gemeinsame Asien-Reise 2027 · Mutti, Papi &amp; Jurek</title>
+  <meta name="description" content="Unser 29-Nächte-Reiseplan (17.01.–15.02.2027) für Mutti, Papi &amp; Jurek: Da Nang am Strand, Singapur, Brunei oder Penang, Kuala Lumpur &amp; Saigon – alle Hotels &amp; Zimmerfotos zum Durchwischen." />
+  <meta property="og:title" content="Unsere Asien-Reise 2027 ✈️🌴 · Mutti, Papi &amp; Jurek" />
+  <meta property="og:description" content="29 Nächte gemeinsam durch Südostasien (17.01.–15.02.2027) – alle 6 Stationen, Hotels &amp; Zimmerfotos zum Durchwischen und Vergleichen." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://onlyjrk.github.io/asien-reise-2027/assets/hotels/sala.jpg" />
+  <meta property="og:image" content="https://onlyjrk.github.io/asien-reise-2027/assets/hotels/gallery/sala_danang/2.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -18,214 +18,551 @@
       if (t === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=24" />
+  <style>
+    .fam-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .fam-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 960px) {
+      .fam-overview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .fam-overview-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .fam-overview-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    .fam-overview-card.is-switch-stop {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .fam-ov-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .fam-ov-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fam-ov-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+    .fam-switch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .fam-switch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .fam-switch-btn {
+      text-align: left;
+      padding: 18px 18px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .fam-switch-btn:hover {
+      border-color: var(--teal);
+    }
+    .fam-switch-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.12);
+    }
+    .fam-sw-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 10px;
+    }
+    .fam-sw-head strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .fam-sw-price {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--surface);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .fam-sw-body {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .fam-sw-dates {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+    .fam-note-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Swipeable Hotel + Room Photo Gallery */
+    .fam-gallery-shell {
+      position: relative;
+      background: #0F172A;
+      overflow: hidden;
+    }
+    .fam-gallery-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .fam-gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+    .fam-gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      height: 245px;
+      cursor: zoom-in;
+    }
+    @media (min-width: 640px) {
+      .fam-gallery-slide {
+        height: 310px;
+      }
+    }
+    .fam-gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fam-slide-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      max-width: calc(100% - 110px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fam-gallery-counter {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .fam-gal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: rgba(15, 23, 42, 0.65);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: background-color 0.15s ease;
+    }
+    .fam-gal-nav:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .fam-gal-prev { left: 10px; }
+    .fam-gal-next { right: 10px; }
+    .fam-gal-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .fam-gal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #CBD5E1;
+      cursor: pointer;
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .fam-gal-dot.active {
+      width: 24px;
+      background: var(--teal);
+    }
+    .fam-gal-hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    /* Fullscreen Lightbox for Room Photos */
+    .fam-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .fam-lightbox.open {
+      display: flex;
+    }
+    .fam-lb-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+    }
+    .fam-lb-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .fam-lb-close {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fam-lb-stage {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fam-lb-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .fam-lb-cap {
+      margin-top: 12px;
+      color: #E2E8F0;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .fam-ideas-drawer {
+      margin-top: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 10px 14px;
+    }
+    .fam-ideas-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--teal-dark);
+      list-style: none;
+    }
+    .fam-ideas-drawer ul {
+      margin: 10px 0 6px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.46;
+    }
+    .fam-ideas-foot {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .fam-hotel-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .fam-booking-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      width: 100%;
+    }
+    .fam-booking-subtle:hover {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .fam-call-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .fam-call-card ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    html[data-theme="dark"] .fam-overview-card.is-switch-stop,
+    html[data-theme="dark"] .fam-switch-btn.active {
+      background: #132A2E;
+      border-color: #14B8A6;
+    }
+    html[data-theme="dark"] .fam-sw-price {
+      background: #0F172A;
+      color: #5EEAD4;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .fam-ov-top,
+    html[data-theme="dark"] .fam-sw-dates,
+    html[data-theme="dark"] .fam-ideas-drawer summary,
+    html[data-theme="dark"] .fam-booking-subtle {
+      color: #5EEAD4;
+    }
+    html[data-theme="dark"] .fam-booking-subtle {
+      background: #162032;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .fam-gal-dot {
+      background: #475569;
+    }
+    html[data-theme="dark"] .fam-gal-dot.active {
+      background: #14B8A6;
+    }
+  </style>
 </head>
 <body>
   <header class="hero">
     <div class="container">
       <div class="hero-top-row">
-        <div class="hero-badge">Komplett-Plan &amp; Buchungs-Konsole · Für Mutti &amp; Papi</div>
+        <div class="hero-badge">Unsere gemeinsame Reise · Mutti, Papi &amp; Jurek</div>
         <button type="button" id="theme-toggle-btn" class="theme-toggle-btn no-print" aria-label="Farbmodus wechseln">🌙 Dark</button>
       </div>
-      <h1>Euer fertiger Asien-Urlaub 2027 ✈️🌴</h1>
+      <h1>Das meiste steht schon – eine Sache dürft ihr euch aussuchen ✈️🌴</h1>
       <div class="date-pills">
-        <span class="date-pill">📅 <strong>So 17. Jan – Mo 15. Feb 2027</strong></span>
-        <span class="date-pill highlight-pill">🌙 <strong>29 Nächte</strong> · Alle 4 Länder + 🚆 Zug</span>
-        <span class="date-pill">🏮 Chinesisch Neujahr: <strong>6. Feb (in KL)</strong></span>
+        <span class="date-pill">📅 <strong>So 17. Jan – Mo 15. Feb 2027 (29 Nächte)</strong></span>
+        <span class="date-pill highlight-pill">👨‍👩‍👦 <strong>Alle drei zusammen</strong> (eigenes Zimmer für Jurek)</span>
+        <span class="date-pill">📸 <strong>Hotel- &amp; Zimmerfotos</strong> direkt zum Durchwischen</span>
       </div>
       <p class="hero-intro">
-        Hallo Mutti &amp; Papi! Hier ist euer kompletter Urlaubs-Plan für <strong>29 Nächte</strong>: <strong>10 Tage Vietnam zum Start</strong>, Hochhaus-Hotels mit <strong>Pool &amp; Frühstück</strong>, <strong>1 Woche Kuala Lumpur mit Jurek</strong> und der <strong>Sonntags-Direktflug aus Brunei</strong>. <strong>Sobald ihr euer Go gebt, bucht Jurek alles komplett für euch durch</strong> – ihr müsst euch um fast nichts kümmern!
+        Hallo Mutti &amp; Papi! Ich komme natürlich die ganze Reise über mit und kümmere mich ums Buchen. 24 von 29 Nächten stehen schon fest – <strong>nur in den 5 Nächten nach Singapur könnt ihr entscheiden, ob ihr lieber nach Brunei oder nach Penang möchtet</strong>. Unten könnt ihr euch alle <strong>Hotels, Pools und Zimmer direkt durchwischen</strong> (für Da Nang direkt mit euren Strand-Hotels!) und die Preise vergleichen.
       </p>
       <div class="hero-actions no-print">
-        <a href="#booking-assistant-section" class="btn btn-primary btn-hero-main">🧭 Durchbuch-Assistent starten ↓</a>
-        <a href="#master-checklist-section" class="btn btn-secondary">📋 Ganze Liste ansehen</a>
+        <a href="#switch-section" class="btn btn-primary btn-hero-main">🔄 Brunei oder Penang vergleichen ↓</a>
+        <a href="#hotels-section" class="btn btn-secondary">🏨 Hotels &amp; Zimmer ansehen</a>
       </div>
       <div class="hero-utility-row no-print">
-        <button type="button" id="wa-share-btn" class="btn-hero-util btn-hero-wa">📲 Per WhatsApp teilen</button>
+        <button type="button" id="wa-share-btn" class="btn-hero-util btn-hero-wa">📲 Auswahl an Jurek senden</button>
         <button type="button" id="print-plan-btn" class="btn-hero-util">🖨️ Drucken / PDF</button>
-        <a href="./" class="btn-hero-util">← Zur Ideen-Seite</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Section 1: Presets & Live Totals -->
-    <section id="master-budget-section" class="section">
+    <!-- 1. Die 6 Stationen im Überblick -->
+    <section id="overview-section" class="section">
       <div class="section-header">
-        <span class="section-eyebrow">Vorab (optional) · 1-Klick-Paket wählen</span>
-        <h2>💶 Paket &amp; Live-Gesamtpreis (für 2 Personen)</h2>
+        <span class="section-eyebrow">Auf einen Blick · 29 Nächte</span>
+        <h2>🗺️ Unsere 6 Stationen</h2>
         <p class="section-sub">
-          Tippt auf ein Paket – oder tauscht unten bei jeder Etappe einfach ein einzelnes Hotel aus. Alle Preise &amp; Links passen sich sofort live an! <em>(Ohne Langstreckenflug Deutschland ↔ Saigon, der schon gebucht ist.)</em>
+          Tipp einfach auf eine Station, um direkt zu den Hotel- &amp; Zimmerfotos zu springen.
         </p>
       </div>
+      <div id="fam-overview-grid" class="fam-overview-grid"></div>
+    </section>
 
-      <div id="master-presets" class="master-presets"></div>
+    <!-- 2. Der eine Umschalter: Brunei oder Penang -->
+    <section id="switch-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Eure Wahl · 31. Jan – 5. Feb 2027</span>
+        <h2>🔄 Eine Entscheidung in der Mitte: Brunei oder Penang?</h2>
+        <p class="section-sub">
+          Tippt einfach beide Felder einmal an – alle Hotels, Daten und Preise unten passen sich sofort an.
+        </p>
+      </div>
+      <div id="fam-switch-grid" class="fam-switch-grid"></div>
+      <div id="fam-ramadan-note" class="fam-note-box"></div>
+    </section>
 
-      <label class="master-toggle-row no-print">
-        <input type="checkbox" id="direct-onward-toggle" />
-        <span>
-          <strong>✈️ Am 17.01. direkt weiterfliegen nach Da Nang</strong>
-          <small>Ohne 1. Nacht in Saigon → +1 Nacht in Da Nang (10 Nächte!), Flug &amp; Hoteldaten aktualisieren sich automatisch.</small>
-        </span>
-      </label>
+    <!-- 3. Alle 6 Stationen mit Swipe-Zimmerfotos, Preisvergleich & lockeren Ideen -->
+    <section id="hotels-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Hotels &amp; Zimmer · Einfach nach links/rechts wischen</span>
+        <h2>🏨 Wo wir wohnen – Fotos &amp; Preise zum Durchklicken</h2>
+        <p class="section-sub">
+          Wisch bei jedem Hotel einfach durch die <strong>Außen-, Pool- und Zimmerfotos</strong> (oder tipp auf ein Bild zum Vergrößern) – du musst gar nicht erst zu Booking.com wechseln! In <strong>Da Nang</strong> sind eure <strong>Strand-Hotels</strong> direkt vorne dabei.
+        </p>
+      </div>
+      <div id="fam-stops-container" class="itinerary-container"></div>
+    </section>
+
+    <!-- 4. Kosten im Überblick -->
+    <section id="costs-section" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Ehrliche Richtwerte · Live nach eurer Auswahl</span>
+        <h2>💶 Kosten im Überblick</h2>
+        <p class="section-sub">
+          Alle Preise passen sich sofort an, wenn ihr oben Brunei/Penang oder bei einer Station ein anderes Hotel antippt. <em>(Ohne euren bereits gebuchten Flug Deutschland ↔ Saigon.)</em>
+        </p>
+      </div>
 
       <div class="master-totals-grid">
-        <div class="master-total-card">
-          <div class="mt-label">4 Flüge + 1 Zug</div>
-          <div class="mt-value" id="sum-transport">835 €</div>
-          <div class="mt-sub">2 Pers. inkl. 20 kg Gepäck</div>
-        </div>
-        <div class="master-total-card">
-          <div class="mt-label">Hotels (mit Frühstück)</div>
-          <div class="mt-value" id="sum-hotels">2.614 €</div>
-          <div class="mt-sub" id="sum-nights-label">29 Nächte (2 Pers.)</div>
-        </div>
         <div class="master-total-card is-main-total">
-          <div class="mt-label">Vorab-Buchungen gesamt</div>
-          <div class="mt-value" id="sum-prebook">3.449 €</div>
-          <div class="mt-sub" id="progress-badge">0 / 11 gebucht</div>
+          <div class="mt-label">Euer Anteil (Mutti &amp; Papi) · vorab</div>
+          <div class="mt-value" id="cost-parents-pre">3.532 €</div>
+          <div class="mt-sub" id="cost-parents-sub">Hotels + Flüge in Asien (29 Nächte)</div>
         </div>
         <div class="master-total-card">
-          <div class="mt-label">Inkl. Taschengeld vor Ort</div>
-          <div class="mt-value" id="sum-grand">4.339 €</div>
-          <div class="mt-sub" id="sum-pocket">+ 890 € vor Ort</div>
+          <div class="mt-label">Euer Anteil inkl. Taschengeld</div>
+          <div class="mt-value" id="cost-parents-all">5.182 €</div>
+          <div class="mt-sub">inkl. ca. 1.650 € vor Ort (Essen, Taxis, Ausflüge)</div>
         </div>
-      </div>
-    </section>
-
-    <!-- Section 1b: Guided Step-by-Step Booking Assistant -->
-    <section id="booking-assistant-section" class="section no-print">
-      <div class="section-header">
-        <span class="section-eyebrow">Schritt 1 · Jureks Buchungs-Konsole</span>
-        <h2>🧭 Durchbuch-Assistent für Jurek</h2>
-        <p class="section-sub">
-          Ein Klick nach dem anderen auf die Namen von Mutti &amp; Papi durchbuchen und abhaken. Wo eine Eltern-Karte / pushTAN sinnvoll ist, steht es direkt beim Schritt dabei!
-        </p>
-      </div>
-      <div id="booking-prep-bar" class="assistant-prep-bar"></div>
-      <div class="assistant-precheck-tip">
-        💡 <strong>Tipp vor dem Start:</strong> Prüft zuerst kurz, ob der Sonntags-Direktflug <strong>Brunei → Saigon (14.02.2027, BI 383)</strong> verfügbar ist – erst danach die Hotels fix buchen.
-      </div>
-      <div id="booking-assistant-card" class="assistant-card"></div>
-    </section>
-
-    <!-- Section 2: Concierge Split (Jurek vs. Mom & Dad) -->
-    <section id="payment-strategy-section" class="section">
-      <div class="section-header">
-        <span class="section-eyebrow">Klare Aufteilung · So entspannt wie möglich</span>
-        <h2>🤝 Wer kümmert sich um was?</h2>
-        <p class="section-sub">
-          <strong>Jurek nimmt euch alles ab, was sinnvoll geht.</strong> Nur die wenigen Dinge, bei denen eure eigene Karte, euer Pass oder eure Unterschrift nötig sind, bleiben bei euch.
-        </p>
-      </div>
-
-      <div class="payment-grid">
-        <div class="payment-card payment-card-fx">
-          <div class="pay-card-head">
-            <h3>✅ Das bucht &amp; erledigt Jurek komplett für euch</h3>
-          </div>
-          <p class="pay-card-desc"><strong>Eure volle Rundum-Sorglos-Buchung auf eure Namen:</strong></p>
-          <ul>
-            <li><strong>Alle 6 Hotels</strong> direkt über Booking.com / Agoda (Pool &amp; Frühstück geprüft, Stornobedingungen im Blick).</li>
-            <li><strong>Alle 4 Flüge &amp; beide Zugtickets (KTMB):</strong> Jurek sucht alles raus, bucht <code>KUL → BWN</code> &amp; Zug komplett und füllt die übrigen Flüge fertig für euch aus.</li>
-            <li><strong>Alle 3 kostenlosen Einreisekarten</strong> (Singapur SGAC, Malaysia MDAC, Brunei E-Arrival) ab 3 Tage vorher fertig ausfüllen &amp; per WhatsApp schicken.</li>
-            <li><strong>Währungs-Schutz automatisch inklusive:</strong> Jurek zahlt/wählt überall <code>VND</code>, <code>SGD</code>, <code>MYR</code> bzw. <code>BND</code> statt teurer EUR-Umrechnung!</li>
-          </ul>
+        <div class="master-total-card">
+          <div class="mt-label">Jureks eigener Anteil · vorab</div>
+          <div class="mt-value" id="cost-jurek-pre">2.352 €</div>
+          <div class="mt-sub">eigenes Zimmer unterwegs (Da Nang 0 €)</div>
         </div>
-
-        <div class="payment-card payment-card-tip">
-          <div class="pay-card-head">
-            <h3>👤 Nur diese 4 Dinge machen Mutti &amp; Papi selbst</h3>
-          </div>
-          <p class="pay-card-desc"><strong>Alles, was aus Sicherheitsgründen bei euch bleiben sollte:</strong></p>
-          <ul>
-            <li><strong>Reisepässe prüfen &amp; Foto schicken:</strong> Mind. gültig bis <strong>Aug 2027</strong> – kurzes Foto der Datenseite an Jurek für Flug- &amp; Einreiseformulare.</li>
-            <li><strong>1× kurz ca. 30 Min. WhatsApp-Call:</strong> Jurek füllt Vietnam Airlines &amp; Royal Brunei fertig aus – ihr gebt einfach per <strong>pushTAN auf eurer 0-%-Karte</strong> frei (vermeidet Rückfragen beim Check-in).</li>
-            <li><strong>Auslandskranken- / Reiseversicherung:</strong> Kurz prüfen, ob beide für Asien bis 15.02.2027 geschützt sind.</li>
-            <li><strong>Eigene Karte einpacken:</strong> Visa / Mastercard (z.&nbsp;B. TF Bank Gold oder Sparkasse) für Hotel-Kaution, Grab &amp; U-Bahn (MRT) vor Ort.</li>
-          </ul>
+        <div class="master-total-card">
+          <div class="mt-label">Alle drei zusammen · vorab</div>
+          <div class="mt-value" id="cost-total-pre">5.884 €</div>
+          <div class="mt-sub" id="cost-total-sub">Hotels &amp; alle Flüge vor Ort zusammen</div>
         </div>
       </div>
 
-      <div class="payment-savings-banner">
-        💰 <strong>Euer Preis-Vorteil:</strong> Weil Jurek überall in Landeswährung statt teurer EUR-Umrechnung zahlt, spart ihr geschätzt <strong id="pay-savings-amount">ca. 146 – 201 €</strong> – ohne extra Auslands-Überweisungen!
+      <div class="fam-note-box">
+        💡 <strong>Ganz entspannt zur Aufteilung:</strong> Oben steht euer Anteil für Mutti &amp; Papi groß vorne und die Gesamtsumme für uns alle drei daneben. In Kuala Lumpur teilen wir uns eine große <strong>78-m²-Hotel-Suite mit 2 getrennten Schlafzimmern, 2 Bädern und Waschmaschine</strong> (2/3 euer Anteil, 1/3 meiner). Wie wir meinen Anteil genau regeln, besprechen wir ganz in Ruhe am Telefon!
+      </div>
+
+      <div class="reset-row no-print" style="margin-top: 12px;">
+        <button type="button" id="reset-fam-btn" class="btn-text-subtle">Auswahl auf Start-Vorschlag zurücksetzen</button>
       </div>
     </section>
 
-    <!-- Section 3: Complete Turnkey 29-Night Itinerary -->
-    <section id="itinerary-section" class="section">
+    <!-- 5. Wetter & Koffer in einem Satz + Fürs gemeinsame Telefonat -->
+    <section id="call-section" class="section">
       <div class="section-header">
-        <span class="section-eyebrow">Alle Details im Überblick</span>
-        <h2>🗺️ Alle 6 Etappen mit Hotels &amp; Direktlinks</h2>
-        <p class="section-sub">
-          Von oben nach unten einfach durcharbeiten – jeder Flug, die Zugfahrt und jedes Hotel hat fertige Links mit euren echten <strong>2027er Daten</strong> und dem passenden Zahlungs-Badge.
-        </p>
+        <span class="section-eyebrow">Kurz notiert · Kein Stress</span>
+        <h2>☀️ Wetter &amp; 3 kleine Dinge fürs Telefonat</h2>
       </div>
 
-      <div id="itinerary-container" class="itinerary-container"></div>
-    </section>
-
-    <!-- Section 4: Compact Booking Master Table -->
-    <section id="master-checklist-section" class="section">
-      <div class="section-header">
-        <span class="section-eyebrow">Auf einen Blick · Zum Abhaken</span>
-        <h2>📋 Kompakte Buchungs-Liste (alle Links &amp; Preise)</h2>
-        <p class="section-sub">
-          Perfekt zum Vorlegen oder gemeinsamen Durchklicken. Häkchen werden nur lokal in eurem Browser gespeichert.
-        </p>
-      </div>
-
-      <div class="cheat-card">
-        <div id="master-checklist-cards" class="mobile-checklist-cards no-print"></div>
-        <div class="table-scroll master-table-wrap desktop-checklist-table">
-          <table class="data-table master-table">
-            <thead>
-              <tr>
-                <th>Datum</th>
-                <th>Baustein</th>
-                <th>Preis (2 P.)</th>
-                <th>Währung</th>
-                <th>Link</th>
-                <th>OK</th>
-              </tr>
-            </thead>
-            <tbody id="master-checklist-tbody"></tbody>
-          </table>
-        </div>
-        <div class="reset-row no-print" style="margin-top: 14px;">
-          <button type="button" id="copy-wa-btn" class="btn-text-subtle">📋 Zusammenfassung für WhatsApp kopieren</button>
-          <button type="button" id="reset-master-btn" class="btn-text-subtle">Häkchen &amp; Paket auf „Goldene Mitte“ zurücksetzen</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Visa & Arrival Cards -->
-    <section id="visa-box" class="section">
-      <div class="section-header">
-        <span class="section-eyebrow">Kurz vor Abflug · Kostenlos</span>
-        <h2>🛂 Einreise &amp; Online-Anmeldungen (deutscher Pass)</h2>
-      </div>
       <div class="info-grid-2">
         <div class="info-card info-weather">
-          <div class="info-icon" aria-hidden="true">✅</div>
+          <div class="info-icon" aria-hidden="true">🧳</div>
           <div>
-            <h3>Alle 4 Länder visafrei!</h3>
+            <h3>Wetter &amp; Koffer in einem Satz</h3>
             <p>
-              <strong>Vietnam:</strong> 45 Tage visafrei · <strong>Singapur, Malaysia &amp; Brunei:</strong> je 90 Tage visafrei. Reisepass muss bei Einreise noch mind. 6 Monate gültig sein!
+              In <strong>Da Nang</strong> sind es im Januar angenehme <strong>20–25 °C</strong> (eine leichte Jacke für abends einpacken), auf der restlichen Reise erwarten euch sommerlich warme <strong>30–33 °C</strong> – und in Kuala Lumpur haben wir eine eigene Waschmaschine in der Suite!
             </p>
           </div>
         </div>
-        <div class="info-card info-bank">
-          <div class="info-icon" aria-hidden="true">📝</div>
-          <div>
-            <h3>3 kostenlose Online-Karten (ab 3 Tage vorher)</h3>
-            <p class="visa-links-stack">
-              <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener" class="visa-link-btn"><strong>SG Arrival Card</strong> (Singapur) ↗</a>
-              <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener" class="visa-link-btn"><strong>Malaysia Digital Arrival Card</strong> (MDAC) ↗</a>
-              <a href="https://www.imm.gov.bn/" target="_blank" rel="noopener" class="visa-link-btn"><strong>E-Arrival Card</strong> (Brunei) ↗</a>
-            </p>
-            <div class="visa-jurek-note">✅ Füllt Jurek ab 3 Tage vorher kostenlos für euch aus &amp; schickt euch die Bestätigungen aufs Handy!</div>
-          </div>
+
+        <div class="fam-call-card">
+          <h3>📞 Wenn wir in Ruhe telefonieren</h3>
+          <ul>
+            <li><strong>Muttis größter Wunsch:</strong> Überleg mal, worauf du dich am meisten freust – das bauen wir auf jeden Fall mit ein!</li>
+            <li><strong>Brunei oder Penang &amp; Hotels:</strong> Schaut einfach nach Bauchgefühl, welche Hotels und Zimmer euch am besten gefallen.</li>
+            <li><strong>Für später:</strong> Ein kurzer Blick auf eure Reisepässe (gültig bis mind. Mitte August 2027) und ob bestimmte Medikamente mitkommen.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -233,20 +570,34 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Mit ❤️ zusammengestellt von Jurek · Alle Preise sind grobe Richtwerte (Stand Dez 2026) für 2 Personen. Flugtage (insb. Royal Brunei BI 383 sonntags) vor dem endgültigen Kauf kurz live prüfen!</p>
+      <p>Mit ❤️ zusammengestellt von Jurek · Alle Preise sind ehrliche Richtwerte für Mutti, Papi &amp; Jurek (Stand Dezember 2026) und werden vor dem Buchen noch einmal tagesaktuell geprüft.</p>
     </div>
   </footer>
 
   <div class="sticky-bottom-bar no-print">
     <div class="sticky-progress">
-      <span id="sticky-total-text">Vorab: 3.449 € (29N)</span>
-      <span id="sticky-progress-text" class="sticky-likes">0 von 11 Bausteinen gebucht</span>
+      <span id="sticky-parents-text">Eltern vorab: 3.532 €</span>
+      <span id="sticky-mode-text" class="sticky-likes">Mit Brunei · 29 Nächte</span>
     </div>
-    <a href="#booking-assistant-section" class="btn btn-confirm-sm">Zum Assistenten</a>
+    <a href="#costs-section" class="btn btn-confirm-sm">Zu den Kosten</a>
+  </div>
+
+  <!-- Lightbox Modal zum Groß-Ansehen der Zimmerfotos -->
+  <div id="fam-lightbox" class="fam-lightbox no-print" role="dialog" aria-modal="true" aria-label="Foto-Ansicht">
+    <div class="fam-lb-top">
+      <span id="fam-lb-title" class="fam-lb-title">Hotel-Foto</span>
+      <button type="button" id="fam-lb-close" class="fam-lb-close">✕ Schließen</button>
+    </div>
+    <div class="fam-lb-stage">
+      <button type="button" id="fam-lb-prev" class="fam-gal-nav fam-gal-prev" aria-label="Vorheriges Foto">‹</button>
+      <img id="fam-lb-img" class="fam-lb-img" src="" alt="" />
+      <button type="button" id="fam-lb-next" class="fam-gal-nav fam-gal-next" aria-label="Nächstes Foto">›</button>
+    </div>
+    <div id="fam-lb-cap" class="fam-lb-cap"></div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="reiseplan.js?v=17"></script>
+  <script src="reiseplan.js?v=24"></script>
 </body>
 </html>

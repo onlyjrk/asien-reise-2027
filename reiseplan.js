@@ -1,1483 +1,1131 @@
-/* Asien-Reise 2027 – Komplett-Reiseplan (buchungsfertig)
- * Wichtig: nutzt ausschließlich lokales localStorage und schreibt NICHT in Firebase!
+/* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
+ * 1 Plan mit 1 klarem Umschalter: Brunei (vor Ramadan) oder Penang (vor CNY/Ramadan).
+ * Swipeable Hotel- & Zimmer-Galerien + nur 1 Booking.com-Link pro Hotel.
+ * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const MASTER_STORAGE_KEY = 'asien_reise_2027_masterplan_v1';
-const DAILY_POCKET_MONEY_EUR = 890; // Grob für 2 Pers., 29 Tage: Streetfood, Grab, Eintritte
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v24';
+const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
+const PARENTS_POCKET_EUR = 1650; // Realistischer Richtwert für 2 Pers. über 29 Tage inkl. Reserve
 
-const HOTEL_CATALOG = {
-  ibis_saigon: {
-    id: 'ibis_saigon',
-    name: 'ibis Saigon Airport',
-    city: 'Ho Chi Minh City',
-    stars: '4★',
-    rating: '4,2 / 5',
-    rateEur: 75,
-    image: 'assets/hotels/ibis_saigon.jpg',
-    address: '2 Hong Ha St, Tan Binh, Saigon',
-    highlight: '5 Min. zum Terminal · Rooftop-Pool & gutes Frühstück',
-    meals: 'Frühstück inkl./buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=ibis+Saigon+Airport+2+Hong+Ha',
-    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/ibis-saigon-airport_2/hotel/ho-chi-minh-city-vn.html',
-    officialUrl: 'https://all.accor.com/hotel/9468/index.de.shtml'
-  },
+const FAM_HOTELS = {
+  // 1. Saigon Start (1N · Eltern 1 Zimmer)
   holiday_inn_sgn: {
     id: 'holiday_inn_sgn',
     name: 'Holiday Inn & Suites Saigon Airport',
-    city: 'Ho Chi Minh City',
     stars: '5★',
-    rating: '4,5 / 5',
-    rateEur: 105,
-    image: null,
-    placeholderIcon: '🏊',
-    placeholderNote: '50m-Pool · ca. 5 Min. per Auto/Shuttle zum Flughafen SGN',
-    address: '18E Cong Hoa St, Tan Binh, Saigon',
-    highlight: '50m-Pool, große moderne Zimmer & Top-Frühstück',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Suites+Saigon+Airport+18E+Cong+Hoa',
-    bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/holiday-inn-hotel-and-suites-saigon-airport/hotel/ho-chi-minh-city-vn.html',
-    officialUrl: 'https://www.ihg.com/holidayinn/hotels/de/de/ho-chi-minh-city/sgnhi/hoteldetail'
+    tag: '🏊 50m-Pool · große 28-m²-Zimmer',
+    roomNote: '1 großes Eltern-Zimmer (28 m²) · entspannt ankommen',
+    verifiedNights: 1,
+    parentsEur: 133,
+    jurekEur: 0,
+    photos: [
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.jpg', cap: '🏊 Großer 50m-Außenpool' },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.jpg', cap: '🛏️ Modernes 28-m²-Zimmer' },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.jpg', cap: '✨ Wohnbereich & Komfort' },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.jpg', cap: '🏨 Hotel-Außenansicht' }
+    ],
+    address: 'Ca. 5–10 Min. vom Flughafen Saigon',
+    highlight: 'Große moderne Zimmer, 50m-Außenpool & starkes Frühstücksbuffet',
+    bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
   },
-  haian: {
-    id: 'haian',
-    name: 'HAIAN Beach Hotel & Spa',
-    city: 'Da Nang',
+  ibis_saigon: {
+    id: 'ibis_saigon',
+    name: 'ibis Saigon Airport',
     stars: '4★',
-    rating: '4,4 / 5',
-    rateEur: 57,
-    image: 'assets/hotels/haian.webp',
-    address: '278 Vo Nguyen Giap St, My Khe Beach, Da Nang',
-    highlight: '22. Stock Rooftop-Infinity-Pool direkt am Meer',
-    meals: 'Frühstück inkl.',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=HAIAN+Beach+Hotel+Spa+278+Vo+Nguyen+Giap+Da+Nang',
-    bookingUrl: 'https://www.booking.com/hotel/vn/hai-an-beach-amp-spa.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/haian-beach-hotel-spa/hotel/da-nang-vn.html',
-    officialUrl: 'https://haianbeachhotelspa.com/'
+    tag: '💚 Günstig · 5 Min. vom Terminal',
+    roomNote: '1 Eltern-Zimmer · nach dem langen Flug sofort ins Bett',
+    verifiedNights: 1,
+    parentsEur: 74,
+    jurekEur: 0,
+    photos: [
+      { src: 'assets/hotels/ibis_saigon.jpg', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)' }
+    ],
+    address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
+    highlight: 'Perfekt zum kurzen Ankommen & Ausschlafen · Rooftop-Pool & gutes Frühstück',
+    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
   },
-  sala: {
-    id: 'sala',
+
+  // 2. Da Nang (8N · Eltern 1 Zimmer · Jurek wohnt zu Hause = 0 €!)
+  sala_danang: {
+    id: 'sala_danang',
     name: 'Sala Danang Beach Hotel',
-    city: 'Da Nang',
-    stars: '4★+',
-    rating: '4,5 / 5',
-    rateEur: 68,
-    image: 'assets/hotels/sala.jpg',
-    address: '36 Lam Hoanh St, Phuoc My, Son Tra, Da Nang',
-    highlight: '25. Stock Rooftop-Pool · 1 Min. zum Strand',
-    meals: 'Frühstück inkl.',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sala+Danang+Beach+Hotel+36+Lam+Hoanh+Da+Nang',
-    bookingUrl: 'https://www.booking.com/hotel/vn/sala-danang-beach.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/sala-danang-beach-hotel/hotel/da-nang-vn.html',
-    officialUrl: 'https://saladanangbeachhotel.com/'
+    stars: '4★+ Strand',
+    tag: '🏖️ 1 Min. Strand · 25. Stock Pool',
+    roomNote: '1 Eltern-Zimmer mit Frühstück · Jurek wohnt nebenan (0 €)',
+    verifiedNights: 9,
+    parentsEur: 560,
+    jurekEur: 0,
+    photos: [
+      { src: 'assets/hotels/gallery/sala_danang/2.jpg', cap: '🛏️ Deluxe-Zimmer mit vollem Meerblick!' },
+      { src: 'assets/hotels/sala.jpg', cap: '🏊 25. Stock Rooftop-Infinity-Pool' },
+      { src: 'assets/hotels/gallery/sala_danang/1.jpg', cap: '🏖️ Hotel direkt am My Khe Strand' },
+      { src: 'assets/hotels/gallery/sala_danang/3.jpg', cap: '🛏️ Balkon- & Familienzimmer' },
+      { src: 'assets/hotels/gallery/sala_danang/4.jpg', cap: '🌅 Ausblick & Atmosphäre' }
+    ],
+    address: 'Direkt am My Khe Beach (1 Min. zum Sandstrand!)',
+    highlight: 'Muttis Strand-Wunsch: Hochhaus am Meer, 25. Stock Rooftop-Pool & Frühstück inkl.',
+    bookingUrl: 'https://www.booking.com/hotel/vn/sala-danang-beach.de.html'
   },
-  melia: {
-    id: 'melia',
-    name: 'Meliá Vinpearl Danang Riverfront',
-    city: 'Da Nang',
-    stars: '5★',
-    rating: '4,9 / 5',
-    rateEur: 75,
-    image: 'assets/hotels/melia.jpg',
-    address: '341 Tran Hung Dao St, Han River, Da Nang',
-    highlight: '36 Etagen · beheizter Indoor-Pool (super im Januar!)',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Melia+Vinpearl+Danang+Riverfront+341+Tran+Hung+Dao',
-    bookingUrl: 'https://www.booking.com/hotel/vn/melia-vinpearl-danang-riverfont.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/vinpearl-condotel-riverfront-da-nang/hotel/da-nang-vn.html',
-    officialUrl: 'https://www.melia.com/en/hotels/vietnam/da-nang/melia-vinpearl-danang-riverfront'
-  },
-  sheraton: {
-    id: 'sheraton',
+  sheraton_danang: {
+    id: 'sheraton_danang',
     name: 'Four Points by Sheraton Danang',
-    city: 'Da Nang',
-    stars: '5★ Marriott',
-    rating: '4,5 / 5',
-    rateEur: 95,
-    image: 'assets/hotels/sheraton.jpg',
-    address: '118–120 Vo Nguyen Giap St, Phuoc My, Da Nang',
-    highlight: '36. Stock Rooftop-Pool · höchstes Strandhotel',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Four+Points+by+Sheraton+Danang+118+Vo+Nguyen+Giap',
-    bookingUrl: 'https://www.booking.com/hotel/vn/four-points-by-sheraton-danang.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/four-points-by-sheraton-danang/hotel/da-nang-vn.html',
-    officialUrl: 'https://www.marriott.com/en-hotels/dadfp-four-points-danang/overview/'
+    stars: '5★ Strand',
+    tag: '🏖️ 36. Stock Rooftop-Pool · Strand',
+    roomNote: '1 Eltern-Zimmer hoch oben mit eigenem Balkon · Jurek wohnt zu Hause',
+    verifiedNights: 1,
+    parentsEur: 95,
+    jurekEur: 0,
+    photos: [
+      { src: 'assets/hotels/gallery/sheraton_danang/2.jpg', cap: '🛏️ Deluxe-Zimmer mit Balkon' },
+      { src: 'assets/hotels/sheraton.jpg', cap: '🏊 36. Stock Rooftop-Infinity-Pool' },
+      { src: 'assets/hotels/gallery/sheraton_danang/3.jpg', cap: '🛏️ Zimmer-Ansicht & Ausblick' },
+      { src: 'assets/hotels/gallery/sheraton_danang/4.jpg', cap: '🛏️ Superior-Zimmer' },
+      { src: 'assets/hotels/gallery/sheraton_danang/1.jpg', cap: '🏖️ Hochhaus direkt an der Strandpromenade' }
+    ],
+    address: 'Vo Nguyen Giap Strandpromenade, My Khe Beach',
+    highlight: 'Eines der höchsten Strandhotels in Da Nang (36. Stock Pool) – 5★-Luxus direkt am Meer',
+    bookingUrl: 'https://www.booking.com/hotel/vn/four-points-by-sheraton-danang.de.html'
   },
-  ibis_albert: {
-    id: 'ibis_albert',
-    name: 'ibis Styles Singapore Albert',
-    city: 'Singapore',
-    stars: '3★+',
-    rating: '4,0 / 5',
-    rateEur: 130,
-    image: 'assets/hotels/ibis_albert.jpg',
-    address: '175 Albert Street, Bugis/Rochor, Singapur 189970',
-    highlight: '2 Min. zur Rochor MRT · Außenpool (4. Stock)',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=ibis+Styles+Singapore+Albert+175+Albert+Street+Singapore',
-    bookingUrl: 'https://www.booking.com/hotel/sg/ibis-styles-singapore-albert.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/ibis-styles-singapore-albert/hotel/singapore-sg.html',
-    officialUrl: 'https://all.accor.com/'
+  melia_danang: {
+    id: 'melia_danang',
+    name: 'Meliá Vinpearl Danang Riverfront',
+    stars: '5★ Hochhaus',
+    tag: '🏊 36 Etagen + Indoor-Pool',
+    roomNote: '41 m² mit Balkon am Fluss · überdachter Innenpool im Januar',
+    verifiedNights: 9,
+    parentsEur: 732,
+    jurekEur: 0,
+    photos: [
+      { src: 'assets/hotels/melia.jpg', cap: '🏨 36-Etagen-Hochhaus am Han River (41-m²-Zimmer & Indoor-Pool)' }
+    ],
+    address: 'Han River · weiter Blick über Da Nang & Drachenbrücke',
+    highlight: 'Große 41-m²-Zimmer mit Balkon und überdachter Innenpool für kühle Januartage',
+    bookingUrl: 'https://www.booking.com/hotel/vn/melia-vinpearl-danang-riverfont.de.html'
+  },
+  dolphin_danang: {
+    id: 'dolphin_danang',
+    name: 'Dolphin Hotel & Apartment',
+    stars: '4★ · 9,2/10',
+    tag: '💚 Spar-Tipp · 40 m² + Sauna & Fr.',
+    roomNote: 'Großes 40-m²-Studio für Eltern inkl. Frühstück · spart über 200 €!',
+    verifiedNights: 9,
+    parentsEur: 319,
+    jurekEur: 0,
+    photos: [],
+    icon: '🐬',
+    address: 'Strandviertel Da Nang (wenige Minuten zum Meer)',
+    highlight: 'Riesiges 40-m²-Zimmer, Frühstück & Sauna inkl. – sehr günstig im kühleren Januar (Zimmerfotos unten auf Booking.com)',
+    bookingUrl: 'https://www.booking.com/hotel/vn/dolphin-and-apartment.de.html'
+  },
+
+  // 3. Singapur (5N · 2 getrennte Zimmer)
+  village_bugis: {
+    id: 'village_bugis',
+    name: 'Village Hotel Bugis',
+    stars: '4★',
+    tag: '⭐ Große 32-m²-Zimmer · Pool & MRT',
+    roomNote: '2 getrennte 32-m²-Zimmer mit großem Fenster (bequem Platz für Koffer!)',
+    verifiedNights: 5,
+    parentsEur: 745,
+    jurekEur: 745,
+    photos: [
+      { src: 'assets/hotels/gallery/village_bugis/2.jpg', cap: '🛏️ Großes 32-m²-Deluxe-Zimmer mit Fenster' },
+      { src: 'assets/hotels/gallery/village_bugis/1.jpg', cap: '🏨 Hotel & Lage im Viertel Bugis' },
+      { src: 'assets/hotels/gallery/village_bugis/3.jpg', cap: '🛏️ Zimmer-Ansicht & Sitzbereich' },
+      { src: 'assets/hotels/gallery/village_bugis/4.jpg', cap: '🛁 Helles Bad & Raumgefühl' }
+    ],
+    address: 'Bugis / Kampong Glam · 5 Min. zur U-Bahn (MRT)',
+    highlight: 'Riesige 32-m²-Zimmer (in Singapur sehr selten!), Außenpool und tolle zentrale Lage',
+    bookingUrl: 'https://www.booking.com/hotel/sg/golden-landmark.de.html'
   },
   mercure_bugis: {
     id: 'mercure_bugis',
     name: 'Mercure Singapore Bugis',
-    city: 'Singapore',
     stars: '4★',
-    rating: '4,2 / 5',
-    rateEur: 175,
-    image: 'assets/hotels/mercure_bugis.jpg',
-    address: '122 Middle Road, Bugis, Singapur 188973',
-    highlight: '7. Stock Infinity-Pool · direkt beim Albert Hawker',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mercure+Singapore+Bugis+122+Middle+Road+Singapore',
-    bookingUrl: 'https://www.booking.com/hotel/sg/mercure-singapore-bugis.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/mercure-singapore-bugis/hotel/singapore-sg.html',
-    officialUrl: 'https://www.mercure-singapore-bugis.com/'
+    tag: '🏊 7. Stock Infinity-Pool',
+    roomNote: '2 getrennte moderne Zimmer · direkt beim Hawker Center',
+    verifiedNights: 5,
+    parentsEur: 875,
+    jurekEur: 875,
+    photos: [
+      { src: 'assets/hotels/gallery/mercure_bugis/1.jpg', cap: '🛏️ Modernes Queen-Zimmer' },
+      { src: 'assets/hotels/mercure_bugis.jpg', cap: '🏊 Infinity-Pool im 7. Stock' },
+      { src: 'assets/hotels/gallery/mercure_bugis/2.jpg', cap: '🛏️ Signature Loft-Zimmer' },
+      { src: 'assets/hotels/gallery/mercure_bugis/3.jpg', cap: '🛏️ Executive Loft-Ansicht' }
+    ],
+    address: '122 Middle Road, Bugis · 5 Min. zur MRT',
+    highlight: 'Beliebtes 4★-Hotel mit schönem Infinity-Pool im 7. Stock und vielen Restaurants vor der Tür',
+    bookingUrl: 'https://www.booking.com/hotel/sg/mercure-singapore-bugis.de.html'
   },
   jen_orchard: {
     id: 'jen_orchard',
     name: 'JEN Singapore Orchardgateway (Shangri-La)',
-    city: 'Singapore',
-    stars: '4★+',
-    rating: '4,4 / 5',
-    rateEur: 220,
-    image: 'assets/hotels/jen_orchard.jpg',
-    address: '277 Orchard Road, Somerset, Singapur 238858',
-    highlight: '47m Rooftop-Infinity-Pool (19. Stock) · Somerset MRT',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=JEN+Singapore+Orchardgateway+277+Orchard+Road+Singapore',
-    bookingUrl: 'https://www.booking.com/hotel/sg/jen-orchardgateway-singapore.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/hotel-jen-orchardgateway-singapore-h28027311/hotel/singapore-sg.html',
-    officialUrl: 'https://www.shangri-la.com/en/singapore/jenorchardgateway/'
+    stars: '4★+ Komfort',
+    tag: '✨ 47m-Infinity-Pool (19. Stock)',
+    roomNote: '2 getrennte 27–32-m²-Zimmer · Aufzug direkt in die U-Bahn!',
+    verifiedNights: 5,
+    parentsEur: 895,
+    jurekEur: 895,
+    photos: [
+      { src: 'assets/hotels/jen_orchard.jpg', cap: '🏊 47m-Dachpool über Singapur (19. Stock)' }
+    ],
+    address: 'Orchard Road · direkter Lift zur Somerset MRT',
+    highlight: 'Spektakulärer 47m-Dachpool über Singapur und komplett regengeschützter Zugang zur U-Bahn',
+    bookingUrl: 'https://www.booking.com/hotel/sg/jen-orchardgateway-singapore.de.html'
   },
-  sleeping_lion: {
-    id: 'sleeping_lion',
-    name: 'Sleeping Lion Suites',
-    city: 'Kuala Lumpur',
-    stars: '4★',
-    rating: '4,2 / 5',
-    rateEur: 65,
-    image: 'assets/hotels/sleeping_lion.jpg',
-    address: '5 Jalan Walter Granier, Bukit Bintang, 55100 KL',
-    highlight: '37. Stock Infinity-Pool · 5 Min. Jalan Alor Streetfood',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sleeping+Lion+Suites+5+Jalan+Walter+Granier+Kuala+Lumpur',
-    bookingUrl: 'https://www.booking.com/hotel/my/sleeping-lion-suites-hotel-kuala-lumpur.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/sleeping-lion-suites-bukit-bintang-h46950615/hotel/kuala-lumpur-my.html',
-    officialUrl: 'https://www.sleepinglionsuites.com/'
+  ibis_albert: {
+    id: 'ibis_albert',
+    name: 'ibis Styles Singapore Albert',
+    stars: '3★+',
+    tag: '💚 Spar-Tipp · Pool & 2 Min. MRT',
+    roomNote: '2 getrennte kompakte Zimmer · spart ca. 95 € pro Zimmer',
+    verifiedNights: 5,
+    parentsEur: 650,
+    jurekEur: 650,
+    photos: [
+      { src: 'assets/hotels/ibis_albert.jpg', cap: '🏨 ibis Styles Albert (Außenpool & zentrale Lage)' }
+    ],
+    address: 'Albert Street, Bugis/Rochor · 2 Min. zur Rochor MRT',
+    highlight: 'Günstige, saubere Option mit Außenpool im 4. Stock und nur 2 Min. zur U-Bahn',
+    bookingUrl: 'https://www.booking.com/hotel/sg/ibis-styles-singapore-albert.de.html'
   },
-  face_suites: {
-    id: 'face_suites',
-    name: 'The Face Suites / Platinum (KLCC)',
-    city: 'Kuala Lumpur',
-    stars: '5★',
-    rating: '4,4 / 5',
-    rateEur: 80,
-    image: 'assets/hotels/face_suites.webp',
-    address: '1020 Jalan Sultan Ismail, KLCC, 50250 KL',
-    highlight: '51. Stock 38m-Pool mit direktem Petronas-Blick!',
-    meals: 'Frühstück optional / Cafés nebenan',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Face+Suites+1020+Jalan+Sultan+Ismail+Kuala+Lumpur',
-    bookingUrl: 'https://www.booking.com/hotel/my/the-face-suites.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/the-face-suites-kuala-lumpur/hotel/kuala-lumpur-my.html',
-    officialUrl: 'https://www.thefacehospitality.com/'
-  },
-  capri_kl: {
-    id: 'capri_kl',
-    name: 'Capri by Fraser, Bukit Bintang',
-    city: 'Kuala Lumpur',
-    stars: '4★+',
-    rating: '4,4 / 5',
-    rateEur: 95,
-    image: 'assets/hotels/capri_kl.jpg',
-    address: '160 Jalan Imbi, Bukit Bintang, 55100 KL',
-    highlight: '41. Stock Salzwasser-Infinity-Pool · großes Frühstück',
-    meals: 'Frühstück buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Capri+by+Fraser+Bukit+Bintang+160+Jalan+Imbi+Kuala+Lumpur',
-    bookingUrl: 'https://www.booking.com/hotel/my/capri-by-fraser-bukit-bintang.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/capri-by-fraser-bukit-bintang/hotel/kuala-lumpur-my.html',
-    officialUrl: 'https://www.frasershospitality.com/en/malaysia/kuala-lumpur/capri-by-fraser-bukit-bintang/'
-  },
-  rizqun: {
-    id: 'rizqun',
+
+  // 4A. Brunei (3N · 31.01.–03.02., vor Ramadan!)
+  rizqun_brunei: {
+    id: 'rizqun_brunei',
     name: 'The Rizqun International Hotel',
-    city: 'Bandar Seri Begawan',
     stars: '4★+',
-    rating: '4,3 / 5',
-    rateEur: 85,
-    image: null,
-    placeholderIcon: '🕌',
-    placeholderNote: 'Direkt an The Mall (Gadong) · Außenpool & großes Frühstück',
-    address: 'Abdul Razak Complex, Gadong, Bandar Seri Begawan',
-    highlight: 'Außenpool, Sauna & viele Restaurants direkt im Haus',
-    meals: 'Frühstück inkl.',
-    note: 'Falls Booking.com für 10.–14.02.2027 voll anzeigt: auf Agoda ausweichen oder unten in Etappe 5 aufs Radisson wechseln.',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Rizqun+International+Hotel+Gadong+Brunei',
-    bookingUrl: 'https://www.booking.com/hotel/bn/po-the-rizqun-international-hotel.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/the-rizqun-international-hotel-h98899575/hotel/bandar-seri-begawan-bn.html',
-    officialUrl: 'https://www.rizquninternational.com/'
+    tag: '🏬 Große 36-m²-Zimmer · Pool & Mall',
+    roomNote: '2 getrennte große Zimmer · viele Restaurants direkt im Haus',
+    verifiedNights: 3,
+    parentsEur: 401,
+    jurekEur: 401,
+    photos: [
+      { src: 'assets/hotels/gallery/rizqun_brunei/2.jpg', cap: '🛏️ Großzügiges Zimmer & Sitzbereich' },
+      { src: 'assets/hotels/gallery/rizqun_brunei/1.jpg', cap: '🏨 Hotel & direkte Mall-Anbindung' },
+      { src: 'assets/hotels/gallery/rizqun_brunei/3.jpg', cap: '🛏️ Helles Deluxe-Zimmer' },
+      { src: 'assets/hotels/gallery/rizqun_brunei/4.jpg', cap: '✨ Suite- & Wohnbereich' }
+    ],
+    address: 'Gadong · direkt verbunden mit The Mall & nah am Nachtmarkt',
+    highlight: 'Große Zimmer, schöner Außenpool und trockenen Fußes zu Cafés & Restaurants',
+    bookingUrl: 'https://www.booking.com/hotel/bn/po-the-rizqun-international-hotel.de.html'
   },
   radisson_brunei: {
     id: 'radisson_brunei',
     name: 'Radisson Hotel Brunei Darussalam',
-    city: 'Bandar Seri Begawan',
     stars: '4★+',
-    rating: '4,4 / 5',
-    rateEur: 98,
-    image: 'assets/hotels/radisson_brunei.jpg',
-    address: 'Jalan Tasek, Bandar Seri Begawan BS8211',
-    highlight: 'Zentrum · Pool, Top-Frühstück & 5 Min. zur goldenen Moschee',
-    meals: 'Frühstück inkl./buchbar',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Radisson+Hotel+Brunei+Darussalam+Jalan+Tasek',
-    bookingUrl: 'https://www.booking.com/hotel/bn/radisson-brunei-darussalam.de.html',
-    agodaUrl: 'https://www.agoda.com/de-de/radisson-hotel-brunei/hotel/bandar-seri-begawan-bn.html',
-    officialUrl: 'https://www.radissonhotels.com/'
+    tag: '⭐ Zentrum · Pool · 5 Min. Moschee',
+    roomNote: '2 getrennte 32-m²-Zimmer im selben Hotel',
+    verifiedNights: 3,
+    parentsEur: 365,
+    jurekEur: 365,
+    photos: [
+      { src: 'assets/hotels/radisson_brunei.jpg', cap: '🏊 Garten-Pool & Zentrum Bandar Seri Begawan' }
+    ],
+    address: 'Zentrum Bandar Seri Begawan · 5 Min. zur Goldenen Moschee',
+    highlight: 'Sehr gepflegtes Haus mit schönem Garten-Pool, gutem Frühstück & bester Lage',
+    bookingUrl: 'https://www.booking.com/hotel/bn/radisson-brunei-darussalam.de.html'
+  },
+  empire_brunei: {
+    id: 'empire_brunei',
+    name: 'The Empire Brunei (Palast-Resort)',
+    stars: '5★ Palast',
+    tag: '👑 60-m²-Traumzimmer am Meer',
+    roomNote: '2 getrennte 60-m²-Zimmer mit Balkon · einmaliges Palast-Erlebnis',
+    verifiedNights: 3,
+    parentsEur: 783,
+    jurekEur: 783,
+    photos: [
+      { src: 'assets/hotels/gallery/empire_brunei/1.jpg', cap: '🏰 Palast-Anlage & Pool-Landschaft' },
+      { src: 'assets/hotels/gallery/empire_brunei/2.jpg', cap: '🛏️ 60-m²-Meerblick-Zimmer' },
+      { src: 'assets/hotels/gallery/empire_brunei/3.jpg', cap: '🛏️ Deluxe-Zimmer mit Balkon' },
+      { src: 'assets/hotels/gallery/empire_brunei/4.jpg', cap: '🌅 Eigener Sonnenuntergangs-Strand' }
+    ],
+    address: 'Küste bei Bandar Seri Begawan (ca. 20 Min. ins Zentrum)',
+    highlight: 'Ehemaliges Sultans-Gästehaus mit Marmor-Lobby, 4 Pools & eigenem Strand',
+    bookingUrl: 'https://www.booking.com/hotel/bn/the-empire-country-club.de.html'
+  },
+
+  // 4B. Penang (5N · 31.01.–05.02.)
+  royale_penang: {
+    id: 'royale_penang',
+    name: 'Royale Chulan Penang',
+    stars: '4★ Heritage',
+    tag: '⭐ Altstadt-Charme & Pool (8,7/10)',
+    roomNote: '2 getrennte 28–35-m²-Zimmer · direkt an der UNESCO-Altstadt',
+    verifiedNights: 5,
+    parentsEur: 365,
+    jurekEur: 365,
+    photos: [
+      { src: 'assets/hotels/gallery/royale_penang/2.jpg', cap: '🛏️ Helles Heritage-Deluxe-Zimmer' },
+      { src: 'assets/hotels/gallery/royale_penang/1.jpg', cap: '🏨 Historisches Hotel am Hafen' },
+      { src: 'assets/hotels/gallery/royale_penang/3.jpg', cap: '🛏️ Geräumige Suite' },
+      { src: 'assets/hotels/gallery/royale_penang/4.jpg', cap: '☕ Heritage Lounge' }
+    ],
+    address: 'Weld Quay, George Town · direkt am Hafen & den Clan Jetties',
+    highlight: 'Wunderschönes historisches Gebäude mit Pool – Altstadt & berühmtes Essen direkt vor der Tür',
+    bookingUrl: 'https://www.booking.com/hotel/my/the-royale-bintang-penang.de.html'
+  },
+  g_kelawai: {
+    id: 'g_kelawai',
+    name: 'G Hotel Kelawai',
+    stars: '5★ Modern',
+    tag: '✨ 24. Stock Infinity-Pool (9,1/10)',
+    roomNote: '2 getrennte 35-m²-Zimmer · schicker Dachpool',
+    verifiedNights: 5,
+    parentsEur: 555,
+    jurekEur: 555,
+    photos: [
+      { src: 'assets/hotels/gallery/g_kelawai/3.jpg', cap: '🏨 Modernes 5★-Hochhaus am Gurney Drive' },
+      { src: 'assets/hotels/gallery/g_kelawai/2.jpg', cap: '✨ Schicke Designer-Lobby' }
+    ],
+    address: 'Gurney Drive, Penang · zwischen 2 großen Malls',
+    highlight: 'Modernes 5★-Hotel mit tollem Infinity-Pool im 24. Stock und viel Ruhe',
+    bookingUrl: 'https://www.booking.com/hotel/my/g-kelawai.de.html'
+  },
+
+  // 5. Kuala Lumpur (8N bei Brunei / 6N bei Penang)
+  oasia_kl: {
+    id: 'oasia_kl',
+    name: 'Oasia Suites KLCC (78 m² Suite · 2 Schlafz.)',
+    stars: '4★ Hotel-Suite',
+    tag: '⭐ 2 Schlafzimmer, 2 Bäder & Waschmaschine!',
+    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (echte Rezeption, 2 getrennte Schlafzimmer & 2 Bäder)',
+    isSuite: true,
+    verifiedNights: 9,
+    totalEur: 921,
+    photos: [
+      { src: 'assets/hotels/gallery/oasia_kl/2.jpg', cap: '🛏️ Schlafzimmer 1 (2-Bed Junior Suite, 78 m²)' },
+      { src: 'assets/hotels/gallery/oasia_kl/1.jpg', cap: '🏊 Rooftop-Pool mit Blick auf den KL Tower' },
+      { src: 'assets/hotels/gallery/oasia_kl/3.jpg', cap: '🛋️ Wohnzimmer & 2. Schlafzimmer' },
+      { src: 'assets/hotels/gallery/oasia_kl/4.jpg', cap: '🛁 2 eigene Bäder & Waschmaschine/Trockner' }
+    ],
+    address: 'Zentrum KLCC · ruhige grüne Lage nahe KL Tower & Petronas Towers',
+    highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine/Trockner & Dachpool!',
+    bookingUrl: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html'
+  },
+  ibis_klcc: {
+    id: 'ibis_klcc',
+    name: 'ibis Kuala Lumpur City Centre',
+    stars: '4★ Hotel',
+    tag: '🏊 Dach-Infinity-Pool · 2 Zimmer',
+    roomNote: '2 komplett getrennte Hotelzimmer (22–30 m²)',
+    verifiedNights: 9,
+    parentsEur: 441,
+    jurekEur: 440,
+    photos: [
+      { src: 'assets/hotels/gallery/ibis_klcc/2.jpg', cap: '🛏️ Modernes Deluxe-Zimmer' },
+      { src: 'assets/hotels/gallery/ibis_klcc/1.jpg', cap: '🏊 Rooftop-Infinity-Pool über KL' },
+      { src: 'assets/hotels/gallery/ibis_klcc/3.jpg', cap: '🛏️ Getrennte / Verbindungszimmer' },
+      { src: 'assets/hotels/gallery/ibis_klcc/4.jpg', cap: '🏨 Moderne Lobby' }
+    ],
+    address: 'KLCC · ca. 10 Min. zu den Petronas Towers',
+    highlight: 'Modernes Hotel mit schönem Infinity-Pool auf dem Dach und gutem Frühstück',
+    bookingUrl: 'https://www.booking.com/hotel/my/ibis-kuala-lumpur-city-centre.de.html'
+  },
+  sleeping_lion: {
+    id: 'sleeping_lion',
+    name: 'Sleeping Lion Suites',
+    stars: '4★ Hochhaus',
+    tag: '🏊 37. Stock Infinity-Pool · Bukit Bintang',
+    roomNote: '2 getrennte moderne Zimmer mitten im Geschehen',
+    verifiedNights: 1,
+    parentsEur: 65,
+    jurekEur: 65,
+    photos: [
+      { src: 'assets/hotels/sleeping_lion.jpg', cap: '🏊 37. Stock Infinity-Pool über KL' },
+      { src: 'assets/hotels/gallery/sleeping_lion/2.jpg', cap: '🛏️ Modernes Zimmer' },
+      { src: 'assets/hotels/gallery/sleeping_lion/3.jpg', cap: '🛏️ Zimmer-Ansicht' },
+      { src: 'assets/hotels/gallery/sleeping_lion/1.jpg', cap: '🏨 Hotel-Ansicht Bukit Bintang' }
+    ],
+    address: 'Bukit Bintang · 5 Min. zur berühmten Jalan Alor Streetfood-Straße',
+    highlight: 'Spektakulärer Infinity-Pool im 37. Stock, modern & super zentral',
+    bookingUrl: 'https://www.booking.com/hotel/my/sleeping-lion-suites-hotel-kuala-lumpur.de.html'
+  },
+  capri_kl: {
+    id: 'capri_kl',
+    name: 'Capri by Fraser, Bukit Bintang',
+    stars: '4★+ Hochhaus',
+    tag: '✨ 41. Stock Salzwasser-Infinity-Pool',
+    roomNote: '2 getrennte moderne Hochhaus-Zimmer mit weitem Ausblick',
+    verifiedNights: 1,
+    parentsEur: 95,
+    jurekEur: 95,
+    photos: [
+      { src: 'assets/hotels/capri_kl.jpg', cap: '🏊 41. Stock Salzwasser-Infinity-Pool' }
+    ],
+    address: 'Bukit Bintang · mittendrin bei Restaurants & Malls',
+    highlight: 'Traumhafter Salzwasser-Infinity-Pool im 41. Stock und großes Frühstücksbuffet',
+    bookingUrl: 'https://www.booking.com/hotel/my/capri-by-fraser-bukit-bintang.de.html'
+  },
+  pullman_klcc: {
+    id: 'pullman_klcc',
+    name: 'Pullman KLCC (97 m² 5★-Suite · 2 Schlafz.)',
+    stars: '5★ Suite',
+    tag: '💎 97 m² Luxus-Suite bei Pavilion KL',
+    roomNote: '1 gemeinsame 97-m²-Suite (2 Schlafzimmer, Küche & 5★-Pool)',
+    isSuite: true,
+    verifiedNights: 6,
+    totalEur: 1220,
+    photos: [
+      { src: 'assets/hotels/gallery/pullman_klcc/1.jpg', cap: '🛋️ Großzügiges 5★-Suite-Wohnzimmer' },
+      { src: 'assets/hotels/gallery/pullman_klcc/2.jpg', cap: '🏨 5★-Lobby direkt bei Pavilion KL' },
+      { src: 'assets/hotels/gallery/pullman_klcc/3.jpg', cap: '🍽️ Restaurant & Lounge' }
+    ],
+    address: 'Direkt gegenüber Pavilion KL (goldenes Dreieck)',
+    highlight: 'Sehr großzügige 5★-Hotel-Suite mit großer Pool-Landschaft und Top-Lage',
+    bookingUrl: 'https://www.booking.com/hotel/my/pullman-kuala-lumpur-city-centre-hotel-and-residences.de.html'
+  },
+
+  // 6. Saigon Finale mit Mekong-Delta (4N · 11.–15.02.)
+  liberty_saigon: {
+    id: 'liberty_saigon',
+    name: 'Liberty Central Saigon Riverside',
+    stars: '4★+ Zentrum',
+    tag: '⭐ Flussblick & Dachpool (District 1)',
+    roomNote: '2 getrennte Zimmer direkt am Saigon-Fluss im Zentrum',
+    verifiedNights: 4,
+    parentsEur: 380,
+    jurekEur: 380,
+    photos: [
+      { src: 'assets/hotels/gallery/liberty_saigon/1.jpg', cap: '🛏️ Zimmer mit traumhaftem Saigon-Flussblick!' },
+      { src: 'assets/hotels/gallery/liberty_saigon/2.jpg', cap: '🏊 Hotel & Dachpool im Zentrum' },
+      { src: 'assets/hotels/gallery/liberty_saigon/3.jpg', cap: '🛏️ Helles modernes Zimmer' },
+      { src: 'assets/hotels/gallery/liberty_saigon/4.jpg', cap: '✨ Innenbereich & Restaurant' }
+    ],
+    address: 'Ton Duc Thang, District 1 · direkt an der Flusspromenade',
+    highlight: 'Wunderschöner Abschluss mit Dachpool, Flussblick, tollen Restaurants & entspanntem Mekong-Delta-Ausflug',
+    bookingUrl: 'https://www.booking.com/hotel/vn/liberty-central-saigon-riverside-hotel.de.html'
+  },
+  holiday_inn_sgn_end: {
+    id: 'holiday_inn_sgn_end',
+    name: 'Holiday Inn & Suites Saigon',
+    stars: '5★ IHG',
+    tag: '🏊 50m-Außenpool · 28-m²-Zimmer',
+    roomNote: '2 getrennte große Zimmer · nah am Flughafen für den 15.02.',
+    verifiedNights: 1,
+    parentsEur: 133,
+    jurekEur: 133,
+    photos: [
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/1.jpg', cap: '🏊 Großer 50m-Außenpool' },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/3.jpg', cap: '🛏️ Modernes 28-m²-Zimmer' },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/4.jpg', cap: '✨ Wohnbereich & Komfort' },
+      { src: 'assets/hotels/gallery/holiday_inn_sgn/2.jpg', cap: '🏨 Hotel-Außenansicht' }
+    ],
+    address: 'Tan Binh · ca. 15–20 Min. ins Zentrum, 5 Min. zum Flughafen',
+    highlight: 'Riesiger 50m-Pool zum Erholen, große Zimmer und kurzer Weg zum Heimflug',
+    bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
+  },
+  ibis_saigon_end: {
+    id: 'ibis_saigon_end',
+    name: 'ibis Saigon Airport',
+    stars: '4★',
+    tag: '💚 Günstig · 5 Min. zum Terminal',
+    roomNote: '2 getrennte Zimmer · spart ca. 110 € pro Zimmer',
+    verifiedNights: 1,
+    parentsEur: 68,
+    jurekEur: 67,
+    photos: [
+      { src: 'assets/hotels/ibis_saigon.jpg', cap: '🏨 ibis Saigon Airport (Dachpool & Zimmer)' }
+    ],
+    address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
+    highlight: 'Einfache, saubere Lösung mit Rooftop-Pool und null Stress am Abflugmorgen',
+    bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
   }
 };
 
-const PRESETS = {
-  budget: {
-    label: '💚 Spar-Paket',
-    desc: 'Alle 4 Ziele, schöne Hotels mit Pool & Frühstück zum kleinsten Preis',
-    hotels: {
-      sgn_start: 'ibis_saigon',
-      danang: 'haian',
-      singapur: 'ibis_albert',
-      kl: 'sleeping_lion',
-      brunei: 'rizqun',
-      sgn_end: 'ibis_saigon'
-    }
-  },
-  balanced: {
-    label: '⭐ Goldene Mitte (Empfehlung)',
-    desc: 'Muttis & Papis Kompromiss: Top-Lage, starke Pools & bestes Preis-Leistung',
-    hotels: {
-      sgn_start: 'ibis_saigon',
-      danang: 'sala',
-      singapur: 'mercure_bugis',
-      kl: 'sleeping_lion',
-      brunei: 'radisson_brunei',
-      sgn_end: 'ibis_saigon'
-    }
-  },
-  comfort: {
-    label: '✨ Komfort-Paket',
-    desc: 'Maximale Höhe (36./41. Stock), 47m-Infinity-Pool in Singapur & 5★-Feeling',
-    hotels: {
-      sgn_start: 'holiday_inn_sgn',
-      danang: 'sheraton',
-      singapur: 'jen_orchard',
-      kl: 'capri_kl',
-      brunei: 'radisson_brunei',
-      sgn_end: 'holiday_inn_sgn'
-    }
-  }
+const STAGE_HOTEL_OPTIONS = {
+  sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
+  danang: ['sala_danang', 'sheraton_danang', 'melia_danang', 'dolphin_danang'],
+  singapur: ['village_bugis', 'mercure_bugis', 'jen_orchard', 'ibis_albert'],
+  brunei: ['rizqun_brunei', 'radisson_brunei', 'empire_brunei'],
+  penang: ['royale_penang', 'g_kelawai'],
+  kl: ['oasia_kl', 'ibis_klcc', 'sleeping_lion', 'capri_kl', 'pullman_klcc'],
+  sgn_end: ['liberty_saigon', 'holiday_inn_sgn_end', 'ibis_saigon_end']
 };
 
-const STOPS = [
-  {
-    id: 'sgn_start',
-    num: 1,
-    cityLabel: 'Saigon (Kurzstopp zum Ausschlafen)',
-    colorKey: 'saigon',
-    badge: '🛬 Ankunft Langstrecke',
-    dateLabel: (direct) => (direct ? 'So 17.01. (keine Übernachtung)' : 'So 17.01. – Mo 18.01.'),
-    checkIn: '2027-01-17',
-    checkOut: '2027-01-18',
-    nights: (direct) => (direct ? 0 : 1),
-    hotelOptions: ['ibis_saigon', 'holiday_inn_sgn'],
-    payMethod: 'fx',
-    payCurrency: 'VND',
-    payBadge: '💳 Direkt buchbar · in VND zahlen',
-    payHint: 'An der Kasse in VND abrechnen lassen (kein EUR-Checkout!).',
-    ownerMode: 'jurek',
-    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-    highlights: [
-      'Nach dem Langstreckenflug sofort duschen & ausschlafen (nur 5 Min. vom Terminal)',
-      'Abends lockere Pho-Suppe oder einfach früh schlafen gegen den Jetlag'
-    ],
-    transportBefore: null
-  },
-  {
-    id: 'danang',
-    num: 2,
-    cityLabel: 'Da Nang & Hoi An (bei Jurek)',
-    colorKey: 'danang',
-    badge: '🏖️ Start: Vietnam mit Jurek',
-    dateLabel: (direct) => (direct ? 'So 17.01. – Mi 27.01.' : 'Mo 18.01. – Mi 27.01.'),
-    checkIn: (direct) => (direct ? '2027-01-17' : '2027-01-18'),
-    checkOut: '2027-01-27',
-    nights: (direct) => (direct ? 10 : 9),
-    hotelOptions: ['haian', 'sala', 'melia', 'sheraton'],
-    payMethod: 'fx',
-    payCurrency: 'VND',
-    payBadge: '💳 Direkt buchbar · in VND zahlen',
-    payHint: 'In VND abrechnen lassen (kein EUR-Checkout!). Tipp im Januar: Meliá hat beheizten Indoor-Pool.',
-    ownerMode: 'jurek',
-    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-    highlights: [
-      'Zusammen mit Saigon genau 10 Nächte Vietnam zum Start – noch entspannt vor Tết!',
-      'Morgens: Altstadt Hoi An (Lampions & Boot), Marmorberge & Lady Buddha, ggf. Goldene Brücke',
-      'Nachmittags: Strandspaziergang oder Rooftop-Pool · Abends: Streetfood & gemütliche Cafés mit Jurek'
-    ],
-    transportBefore: {
-      id: 'flight_sgn_dad',
-      isTrain: false,
-      icon: '✈️',
-      title: 'Flug 1: Saigon (SGN) → Da Nang (DAD)',
-      dateLabel: (direct) => (direct ? 'So 17.01.2027 (mind. 4–5 Std. Puffer!)' : 'Mo 18.01.2027 (entspannt mittags)'),
-      dateIso: (direct) => (direct ? '2027-01-17' : '2027-01-18'),
-      meta: 'ca. 1h 25m direkt · Vietnam Airlines / VietJet · inkl. 20 kg Gepäck',
-      priceEur2: 130,
-      payMethod: 'fx',
-      payCurrency: 'VND',
-      payBadge: '💳 Direkt buchbar · in VND zahlen',
-      payHint: 'In VND buchen – Tipp: Vietnam Airlines verlangt 0 € Kartengebühr (auch mit deutscher Karte).',
-      ownerMode: 'pushtan',
-      ownerBadge: '🤝 Jurek füllt aus · Eltern-Karte / pushTAN empfohlen',
-      ownerHint: 'Vietnam Airlines prüft gelegentlich die zahlende Karte beim Check-in. Am saubersten: Jurek füllt alles aus, ihr gebt im kurzen Call per pushTAN auf eurer 0-%-Karte frei.',
-      links: (direct) => {
-        const d = direct ? '2027-01-17' : '2027-01-18';
-        return [
-          { label: '🔎 Google Flights', url: buildFlightsUrl('SGN', 'DAD', d) },
-          { label: 'Vietnam Airlines ↗', url: 'https://www.vietnamairlines.com/vn/en/home' },
-          { label: 'VietJet ↗', url: 'https://www.vietjetair.com/en' }
-        ];
-      }
-    }
-  },
-  {
-    id: 'singapur',
-    num: 3,
-    cityLabel: 'Singapur (noch vor Chinesisch Neujahr!)',
-    colorKey: 'singapur',
-    badge: '🦁 Weltstadt & Hawker-Food',
-    dateLabel: () => 'Mi 27.01. – Mo 01.02.',
-    checkIn: '2027-01-27',
-    checkOut: '2027-02-01',
-    nights: () => 5,
-    hotelOptions: ['ibis_albert', 'mercure_bugis', 'jen_orchard'],
-    payMethod: 'fx',
-    payCurrency: 'SGD',
-    payBadge: '💳 Direkt buchbar · in SGD zahlen',
-    payHint: 'In SGD abrechnen lassen – niemals „in EUR bezahlen“ wählen!',
-    ownerMode: 'jurek',
-    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-    highlights: [
-      'Günstigeres Timing: 5 Nächte genau VOR den teuren Chinesisch-Neujahr-Feiertagen (6.2.)',
-      'Morgens: Gardens by the Bay, Marina Bay, Botanischer Garten & Chinatown per U-Bahn (MRT)',
-      'Nachmittags: Dachpool · Abends: berühmte Hawker Center (4–8 € pro Portion!)'
-    ],
-    transportBefore: {
-      id: 'flight_dad_sin',
-      isTrain: false,
-      icon: '✈️',
-      title: 'Flug 2: Da Nang (DAD) → Singapur (SIN)',
-      dateLabel: () => 'Mi 27.01.2027',
-      dateIso: () => '2027-01-27',
-      meta: 'ca. 2h 50m direkt · Vietnam Airlines / Singapore Air / Scoot · inkl. Gepäck',
-      priceEur2: 230,
-      payMethod: 'fx',
-      payCurrency: 'VND',
-      payBadge: '💳 Direkt buchbar · in VND zahlen',
-      payHint: 'In VND abrechnen lassen (kein EUR-Checkout!) – Direktflug spart viel Zeit.',
-      ownerMode: 'pushtan',
-      ownerBadge: '🤝 Jurek füllt aus · Eltern-Karte / pushTAN empfohlen',
-      ownerHint: 'Bei Vietnam Airlines / Singapore Airlines am besten im Call per Eltern-Karte (pushTAN) zahlen – vermeidet seltene Kartenprüfungen beim Check-in.',
-      links: () => [
-        { label: '🔎 Google Flights', url: buildFlightsUrl('DAD', 'SIN', '2027-01-27') },
-        { label: 'Vietnam Airlines ↗', url: 'https://www.vietnamairlines.com/vn/en/home' },
-        { label: 'Scoot ↗', url: 'https://www.flyscoot.com/en' }
-      ]
-    }
-  },
-  {
-    id: 'kl',
-    num: 4,
-    cityLabel: 'Kuala Lumpur (1 Woche mit Jurek + 🏮 Neujahr)',
-    colorKey: 'kl',
-    badge: '🏙️ Hochhaus-Pools & Streetfood',
-    tetBadge: '🏮 Chinesisch Neujahr (6.2.)',
-    dateLabel: () => 'Mo 01.02. – Mi 10.02.',
-    checkIn: '2027-02-01',
-    checkOut: '2027-02-10',
-    nights: () => 9,
-    hotelOptions: ['sleeping_lion', 'face_suites', 'capri_kl'],
-    payMethod: 'fx',
-    payCurrency: 'MYR',
-    payBadge: '💳 Direkt buchbar · in MYR zahlen',
-    payHint: 'In MYR abrechnen lassen – kein EUR-Checkout.',
-    ownerMode: 'jurek',
-    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-    highlights: [
-      'Volle gemeinsame Zeit mit Jurek in KL – günstige 4★/5★ Wolkenkratzer-Hotels & top Essen',
-      'Morgens: Petronas Towers, Batu Caves & Tagesausflug ins historische Malakka',
-      'Samstag 06.02.: Chinesisch Neujahr mit Lichtern & Drachentänzen · Abends Jalan Alor Streetfood'
-    ],
-    transportBefore: {
-      id: 'train_sin_kul',
-      isTrain: true,
-      icon: '🚆',
-      title: 'Zugfahrt: Singapur → Kuala Lumpur (KL Sentral)',
-      dateLabel: () => 'Mo 01.02.2027 (2 separate Tickets buchen)',
-      dateIso: () => '2027-02-01',
-      meta: '5-Min.-Grenzzug (Shuttle Tebrau – bzw. neue Direktbahn RTS Link, falls ab Feb 2027 geöffnet) + moderner Schnellzug (ETS, ca. 4,5–5 Std. gesamt)',
-      priceEur2: 45,
-      payMethod: 'fx',
-      payCurrency: 'MYR',
-      payBadge: '💳 Direkt buchbar · in MYR zahlen',
-      payHint: 'Im offiziellen Bahn-Portal (KTMB) direkt in MYR zahlen. Früh buchen – vor Chinesisch Neujahr schnell voll.',
-      ownerMode: 'jurek',
-      ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-      links: () => [
-        { label: '🚆 Zugtickets öffnen (KTMB) ↗', url: 'https://online.ktmb.com.my/' },
-        { label: '✈️ Flug-Backup (1h)', url: buildFlightsUrl('SIN', 'KUL', '2027-02-01') }
-      ]
-    }
-  },
-  {
+const FAM_MODES = {
+  brunei: {
     id: 'brunei',
-    num: 5,
-    cityLabel: 'Brunei (Bandar Seri Begawan)',
-    colorKey: 'brunei',
-    badge: '🕌 Ruhiges Sultanat & Borneo',
-    dateLabel: () => 'Mi 10.02. – So 14.02.',
-    checkIn: '2027-02-10',
-    checkOut: '2027-02-14',
-    nights: () => 4,
-    hotelOptions: ['rizqun', 'radisson_brunei'],
-    payMethod: 'fx',
-    payCurrency: 'BND',
-    payBadge: '💳 Direkt buchbar · in BND zahlen',
-    payHint: 'In BND (1:1 an SGD gekoppelt) abrechnen lassen – kein EUR-Checkout.',
-    ownerMode: 'jurek',
-    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-    highlights: [
-      'Perfektes ruhiges Gegenprogramm nach den Metropolen – sicher, sauber & entspannt',
-      'Goldene Omar-Ali-Saifuddien-Moschee, Jame’ Asr Hassanil Bolkiah & Wasserdorf Kampong Ayer',
-      'Bootsfahrt durch die Mangroven zu Nasenaffen · abends leckerer Gadong-Nachtmarkt'
-    ],
-    transportBefore: {
-      id: 'flight_kul_bwn',
-      isTrain: false,
-      icon: '✈️',
-      title: 'Flug 3: Kuala Lumpur (KUL) → Brunei (BWN)',
-      dateLabel: () => 'Mi 10.02.2027',
-      dateIso: () => '2027-02-10',
-      meta: 'ca. 2h 20m direkt · AirAsia / Royal Brunei · inkl. Gepäck',
-      priceEur2: 160,
-      payMethod: 'fx',
-      payCurrency: 'MYR',
-      payBadge: '💳 Direkt buchbar · in MYR zahlen',
-      payHint: 'In MYR direkt bei der Airline buchen – spart Vermittler-Gebühren.',
-      ownerMode: 'jurek',
-      ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-      links: () => [
-        { label: '🔎 Google Flights', url: buildFlightsUrl('KUL', 'BWN', '2027-02-10') },
-        { label: 'AirAsia ↗', url: 'https://www.airasia.com/en/gb' },
-        { label: 'Royal Brunei ↗', url: 'https://www.flyroyalbrunei.com/' }
-      ]
-    }
+    title: '🕌 Option A: Mit Brunei',
+    datesLine: '31.01.–03.02. Brunei (3N) · 03.–11.02. Kuala Lumpur (8N)',
+    desc: 'Goldene Moscheen, ein riesiges Dorf auf Stelzen, Bootstour zu den Nasenaffen. Sehr ruhig, nach zwei Tagen hat man das meiste gesehen. Alkohol gibt es dort nicht zu kaufen.',
+    ramadanNote: '🗓️ <strong>Gut zu wissen (Timing):</strong> In Brunei beginnt um den 8. Februar der Ramadan, dann ist tagsüber vieles geschlossen. Deshalb fahren wir schon am <strong>31. Januar</strong> hin – da ist alles ganz normal offen.',
+    transportParents: 888,
+    transportJurek: 553
   },
-  {
-    id: 'sgn_end',
-    num: 6,
-    cityLabel: 'Saigon (sicherer Puffer vor Rückflug)',
-    colorKey: 'saigon',
-    badge: '🛫 Heimflug Mo 15.02.',
-    dateLabel: () => 'So 14.02. – Mo 15.02.',
-    checkIn: '2027-02-14',
-    checkOut: '2027-02-15',
-    nights: () => 1,
-    hotelOptions: ['ibis_saigon', 'holiday_inn_sgn'],
-    payMethod: 'fx',
-    payCurrency: 'VND',
-    payBadge: '💳 Direkt buchbar · in VND zahlen',
-    payHint: 'Letzte Nacht in Flughafennähe – in VND buchen & am 15.02. stressfrei heimfliegen.',
-    ownerMode: 'jurek',
-    ownerBadge: '✅ Jurek bucht komplett auf Eltern-Namen',
-    highlights: [
-      'Dank Sonntags-Direktflug aus Brunei Ankunft ca. 19:45 in Saigon (null Umsteige-Stress!)',
-      '5 Min. vom Terminal ausschlafen, morgens letztes Frühstück & dann entspannt ab nach Deutschland'
-    ],
-    transportBefore: {
-      id: 'flight_bwn_sgn',
-      isTrain: false,
-      icon: '✈️',
-      title: 'Flug 4: Brunei (BWN) → Saigon (SGN) · Direktflug am Sonntag',
-      dateLabel: () => 'So 14.02.2027 · 18:50 → 19:45 (Sonntag = Direktflugtag)',
-      dateIso: () => '2027-02-14',
-      meta: 'ca. 1h 55m direkt · Royal Brunei · inkl. Gepäck',
-      priceEur2: 270,
-      payMethod: 'fx',
-      payCurrency: 'BND',
-      payBadge: '💳 Direkt buchbar · in BND zahlen',
-      payHint: 'In BND zahlen. Royal Brunei fliegt BWN→SGN regulär Do (BI 381) & So (BI 383) direkt – Sonntag 14.02.2027 passt! Flugplan vor Buchung kurz bestätigen.',
-      ownerMode: 'pushtan',
-      ownerBadge: '🤝 Jurek füllt aus · Eltern-Karte / pushTAN empfohlen',
-      ownerHint: 'Royal Brunei verlangt teils die Kreditkarte bei Vorlage am Schalter. Am besten im kurzen Call gemeinsam per Eltern-Karte (pushTAN) freigeben.',
-      links: () => [
-        { label: '🔎 Google Flights', url: buildFlightsUrl('BWN', 'SGN', '2027-02-14') },
-        { label: 'Royal Brunei ↗', url: 'https://www.flyroyalbrunei.com/' }
-      ]
-    }
+  penang: {
+    id: 'penang',
+    title: '🏮 Option B: Mit Penang',
+    datesLine: '31.01.–05.02. Penang (5N) · 05.–11.02. Kuala Lumpur (6N)',
+    desc: 'Bunte Altstadt, Tempel, Bergbahn und berühmtes Essen. Lebendiger, fünf Nächte an einem Ort. Gebadet wird im Pool. Für euch beide rund 400 € günstiger.',
+    ramadanNote: '🗓️ <strong>Gut zu wissen (Timing):</strong> Penang liegt genau vor dem chinesischen Neujahrsfest – alle bunten Garküchen, Märkte und Tempel haben entspannt offen, und wir genießen danach das Neujahrsfest in Kuala Lumpur!',
+    transportParents: 638,
+    transportJurek: 428
   }
-];
+};
 
-function buildFlightsUrl(from, to, dateIso) {
-  const params = new URLSearchParams({
-    q: `Flights from ${from} to ${to} on ${dateIso} 2 adults one way`,
-    hl: 'de'
-  });
-  return `https://www.google.com/travel/flights?${params.toString()}`;
-}
-
-function buildBookingUrl(hotel, checkIn, checkOut) {
-  return `${hotel.bookingUrl}?checkin=${checkIn}&checkout=${checkOut}&group_adults=2&no_rooms=1&group_children=0`;
-}
-
-function buildAgodaUrl(hotel, checkIn, nights) {
-  return `${hotel.agodaUrl}?checkIn=${checkIn}&los=${nights}&adults=2&rooms=1`;
-}
-
-function formatEur(num) {
-  return `${Math.round(num).toLocaleString('de-DE')} €`;
-}
-
-function formatDateDe(iso) {
-  if (!iso || typeof iso !== 'string') return '';
-  const parts = iso.split('-');
-  if (parts.length !== 3) return iso;
-  return `${parts[2]}.${parts[1]}.${parts[0]}`;
-}
-
-function formatDateShortDe(iso) {
-  if (!iso || typeof iso !== 'string') return '';
-  const parts = iso.split('-');
-  if (parts.length !== 3) return iso;
-  return `${parts[2]}.${parts[1]}.`;
-}
+const FAM_DEFAULT_HOTELS = {
+  sgn_start: 'ibis_saigon',
+  danang: 'sala_danang',
+  singapur: 'village_bugis',
+  brunei: 'rizqun_brunei',
+  penang: 'royale_penang',
+  kl: 'oasia_kl',
+  sgn_end: 'liberty_saigon'
+};
 
 function isPlainObject(v) {
   return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 }
 
-function buildActiveBookingQueue(st) {
-  const items = [];
-  STOPS.forEach((stop) => {
-    if (stop.transportBefore) {
-      const tr = stop.transportBefore;
-      const trLinks = tr.links(st.directOnward);
-      const primary = trLinks[0];
-      items.push({
-        key: tr.id,
-        kind: tr.isTrain ? 'train' : 'flight',
-        stopId: stop.id,
-        title: `${tr.icon} ${tr.title}`,
-        dateText: tr.dateLabel(st.directOnward),
-        priceEur: tr.priceEur2,
-        currency: tr.payCurrency,
-        ownerMode: tr.ownerMode || 'jurek',
-        ownerBadge: tr.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen',
-        ownerHint: tr.ownerHint || '',
-        checkHint: tr.isTrain
-          ? `2 Erwachsene · 2 separate Tickets (Grenzzug + Schnellzug) · in ${tr.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`
-          : `2 Erwachsene · inkl. 20 kg Gepäck · in ${tr.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`,
-        extraNote: tr.payHint || '',
-        primaryLabel: tr.isTrain ? '🚆 Zugtickets öffnen (KTMB) ↗' : '✈️ Flug auf Google Flights öffnen ↗',
-        primaryUrl: primary.url,
-        secondaryUrl: trLinks[1] ? trLinks[1].url : null,
-        secondaryLabel: trLinks[1] ? trLinks[1].label : null,
-        checked: Boolean(st.checked[tr.id])
-      });
-    }
-
-    const nights = stop.nights(st.directOnward);
-    if (nights > 0) {
-      const ci = typeof stop.checkIn === 'function' ? stop.checkIn(st.directOnward) : stop.checkIn;
-      const co = stop.checkOut;
-      const hotelId = stop.hotelOptions.includes(st.selectedHotels[stop.id]) ? st.selectedHotels[stop.id] : stop.hotelOptions[0];
-      const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
-      const key = `hotel_${stop.id}`;
-      items.push({
-        key,
-        kind: 'hotel',
-        stopId: stop.id,
-        hotelId: hotel.id,
-        title: `🏨 ${hotel.name}`,
-        dateText: `${formatDateDe(ci)} → ${formatDateDe(co)} (${nights === 1 ? '1 Nacht' : `${nights} Nächte`})`,
-        priceEur: hotel.rateEur * nights,
-        currency: stop.payCurrency,
-        ownerMode: stop.ownerMode || 'jurek',
-        ownerBadge: stop.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen',
-        ownerHint: stop.ownerHint || '',
-        checkHint: `2 Erwachsene · 1 Zimmer · Frühstück im gewählten Tarif prüfen · in ${stop.payCurrency} zahlen (NIE in EUR abrechnen lassen!)`,
-        extraNote: hotel.note || '',
-        primaryLabel: '🏨 Direkt auf Booking.com buchen ↗',
-        primaryUrl: buildBookingUrl(hotel, ci, co),
-        secondaryUrl: buildAgodaUrl(hotel, ci, nights),
-        secondaryLabel: 'Agoda als Alternative ↗',
-        checked: Boolean(st.checked[key])
-      });
-    }
-  });
-
-  const totalSteps = items.length;
-  return items.map((item, idx) => ({ ...item, stepNum: idx + 1, totalSteps }));
+function formatEur(n) {
+  return `${Math.round(n).toLocaleString('de-DE')} €`;
 }
 
-const DEFAULT_MASTER_STATE = {
-  preset: 'balanced',
-  directOnward: false,
-  selectedHotels: { ...PRESETS.balanced.hotels },
-  checked: {},
-  prep: { passports: false, bi383: false, cardLimit: false },
-  lastCompletedKey: null
-};
-
-function sanitizePrep(rawPrep) {
-  const clean = { passports: false, bi383: false, cardLimit: false };
-  if (!isPlainObject(rawPrep)) return clean;
-  clean.passports = Boolean(rawPrep.passports);
-  clean.bi383 = Boolean(rawPrep.bi383);
-  clean.cardLimit = Boolean(rawPrep.cardLimit);
-  return clean;
+function scaleCost(baseEur, verifiedNights, activeNights) {
+  if (!baseEur || activeNights <= 0) return 0;
+  if (!verifiedNights || verifiedNights === activeNights) return baseEur;
+  return Math.round((baseEur * activeNights) / verifiedNights);
 }
 
-function sanitizeSelectedHotels(rawHotels) {
-  const clean = { ...PRESETS.balanced.hotels };
-  if (!isPlainObject(rawHotels)) return clean;
-  STOPS.forEach((stop) => {
-    const candidate = rawHotels[stop.id];
-    if (typeof candidate === 'string' && stop.hotelOptions.includes(candidate) && HOTEL_CATALOG[candidate]) {
-      clean[stop.id] = candidate;
+function buildBookingUrl(base, ci, co, adults, rooms) {
+  return `${base}?checkin=${ci}&checkout=${co}&group_adults=${adults}&no_rooms=${rooms}&group_children=0`;
+}
+
+function sanitizeHotels(raw) {
+  const clean = { ...FAM_DEFAULT_HOTELS };
+  if (!isPlainObject(raw)) return clean;
+  Object.keys(STAGE_HOTEL_OPTIONS).forEach((k) => {
+    if (typeof raw[k] === 'string' && STAGE_HOTEL_OPTIONS[k].includes(raw[k]) && FAM_HOTELS[raw[k]]) {
+      clean[k] = raw[k];
     }
   });
   return clean;
 }
 
-function loadMasterState() {
+function loadFamState() {
+  const fallback = () => ({ mode: 'brunei', hotels: { ...FAM_DEFAULT_HOTELS } });
   try {
-    const raw = localStorage.getItem(MASTER_STORAGE_KEY);
-    if (!raw) {
-      return {
-        ...DEFAULT_MASTER_STATE,
-        selectedHotels: { ...PRESETS.balanced.hotels },
-        checked: {},
-        prep: sanitizePrep(null),
-        lastCompletedKey: null
-      };
-    }
-    const parsed = JSON.parse(raw);
-    if (!isPlainObject(parsed)) {
-      return {
-        ...DEFAULT_MASTER_STATE,
-        selectedHotels: { ...PRESETS.balanced.hotels },
-        checked: {},
-        prep: sanitizePrep(null),
-        lastCompletedKey: null
-      };
-    }
+    const raw = localStorage.getItem(FAM_STORAGE_KEY);
+    if (!raw) return fallback();
+    const p = JSON.parse(raw);
+    if (!isPlainObject(p)) return fallback();
     return {
-      ...DEFAULT_MASTER_STATE,
-      preset: typeof parsed.preset === 'string' ? parsed.preset : 'balanced',
-      directOnward: Boolean(parsed.directOnward),
-      selectedHotels: sanitizeSelectedHotels(parsed.selectedHotels),
-      checked: isPlainObject(parsed.checked) ? parsed.checked : {},
-      prep: sanitizePrep(parsed.prep),
-      lastCompletedKey: typeof parsed.lastCompletedKey === 'string' ? parsed.lastCompletedKey : null
+      mode: p.mode === 'penang' ? 'penang' : 'brunei',
+      hotels: sanitizeHotels(p.hotels)
     };
   } catch (e) {
-    return {
-      ...DEFAULT_MASTER_STATE,
-      selectedHotels: { ...PRESETS.balanced.hotels },
-      checked: {},
-      prep: sanitizePrep(null),
-      lastCompletedKey: null
-    };
+    return fallback();
   }
 }
 
-let masterState = loadMasterState();
+let famState = loadFamState();
 
-function saveMasterState() {
+function saveFamState() {
   try {
-    localStorage.setItem(MASTER_STORAGE_KEY, JSON.stringify(masterState));
-  } catch (e) {
-    // Ignore storage quota issues
-  }
+    localStorage.setItem(FAM_STORAGE_KEY, JSON.stringify(famState));
+  } catch (e) { /* ignore */ }
 }
 
-function computeTotals(st) {
+function getStops(mode) {
+  const isPenang = mode === 'penang';
+  return [
+    {
+      id: 'sgn_start',
+      num: 1,
+      city: 'Saigon (Ankommen)',
+      shortDesc: 'Nach dem langen Flug direkt duschen, gut schlafen & entspannt starten.',
+      dates: 'So 17.01. – Mo 18.01.',
+      ci: '2027-01-17',
+      co: '2027-01-18',
+      nights: 1,
+      colorKey: 'saigon',
+      badge: '🛬 Ankunft in Vietnam',
+      hotelKey: 'sgn_start',
+      isTwoRooms: false,
+      ideas: [
+        'Direkt nach der Landung 5 Minuten ins Hotel – kein Weiterflug-Stress am selben Tag',
+        'Gemütliche erste Pho-Suppe oder einfach früh schlafen gegen den Jetlag'
+      ]
+    },
+    {
+      id: 'danang',
+      num: 2,
+      city: 'Da Nang & Hoi An (bei Jurek)',
+      shortDesc: '8 entspannte Nächte am Strand bei mir – inkl. Lampion-Altstadt Hoi An.',
+      dates: 'Mo 18.01. – Di 26.01.',
+      ci: '2027-01-18',
+      co: '2027-01-26',
+      nights: 8,
+      colorKey: 'danang',
+      badge: '🏖️ Strand & Zeit mit Jurek',
+      hotelKey: 'danang',
+      isTwoRooms: false,
+      ideas: [
+        'Bummeln durch die bunte Lampion-Altstadt Hoi An & entspannte Bootsfahrt',
+        'Marmorberge, Lady Buddha & Strandspaziergänge direkt vor dem Hotel',
+        'Ein ganz normaler Alltagstag bei mir: mein Frühstücksladen, Markt & Da Nang erleben'
+      ]
+    },
+    {
+      id: 'singapur',
+      num: 3,
+      city: 'Singapur (Papis Highlight)',
+      shortDesc: '5 Nächte Zeit für Gardens by the Bay, Marina Bay & berühmte Hawker-Küchen.',
+      dates: 'Di 26.01. – So 31.01.',
+      ci: '2027-01-26',
+      co: '2027-01-31',
+      nights: 5,
+      colorKey: 'singapur',
+      badge: '🦁 4 volle Tage Weltstadt',
+      hotelKey: 'singapur',
+      isTwoRooms: true,
+      ideas: [
+        'Gardens by the Bay (Cloud Forest & Flower Dome mit Neujahrsblumen) + abends die Lichtershow',
+        'Aussicht über die Marina Bay, Bootsfahrt auf dem Singapore River & Chinatown mit Lampions',
+        'Botanischer Orchideengarten & gemütlich durch die Hawker Center probieren'
+      ]
+    },
+    isPenang
+      ? {
+          id: 'middle',
+          num: 4,
+          city: 'Penang / George Town',
+          shortDesc: '5 Nächte bunte UNESCO-Altstadt, Bergbahn, Tempel & legendäres Essen.',
+          dates: 'So 31.01. – Fr 05.02.',
+          ci: '2027-01-31',
+          co: '2027-02-05',
+          nights: 5,
+          colorKey: 'kl',
+          badge: '🏮 Eure Wahl · 5 Nächte',
+          isSwitchStop: true,
+          hotelKey: 'penang',
+          isTwoRooms: true,
+          ideas: [
+            'Spaziergang durch die historische Altstadt George Town, Street Art & Pfahlbauten (Clan Jetties)',
+            'Mit der Standseilbahn hoch auf den Penang Hill & Besuch des großen Kek-Lok-Si-Tempels',
+            'Nachmittags entspannt am Hotel-Pool (das Meer dort ist nicht zum Baden geeignet)'
+          ]
+        }
+      : {
+          id: 'middle',
+          num: 4,
+          city: 'Brunei (Bandar Seri Begawan)',
+          shortDesc: '3 ruhige Nächte mit goldenen Moscheen, Wasserdorf & Nasenaffen-Bootstour.',
+          dates: 'So 31.01. – Mi 03.02.',
+          ci: '2027-01-31',
+          co: '2027-02-03',
+          nights: 3,
+          colorKey: 'brunei',
+          badge: '🕌 Eure Wahl · 3 Nächte',
+          isSwitchStop: true,
+          hotelKey: 'brunei',
+          isTwoRooms: true,
+          ideas: [
+            'Die beiden berühmten goldenen Moscheen & das klimatisierte Royal Regalia Museum',
+            'Bootstour durch das riesige Pfahlbau-Wasserdorf Kampong Ayer & Mangroven-Fahrt zu den Nasenaffen',
+            'Gemütlicher Abend auf dem Gadong-Nachtmarkt & entspannter Vormittag am Hotel-Pool'
+          ]
+        },
+    {
+      id: 'kl',
+      num: 5,
+      city: 'Kuala Lumpur (inkl. Chinesisch Neujahr)',
+      shortDesc: isPenang
+        ? '6 Nächte in unserer großen 2-Schlafzimmer-Suite – mit Neujahrs-Lampions & Pool.'
+        : '8 entspannte Nächte in unserer großen 2-Schlafzimmer-Suite – mit Neujahrs-Lampions & Pool.',
+      dates: isPenang ? 'Fr 05.02. – Do 11.02.' : 'Mi 03.02. – Do 11.02.',
+      ci: isPenang ? '2027-02-05' : '2027-02-03',
+      co: '2027-02-11',
+      nights: isPenang ? 6 : 8,
+      colorKey: 'kl',
+      badge: isPenang ? '🏙️ 6N · Neujahr (06.02.)' : '🏙️ 8N · Neujahr (06.02.)',
+      hotelKey: 'kl',
+      isTwoRooms: true,
+      ideas: [
+        'Petronas Twin Towers, KL Tower & am 6./7. Februar Löwentänze & Lampions zum Chinesischen Neujahr',
+        'Batu Caves, Thean-Hou-Tempel & ein gemütlicher Tagesausflug ins historische Malakka',
+        'Viel Raum zum Durchatmen: Wäsche waschen in der Suite, Dachpool & jeder macht auch mal sein Ding'
+      ]
+    },
+    {
+      id: 'sgn_end',
+      num: 6,
+      city: 'Saigon & Mekong-Delta (Ausklang)',
+      shortDesc: '4 entspannte Abschlussnächte im Warmen mit Pool, Mekong-Bootstour & Abschiedsessen.',
+      dates: 'Do 11.02. – Mo 15.02.',
+      ci: '2027-02-11',
+      co: '2027-02-15',
+      nights: 4,
+      colorKey: 'saigon',
+      badge: '🌴 4N entspannter Abschluss',
+      hotelKey: 'sgn_end',
+      isTwoRooms: true,
+      ideas: [
+        'Gemütlicher Tagesausflug ins grüne Mekong-Delta mit Bootstour & tropischen Früchten',
+        'Schöne Cafés, Massage, Dachpool & ganz ohne Hektik Souvenirs holen',
+        'Ein letztes großes Familien-Abschiedsessen vor dem entspannten Heimflug am 15. Februar'
+      ]
+    }
+  ];
+}
+
+function getHotelCost(h, nights) {
+  if (!h) return { total: 0, parents: 0, jurek: 0 };
+  if (h.isSuite) {
+    const total = scaleCost(h.totalEur, h.verifiedNights, nights);
+    const parents = Math.round((total * 2) / 3);
+    return { total, parents, jurek: total - parents };
+  }
+  const parents = scaleCost(h.parentsEur || 0, h.verifiedNights, nights);
+  const jurek = scaleCost(h.jurekEur || 0, h.verifiedNights, nights);
+  return { total: parents + jurek, parents, jurek };
+}
+
+function computeTotalsFor(mode, hotelsMap) {
+  const m = FAM_MODES[mode] || FAM_MODES.brunei;
+  const stops = getStops(m.id);
+  let hotelsParents = 0;
+  let hotelsJurek = 0;
   let nightsTotal = 0;
-  let hotelsTotal = 0;
-  let transportTotal = 0;
-  let vnTotal = 0;
-  let fxTotal = 0;
-  let bookedCount = 0;
-  let activeItemsCount = 0;
 
-  STOPS.forEach((stop) => {
-    const nights = stop.nights(st.directOnward);
-    nightsTotal += nights;
-
-    if (stop.transportBefore) {
-      const tr = stop.transportBefore;
-      transportTotal += tr.priceEur2;
-      if (tr.payMethod === 'vn') vnTotal += tr.priceEur2;
-      else fxTotal += tr.priceEur2;
-      activeItemsCount++;
-      if (st.checked[tr.id]) bookedCount++;
-    }
-
-    if (nights > 0) {
-      const hotelId = st.selectedHotels[stop.id] || stop.hotelOptions[0];
-      const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
-      const cost = hotel.rateEur * nights;
-      hotelsTotal += cost;
-      if (stop.payMethod === 'vn') vnTotal += cost;
-      else fxTotal += cost;
-      activeItemsCount++;
-      if (st.checked[`hotel_${stop.id}`]) bookedCount++;
-    }
+  stops.forEach((st) => {
+    nightsTotal += st.nights;
+    const hId = hotelsMap[st.hotelKey] || STAGE_HOTEL_OPTIONS[st.hotelKey][0];
+    const c = getHotelCost(FAM_HOTELS[hId], st.nights);
+    hotelsParents += c.parents;
+    hotelsJurek += c.jurek;
   });
 
-  const prebookTotal = transportTotal + hotelsTotal;
-  const grandTotal = prebookTotal + DAILY_POCKET_MONEY_EUR;
-  const estSavings = Math.round(prebookTotal * 0.048);
+  const parentsPre = hotelsParents + m.transportParents;
+  const jurekPre = hotelsJurek + m.transportJurek;
+  const totalPre = parentsPre + jurekPre;
 
   return {
+    mode: m,
     nightsTotal,
-    hotelsTotal,
-    transportTotal,
-    prebookTotal,
-    grandTotal,
-    vnTotal,
-    fxTotal,
-    estSavings,
-    bookedCount,
-    activeItemsCount
+    hotelsParents,
+    hotelsJurek,
+    parentsPre,
+    parentsWithPocket: parentsPre + PARENTS_POCKET_EUR,
+    jurekPre,
+    totalPre
   };
 }
 
-function computePresetPrebook(presetKey, directOnward) {
-  const p = PRESETS[presetKey];
-  if (!p) return 0;
-  return computeTotals({ preset: presetKey, directOnward, selectedHotels: p.hotels, checked: {} }).prebookTotal;
-}
-
-function detectActivePreset() {
-  for (const [k, p] of Object.entries(PRESETS)) {
-    const allMatch = STOPS
-      .filter((s) => s.nights(masterState.directOnward) > 0)
-      .every((s) => {
-        const cur = s.hotelOptions.includes(masterState.selectedHotels[s.id]) ? masterState.selectedHotels[s.id] : s.hotelOptions[0];
-        return cur === p.hotels[s.id];
-      });
-    if (allMatch) return k;
-  }
-  return 'custom';
-}
-
-function renderPresetsAndSummary() {
-  const activePreset = detectActivePreset();
-  const presetsEl = document.getElementById('master-presets');
-  if (presetsEl) {
-    presetsEl.innerHTML = Object.entries(PRESETS).map(([key, p]) => {
-      const pre = computePresetPrebook(key, masterState.directOnward);
-      return `
-        <button type="button" class="preset-btn ${activePreset === key ? 'active' : ''}" data-preset="${key}">
-          <strong>${p.label}</strong>
-          <span class="preset-price">${formatEur(pre)} Flüge+Hotels</span>
-          <span class="preset-desc">${p.desc}</span>
-        </button>
-      `;
-    }).join('');
-  }
-
-  const toggleEl = document.getElementById('direct-onward-toggle');
-  if (toggleEl) {
-    toggleEl.checked = Boolean(masterState.directOnward);
-  }
-
-  const totals = computeTotals(masterState);
-  const setText = (id, txt) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = txt;
-  };
-
-  setText('sum-transport', formatEur(totals.transportTotal));
-  setText('sum-hotels', formatEur(totals.hotelsTotal));
-  setText('sum-nights-label', `${totals.nightsTotal} Nächte (2 Pers.)`);
-  setText('sum-prebook', formatEur(totals.prebookTotal));
-  setText('sum-grand', formatEur(totals.grandTotal));
-  setText('sum-pocket', `+ ${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort`);
-  setText('pay-savings-amount', `ca. ${formatEur(Math.max(100, totals.estSavings - 20))} – ${formatEur(totals.estSavings + 35)}`);
-  setText('progress-badge', `${totals.bookedCount} / ${totals.activeItemsCount} gebucht`);
-  setText('sticky-total-text', `Vorab: ${formatEur(totals.prebookTotal)} (${totals.nightsTotal}N)`);
-  setText('sticky-progress-text', `${totals.bookedCount} von ${totals.activeItemsCount} Bausteinen gebucht`);
-}
-
-function renderBookingPrepBar() {
-  const host = document.getElementById('booking-prep-bar');
+function renderOverview() {
+  const host = document.getElementById('fam-overview-grid');
   if (!host) return;
-  const prep = sanitizePrep(masterState.prep);
-  const items = [
-    { key: 'passports', label: '📸 Passfotos (gültig ≥ Aug 2027) liegen vor' },
-    { key: 'bi383', label: '✈️ BI 383 (So 14.02.2027) live verfügbar' },
-    { key: 'cardLimit', label: '💳 Kartenlimit & 30-Min.-Call bereit' }
+  const stops = getStops(famState.mode);
+  host.innerHTML = stops.map((st) => `
+    <a href="#stop-${st.id}" class="fam-overview-card ${st.isSwitchStop ? 'is-switch-stop' : ''}">
+      <div class="fam-ov-top">
+        <span>Station ${st.num} · ${st.dates}</span>
+        <span>${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}</span>
+      </div>
+      <div class="fam-ov-title">${st.city}</div>
+      <div class="fam-ov-desc">${st.shortDesc}</div>
+    </a>
+  `).join('');
+}
+
+function renderSwitch() {
+  const host = document.getElementById('fam-switch-grid');
+  const noteEl = document.getElementById('fam-ramadan-note');
+  if (!host) return;
+
+  const brTotals = computeTotalsFor('brunei', famState.hotels);
+  const peTotals = computeTotalsFor('penang', famState.hotels);
+  const diffParents = brTotals.parentsPre - peTotals.parentsPre;
+
+  const cards = [
+    {
+      m: FAM_MODES.brunei,
+      pricePill: `Eltern ca. ${formatEur(brTotals.parentsPre)}`
+    },
+    {
+      m: FAM_MODES.penang,
+      pricePill: diffParents > 0
+        ? `Eltern ca. ${formatEur(peTotals.parentsPre)} (ca. ${formatEur(diffParents)} günstiger)`
+        : `Eltern ca. ${formatEur(peTotals.parentsPre)}`
+    }
   ];
-  const doneCount = items.filter((item) => prep[item.key]).length;
-  host.innerHTML = `
-    <div class="prep-bar-head">
-      <strong>Vorbereitung vor Buchungsstart (${doneCount}/3)</strong>
-      <small>Nur lokal in Jureks Browser gespeichert</small>
-    </div>
-    <div class="prep-items-row">
-      ${items.map((item) => `
-        <label class="prep-chip ${prep[item.key] ? 'is-done' : ''}">
-          <input type="checkbox" class="prep-checkbox" data-prep-key="${item.key}" ${prep[item.key] ? 'checked' : ''} />
-          <span>${item.label}</span>
-        </label>
-      `).join('')}
-    </div>
-    <button type="button" id="wa-prep-btn" class="btn-utility prep-wa-btn">📩 Passdaten &amp; Anruf von Mutti anfragen (WhatsApp)</button>
-  `;
+
+  host.innerHTML = cards.map(({ m, pricePill }) => `
+    <button type="button" class="fam-switch-btn ${famState.mode === m.id ? 'active' : ''}" data-fam-mode="${m.id}">
+      <div class="fam-sw-head">
+        <strong>${m.title}</strong>
+        <span class="fam-sw-price">${pricePill}</span>
+      </div>
+      <div class="fam-sw-dates">📅 ${m.datesLine}</div>
+      <div class="fam-sw-body">${m.desc}</div>
+    </button>
+  `).join('');
+
+  if (noteEl) {
+    const activeMode = FAM_MODES[famState.mode] || FAM_MODES.brunei;
+    noteEl.innerHTML = activeMode.ramadanNote;
+  }
 }
 
-function buildPrepWhatsAppText() {
-  return [
-    'Hallo Mutti & Papi! ❤️',
-    'Ich buche euch den kompletten Asien-Urlaub 2027 jetzt gern komplett durch (alle Hotels, Zugtickets, Flüge & die 3 Einreisekarten).',
-    '',
-    'Dafür brauche ich von euch nur 2 kurze Sachen:',
-    '1️⃣ Ein Foto der Datenseite von beiden Reisepässen (kurz checken: gültig bis mind. August 2027).',
-    '2️⃣ Ein kurzes Telefonat (~30 Min.), in dem ich Vietnam Airlines & Royal Brunei fertig ausfülle und ihr einfach per pushTAN mit eurer 0-%-Karte freigebt.',
-    '',
-    'Wann passt es euch diese Woche für einen kurzen Anruf? ☎️✈️'
-  ].join('\n');
-}
+function renderGalleryHtml(h, st) {
+  const photos = Array.isArray(h.photos) ? h.photos : [];
+  if (photos.length === 0) {
+    return `
+      <div class="stop-card-media hotel-photo-wrap">
+        <div class="hotel-photo-placeholder">
+          <span class="ph-icon">${h.icon || '🏨'}</span>
+          <span class="ph-name">${h.name}</span>
+          <span class="ph-note">${h.address}</span>
+        </div>
+        <span class="hotel-photo-badge">${h.stars} · Station ${st.num}</span>
+        <span class="hotel-photo-rating">${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}</span>
+      </div>
+    `;
+  }
 
-function renderBookingAssistant() {
-  const host = document.getElementById('booking-assistant-card');
-  if (!host) return;
-  const wasStepsOpen = Boolean(host.querySelector('.assistant-steps-drawer[open]'));
-  const queue = buildActiveBookingQueue(masterState);
-  const doneCount = queue.filter((q) => q.checked).length;
-  const total = queue.length;
-  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-  const next = queue.find((q) => !q.checked);
-  const canUndo = Boolean(masterState.lastCompletedKey && masterState.checked[masterState.lastCompletedKey]);
-
-  const undoHtml = canUndo
-    ? `<div class="assistant-undo-row"><button type="button" class="btn-text-subtle assistant-undo-btn" data-undo-last="1">↶ Letzten Schritt rückgängig machen</button></div>`
-    : '';
-
-  const overviewDrawerHtml = `
-    <details class="more-options-drawer assistant-steps-drawer" ${wasStepsOpen ? 'open' : ''}>
-      <summary>📋 Alle ${total} Schritte anzeigen / korrigieren</summary>
-      <div class="assistant-steps-list">
-        ${queue.map((q) => `
-          <label class="assistant-step-mini ${q.checked ? 'is-done' : ''}">
-            <input type="checkbox" class="booking-checkbox" data-check-key="${q.key}" ${q.checked ? 'checked' : ''} />
-            <span><strong>${q.stepNum}.</strong> ${q.title} <small>(${formatEur(q.priceEur)})</small></span>
-          </label>
+  const multi = photos.length > 1;
+  const galId = `gal_${st.id}_${h.id}`;
+  return `
+    <div class="fam-gallery-shell" data-gal-shell="${galId}" data-hotel-id="${h.id}">
+      <div class="fam-gallery-track" data-gal-track="${galId}">
+        ${photos.map((p, idx) => `
+          <div class="fam-gallery-slide" data-lb-hotel="${h.id}" data-lb-idx="${idx}">
+            <img src="${p.src}" alt="${h.name} – ${p.cap}" loading="${st.num <= 2 && idx === 0 ? 'eager' : 'lazy'}" decoding="async" />
+            <span class="fam-slide-caption">${p.cap}</span>
+          </div>
         `).join('')}
       </div>
-    </details>
-  `;
-
-  if (!next) {
-    host.innerHTML = `
-      <div class="assistant-progress-head">
-        <strong>🎉 Alles fertig gebucht!</strong>
-        <span>${doneCount} / ${total} erledigt (100 %)</span>
-      </div>
-      <div class="assistant-progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="assistant-progress-fill" style="width: 100%"></div></div>
-      <div class="assistant-done-box">
-        <p><strong>Super gemacht!</strong> Alle ${total} Bausteine sind abgehakt. Jetzt nur noch 3 Tage vor den jeweiligen Einreisen die kostenlosen Online-Karten (Singapur, Malaysia, Brunei) ausfüllen – und dann ab in die Sonne! ☀️🌴</p>
-      </div>
-      ${undoHtml}
-      ${overviewDrawerHtml}
-    `;
-    return;
-  }
-
-  const swapRizqunBtn = next.hotelId === 'rizqun'
-    ? `<button type="button" class="swap-pill assistant-swap-radisson" data-stop-id="brunei" data-hotel-id="radisson_brunei">→ Direkt auf Radisson wechseln (98 €/N)</button>`
-    : '';
-
-  const ownerCls = next.ownerMode === 'pushtan' ? 'owner-badge-pushtan' : 'owner-badge-jurek';
-
-  host.innerHTML = `
-    <div class="assistant-progress-head">
-      <strong>Schritt ${next.stepNum} von ${total}</strong>
-      <span>${doneCount} von ${total} erledigt</span>
+      <span class="hotel-photo-badge">${h.stars} · Station ${st.num}</span>
+      <span class="hotel-photo-rating">${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}</span>
+      ${multi ? `
+        <button type="button" class="fam-gal-nav fam-gal-prev no-print" data-gal-step="-1" data-gal-target="${galId}" aria-label="Vorheriges Foto">‹</button>
+        <button type="button" class="fam-gal-nav fam-gal-next no-print" data-gal-step="1" data-gal-target="${galId}" aria-label="Nächstes Foto">›</button>
+        <span class="fam-gallery-counter" data-gal-counter="${galId}">1 / ${photos.length}</span>
+      ` : '<span class="fam-gallery-counter">Antippen zum Vergrößern</span>'}
     </div>
-    <div class="assistant-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="assistant-progress-fill" style="width: ${pct}%"></div></div>
-    <div class="assistant-spotlight">
-      <div class="assistant-step-eyebrow">Jurek · Jetzt als Nächstes dran:</div>
-      <div class="assistant-owner-row">
-        <span class="owner-badge ${ownerCls}">${next.ownerBadge}</span>
+    ${multi ? `
+      <div class="fam-gal-dots no-print" data-gal-dots="${galId}">
+        ${photos.map((_, idx) => `<button type="button" class="fam-gal-dot ${idx === 0 ? 'active' : ''}" data-gal-goto="${idx}" data-gal-target="${galId}" aria-label="Foto ${idx + 1}"></button>`).join('')}
+        <span class="fam-gal-hint">← wischen für mehr Fotos →</span>
       </div>
-      <h3 class="assistant-title">${next.title}</h3>
-      <div class="assistant-meta">
-        <span>📅 ${next.dateText}</span>
-        <strong>${formatEur(next.priceEur)} <small>(2 Pers.)</small></strong>
-      </div>
-      <div class="assistant-check-box">
-        <strong>Kurz prüfen beim Buchen:</strong> ${next.checkHint}
-        ${next.ownerHint ? `<div class="assistant-extra-note">🤝 ${next.ownerHint}</div>` : ''}
-        ${next.extraNote ? `<div class="assistant-extra-note">💡 ${next.extraNote}</div>` : ''}
-      </div>
-      <div class="assistant-actions">
-        <a href="${next.primaryUrl}" target="_blank" rel="noopener" class="btn btn-primary assistant-main-btn">${next.primaryLabel}</a>
-        <button type="button" class="btn assistant-done-btn" data-complete-key="${next.key}">✓ Schon gebucht – weiter zum nächsten Schritt</button>
-      </div>
-      ${swapRizqunBtn ? `<div class="assistant-alt-row">${swapRizqunBtn}</div>` : ''}
-      ${next.secondaryUrl ? `<div class="assistant-alt-row"><a href="${next.secondaryUrl}" target="_blank" rel="noopener" class="assistant-alt-link">${next.secondaryLabel}</a></div>` : ''}
-      ${undoHtml}
-      ${overviewDrawerHtml}
-    </div>
+    ` : ''}
   `;
 }
 
-function renderItinerary() {
-  const container = document.getElementById('itinerary-container');
-  if (!container) return;
-
-  const openDrawerIds = new Set();
-  container.querySelectorAll('details[data-drawer-id][open]').forEach((d) => {
-    openDrawerIds.add(d.dataset.drawerId);
+function attachGalleryScrollSync() {
+  document.querySelectorAll('[data-gal-track]').forEach((track) => {
+    const id = track.dataset.galTrack;
+    let raf = null;
+    track.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const w = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / w);
+        const total = track.children.length;
+        const counter = document.querySelector(`[data-gal-counter="${id}"]`);
+        if (counter) counter.textContent = `${Math.min(idx + 1, total)} / ${total}`;
+        const dotsWrap = document.querySelector(`[data-gal-dots="${id}"]`);
+        if (dotsWrap) {
+          dotsWrap.querySelectorAll('.fam-gal-dot').forEach((d, di) => {
+            d.classList.toggle('active', di === idx);
+          });
+        }
+      });
+    }, { passive: true });
   });
+}
 
-  container.innerHTML = STOPS.map((stop) => {
-    const nights = stop.nights(masterState.directOnward);
-    const isSkipped = nights === 0;
-    const ci = typeof stop.checkIn === 'function' ? stop.checkIn(masterState.directOnward) : stop.checkIn;
-    const co = stop.checkOut;
-    const hotelId = stop.hotelOptions.includes(masterState.selectedHotels[stop.id]) ? masterState.selectedHotels[stop.id] : stop.hotelOptions[0];
-    const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
-    const hotelTotal = hotel.rateEur * nights;
-    const hotelChecked = Boolean(masterState.checked[`hotel_${stop.id}`]);
+function renderStops() {
+  const host = document.getElementById('fam-stops-container');
+  if (!host) return;
+  const openDrawers = new Set();
+  host.querySelectorAll('details[data-fam-drawer][open]').forEach((d) => openDrawers.add(d.dataset.famDrawer));
 
-    let transportHtml = '';
-    if (stop.transportBefore) {
-      const tr = stop.transportBefore;
-      const trChecked = Boolean(masterState.checked[tr.id]);
-      const trLinks = tr.links(masterState.directOnward);
-      const primaryLink = trLinks[0];
-      const secondaryLinks = trLinks.slice(1);
-      const primaryLabel = tr.isTrain ? '🚆 Zugtickets öffnen (KTMB) ↗' : '✈️ Flüge auf Google Flights öffnen ↗';
-      const secondaryHtml = secondaryLinks.map((l) => `
-        <a href="${l.url}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">${l.label}</a>
-      `).join('');
-      const trDrawerId = `tr_${tr.id}`;
-      const trOwnerCls = tr.ownerMode === 'pushtan' ? 'owner-badge-pushtan' : 'owner-badge-jurek';
+  const stops = getStops(famState.mode);
+  host.innerHTML = stops.map((st) => {
+    const opts = STAGE_HOTEL_OPTIONS[st.hotelKey] || [];
+    const selId = famState.hotels[st.hotelKey] || opts[0];
+    const h = FAM_HOTELS[selId] || FAM_HOTELS[opts[0]];
+    const c = getHotelCost(h, st.nights);
 
-      transportHtml = `
-        <div class="transport-leg-card ${tr.isTrain ? 'is-train-leg' : ''} ${trChecked ? 'is-booked-card' : ''}">
-          <div class="transport-top">
-            <span class="transport-title">${tr.icon} ${tr.title}</span>
-            <span class="transport-price">${formatEur(tr.priceEur2)} <small>(2 Pers.)</small></span>
-          </div>
-          <div class="transport-meta">📅 ${tr.dateLabel(masterState.directOnward)} · ${tr.meta}</div>
-          <div class="pay-row">
-            <span class="pay-badge-fx">${tr.payBadge}</span>
-            <span class="owner-badge ${trOwnerCls}">${tr.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen'}</span>
-            <span class="pay-hint-inline">${tr.payHint}</span>
-          </div>
-          ${tr.ownerHint ? `<div class="owner-hint-inline">🤝 ${tr.ownerHint}</div>` : ''}
-          <div class="primary-book-row">
-            <a href="${primaryLink.url}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">${primaryLabel}</a>
-            <label class="booking-check-label">
-              <input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} />
-              <span>${trChecked ? '✅ Schon gebucht' : 'Als gebucht abhaken'}</span>
-            </label>
-          </div>
-          ${secondaryLinks.length > 0 ? `
-            <details class="more-options-drawer no-print" data-drawer-id="${trDrawerId}" ${openDrawerIds.has(trDrawerId) ? 'open' : ''}>
-              <summary>${tr.isTrain ? '✈️ Flug-Backup anzeigen' : '🔗 Direkt-Links zu den Airlines'}</summary>
-              <div class="booking-links-row">${secondaryHtml}</div>
-            </details>
-          ` : ''}
+    const bookUrl = h.isSuite
+      ? buildBookingUrl(h.bookingUrl, st.ci, st.co, 3, 2)
+      : buildBookingUrl(h.bookingUrl, st.ci, st.co, 2, 1);
+
+    const swapHtml = opts.length > 1 ? `
+      <div class="hotel-swap-wrap" style="margin-top:10px;">
+        <div class="hotel-swap-label">Anderes Hotel &amp; Zimmer ansehen (${st.nights === 1 ? '1 Nacht' : `${st.nights} Nächte`}, Eltern-Preis):</div>
+        <div class="hotel-swap-pills">
+          ${opts.map((optId) => {
+            const o = FAM_HOTELS[optId];
+            const oc = getHotelCost(o, st.nights);
+            const shortName = o.name.split(' (')[0];
+            return `<button type="button" class="swap-pill ${optId === selId ? 'active' : ''}" data-fam-swap-key="${st.hotelKey}" data-fam-swap-id="${optId}">${shortName} <small>(${formatEur(oc.parents)})</small></button>`;
+          }).join('')}
         </div>
-      `;
-    }
+      </div>
+    ` : '';
 
-    if (isSkipped) {
-      return `
-        ${transportHtml}
-        <article class="itinerary-stop-card border-${stop.colorKey} is-skipped-stop">
-          <div class="stop-header-row">
-            <span class="priority-badge badge-neutral">Etappe ${stop.num} · Übersprungen</span>
-            <span class="nights-badge">0 Nächte</span>
-          </div>
-          <h3>${stop.cityLabel}</h3>
-          <p class="stop-skipped-note">
-            ✈️ <strong>Direkt-Weiterflug am 17.01.2027 ist aktiv:</strong> Ihr fliegt nach der Landung direkt weiter nach Da Nang (mind. <strong>4–5 Std. Puffer</strong> einplanen wegen Einreise, Koffer holen, Terminal-Wechsel Ausland → Inland &amp; neu einchecken!). Dadurch habt ihr <strong>+1 Nacht mehr in Da Nang (10 Nächte!)</strong>.
-          </p>
-        </article>
-      `;
-    }
+    const costLabel = c.jurek > 0
+      ? `Eltern ca. ${formatEur(c.parents)} <small>(alle 3: ${formatEur(c.total)})</small>`
+      : `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: 0 €)</small>`;
 
-    const mediaHtml = hotel.image
-      ? `<img src="${hotel.image}" alt="${hotel.name}" class="hotel-photo" decoding="async" />`
-      : `<div class="hotel-photo-placeholder"><span class="ph-icon">${hotel.placeholderIcon || '🏨'}</span><span class="ph-name">${hotel.name}</span><span class="ph-note">${hotel.placeholderNote || ''}</span></div>`;
-
-    const swapButtonsHtml = stop.hotelOptions.map((optId) => {
-      const opt = HOTEL_CATALOG[optId];
-      if (!opt) return '';
-      const active = optId === hotel.id;
-      return `
-        <button type="button" class="swap-pill ${active ? 'active' : ''}" data-stop-id="${stop.id}" data-hotel-id="${optId}">
-          ${opt.name.split(' (')[0]} <small>(${opt.rateEur} €/N)</small>
-        </button>
-      `;
-    }).join('');
-
-    const tetHtml = stop.tetBadge ? `<span class="tet-inline-pill">${stop.tetBadge}</span>` : '';
-    const hotelDrawerId = `hotel_${stop.id}`;
-
+    const drId = `fam_ideas_${st.id}`;
     return `
-      ${transportHtml}
-      <article class="itinerary-stop-card border-${stop.colorKey} ${hotelChecked ? 'is-booked-card' : ''}">
-        <div class="stop-card-media hotel-photo-wrap">
-          ${mediaHtml}
-          <span class="hotel-photo-badge">${hotel.stars} · Etappe ${stop.num}</span>
-          <span class="hotel-photo-rating">⭐ ${hotel.rating}</span>
-        </div>
+      <article id="stop-${st.id}" class="itinerary-stop-card border-${st.colorKey}">
+        ${renderGalleryHtml(h, st)}
         <div class="stop-card-body">
           <div class="stop-header-row">
-            <span class="priority-badge badge-teal">${stop.badge}</span>
-            ${tetHtml}
-            <span class="nights-badge">${nights === 1 ? '1 Nacht' : `${nights} Nächte`}</span>
+            <span class="priority-badge badge-teal">${st.badge}</span>
+            <span class="zudritt-deal-tag">${h.tag}</span>
+            <span class="nights-badge">${st.dates}</span>
           </div>
-          <h3>${stop.cityLabel}</h3>
-          <div class="stop-dates-line">📅 <strong>${stop.dateLabel(masterState.directOnward)}</strong> (Check-in ${formatDateDe(ci)} → Check-out ${formatDateDe(co)})</div>
+          <h3>${st.city}</h3>
 
           <div class="selected-hotel-box">
             <div class="selected-hotel-top">
-              <strong>🏨 ${hotel.name}</strong>
-              <span class="selected-hotel-cost">${formatEur(hotelTotal)} <small>(${hotel.rateEur} €/N × ${nights}N)</small></span>
+              <strong>🏨 ${h.name}</strong>
+              <span class="selected-hotel-cost">${costLabel}</span>
             </div>
             <div class="hotel-address-box">
-              <div>📍 ${hotel.address}</div>
-              <div>✨ ${hotel.highlight} · 🥐 ${hotel.meals}</div>
+              <div><strong>Lage:</strong> ${h.address}</div>
+              <div>${h.highlight}</div>
             </div>
-            ${hotel.note ? `<div class="hotel-inline-note">💡 ${hotel.note}</div>` : ''}
-          </div>
-
-          <div class="pay-row">
-            <span class="pay-badge-fx">${stop.payBadge}</span>
-            <span class="owner-badge ${stop.ownerMode === 'pushtan' ? 'owner-badge-pushtan' : 'owner-badge-jurek'}">${stop.ownerBadge || '✅ Jurek bucht komplett auf Eltern-Namen'}</span>
-            <span class="pay-hint-inline">${stop.payHint}</span>
-          </div>
-
-          <ul class="stop-highlights-list">
-            ${stop.highlights.map((item) => `<li>${item}</li>`).join('')}
-          </ul>
-
-          <div class="primary-book-row">
-            <a href="${buildBookingUrl(hotel, ci, co)}" target="_blank" rel="noopener" class="btn-utility btn-book-primary btn-book-wide">🏨 Direkt auf Booking.com buchen ↗</a>
-            <label class="booking-check-label">
-              <input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${hotelChecked ? 'checked' : ''} />
-              <span>${hotelChecked ? '✅ Schon gebucht' : 'Als gebucht abhaken'}</span>
-            </label>
-          </div>
-
-          <details class="more-options-drawer no-print" data-drawer-id="${hotelDrawerId}" ${openDrawerIds.has(hotelDrawerId) ? 'open' : ''}>
-            <summary>🔄 Anderes Hotel wählen oder Agoda / Karte öffnen</summary>
-            ${stop.hotelOptions.length > 1 ? `
-              <div class="hotel-swap-wrap">
-                <div class="hotel-swap-label">Hotel per 1 Klick tauschen:</div>
-                <div class="hotel-swap-pills">${swapButtonsHtml}</div>
-              </div>
-            ` : ''}
-            <div class="booking-links-row">
-              <a href="${buildAgodaUrl(hotel, ci, nights)}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">Agoda ↗</a>
-              <a href="${hotel.officialUrl}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">Hotel-Seite ↗</a>
-              <a href="${hotel.mapsUrl}" target="_blank" rel="noopener" class="btn-utility booking-link-btn">📍 Google Maps ↗</a>
+            <div class="fam-hotel-sub">
+              <span>🛏️ ${h.roomNote}</span>
             </div>
+          </div>
+
+          ${swapHtml}
+
+          <div style="margin-top:8px;">
+            <a href="${bookUrl}" target="_blank" rel="noopener" class="fam-booking-subtle">Booking.com-Seite öffnen (falls du noch mehr Infos willst) ↗</a>
+          </div>
+
+          <details class="fam-ideas-drawer" data-fam-drawer="${drId}" ${openDrawers.has(drId) ? 'open' : ''}>
+            <summary>✨ 2–3 Ideen, was wir hier machen können (aufklappen)</summary>
+            <ul>
+              ${st.ideas.map((item) => `<li>${item}</li>`).join('')}
+            </ul>
+            <div class="fam-ideas-foot">Nichts davon ist Pflicht – wir machen es ganz entspannt nach Lust und Laune.</div>
           </details>
         </div>
       </article>
     `;
   }).join('');
+
+  attachGalleryScrollSync();
 }
 
-function renderChecklistTable() {
-  const tbody = document.getElementById('master-checklist-tbody');
-  const cardsHost = document.getElementById('master-checklist-cards');
-  const rows = [];
-  const cards = [];
+function renderCosts() {
+  const t = computeTotalsFor(famState.mode, famState.hotels);
+  const setText = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setText('cost-parents-pre', formatEur(t.parentsPre));
+  setText('cost-parents-sub', `Hotels (${formatEur(t.hotelsParents)}) + Flüge (${formatEur(t.mode.transportParents)})`);
+  setText('cost-parents-all', formatEur(t.parentsWithPocket));
+  setText('cost-jurek-pre', formatEur(t.jurekPre));
+  setText('cost-total-pre', formatEur(t.totalPre));
+  setText('cost-total-sub', `${t.nightsTotal} Nächte · alle 3 zusammen`);
+  setText('sticky-parents-text', `Eltern vorab: ${formatEur(t.parentsPre)}`);
+  setText('sticky-mode-text', `${famState.mode === 'penang' ? 'Mit Penang' : 'Mit Brunei'} · ${t.nightsTotal} Nächte`);
+}
 
-  STOPS.forEach((stop) => {
-    if (stop.transportBefore) {
-      const tr = stop.transportBefore;
-      const trChecked = Boolean(masterState.checked[tr.id]);
-      const mainLink = tr.links(masterState.directOnward)[0];
-      const dateShort = formatDateShortDe(tr.dateIso(masterState.directOnward));
-      const shortTitle = `${tr.icon} ${tr.title}`;
-      const extraMeta = tr.isTrain
-        ? ' · 2 separate Tickets'
-        : (tr.id === 'flight_bwn_sgn' ? ' · 18:50 → 19:45' : '');
-      rows.push(`
-        <tr class="${trChecked ? 'row-booked' : ''}">
-          <td>${dateShort}</td>
-          <td><strong>${shortTitle}</strong></td>
-          <td><strong>${formatEur(tr.priceEur2)}</strong></td>
-          <td><span class="pay-badge-fx">💳 in ${tr.payCurrency}</span></td>
-          <td><a href="${mainLink.url}" target="_blank" rel="noopener" class="table-book-link">Buchen ↗</a></td>
-          <td><input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} aria-label="${tr.title} gebucht" /></td>
-        </tr>
-      `);
-      cards.push(`
-        <div class="mc-card ${trChecked ? 'is-booked-card' : ''}">
-          <div class="mc-card-top">
-            <div class="mc-info">
-              <div class="mc-date">📅 ${dateShort}2027${extraMeta}</div>
-              <div class="mc-title">${shortTitle}</div>
-            </div>
-            <div class="mc-price">${formatEur(tr.priceEur2)}</div>
-          </div>
-          <div class="mc-card-bottom">
-            <span class="pay-badge-fx">💳 in ${tr.payCurrency} zahlen</span>
-            <div class="mc-actions">
-              <a href="${mainLink.url}" target="_blank" rel="noopener" class="table-book-link">Buchen ↗</a>
-              <label class="mc-check-wrap">
-                <input type="checkbox" class="booking-checkbox" data-check-key="${tr.id}" ${trChecked ? 'checked' : ''} aria-label="${tr.title} gebucht" />
-                <span>${trChecked ? 'OK' : 'Abhaken'}</span>
-              </label>
-            </div>
-          </div>
-        </div>
-      `);
-    }
-
-    const nights = stop.nights(masterState.directOnward);
-    if (nights > 0) {
-      const ci = typeof stop.checkIn === 'function' ? stop.checkIn(masterState.directOnward) : stop.checkIn;
-      const co = stop.checkOut;
-      const hotelId = stop.hotelOptions.includes(masterState.selectedHotels[stop.id]) ? masterState.selectedHotels[stop.id] : stop.hotelOptions[0];
-      const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
-      const checked = Boolean(masterState.checked[`hotel_${stop.id}`]);
-      const dateShort = `${formatDateShortDe(ci)} (${nights}N)`;
-      const price = formatEur(hotel.rateEur * nights);
-      const bookUrl = buildBookingUrl(hotel, ci, co);
-      rows.push(`
-        <tr class="${checked ? 'row-booked' : ''}">
-          <td>${dateShort}</td>
-          <td><strong>🏨 ${hotel.name}</strong></td>
-          <td><strong>${price}</strong></td>
-          <td><span class="pay-badge-fx">💳 in ${stop.payCurrency}</span></td>
-          <td><a href="${bookUrl}" target="_blank" rel="noopener" class="table-book-link">Booking ↗</a></td>
-          <td><input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${checked ? 'checked' : ''} aria-label="${hotel.name} gebucht" /></td>
-        </tr>
-      `);
-      cards.push(`
-        <div class="mc-card ${checked ? 'is-booked-card' : ''}">
-          <div class="mc-card-top">
-            <div class="mc-info">
-              <div class="mc-date">📅 ${formatDateDe(ci)} → ${formatDateDe(co)} · ${nights === 1 ? '1 Nacht' : `${nights} Nächte`}</div>
-              <div class="mc-title">🏨 ${hotel.name}</div>
-            </div>
-            <div class="mc-price">${price}</div>
-          </div>
-          <div class="mc-card-bottom">
-            <span class="pay-badge-fx">💳 in ${stop.payCurrency} zahlen</span>
-            <div class="mc-actions">
-              <a href="${bookUrl}" target="_blank" rel="noopener" class="table-book-link">Booking ↗</a>
-              <label class="mc-check-wrap">
-                <input type="checkbox" class="booking-checkbox" data-check-key="hotel_${stop.id}" ${checked ? 'checked' : ''} aria-label="${hotel.name} gebucht" />
-                <span>${checked ? 'OK' : 'Abhaken'}</span>
-              </label>
-            </div>
-          </div>
-        </div>
-      `);
-    }
+function buildShareWhatsAppText() {
+  const t = computeTotalsFor(famState.mode, famState.hotels);
+  const stops = getStops(famState.mode);
+  const lines = stops.map((st) => {
+    const h = FAM_HOTELS[famState.hotels[st.hotelKey]];
+    return `• ${st.city} (${st.nights}N): ${h ? h.name.split(' (')[0] : ''}`;
   });
+  return [
+    'Hallo Jurek! Wir haben uns die Reise-Seite & die Zimmer angeschaut 😊',
+    `Unser Favorit gerade: ${famState.mode === 'penang' ? 'Option B (Mit Penang)' : 'Option A (Mit Brunei)'}`,
+    '',
+    ...lines,
+    '',
+    `Richtwert für uns beide vorab: ca. ${formatEur(t.parentsPre)} (alle 3 zusammen ca. ${formatEur(t.totalPre)})`,
+    'Lass uns dazu gerne in Ruhe telefonieren!'
+  ].join('\n');
+}
 
-  const totals = computeTotals(masterState);
-  rows.push(`
-    <tr class="table-sum-row">
-      <td colspan="2"><strong>Summe Vorab-Buchungen (${totals.nightsTotal} Nächte, 2 Pers.)</strong></td>
-      <td colspan="4"><strong>${formatEur(totals.prebookTotal)}</strong> <small>(+${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort ≈ ${formatEur(totals.grandTotal)})</small></td>
-    </tr>
-  `);
-  cards.push(`
-    <div class="mc-sum-card">
-      <div><strong>Summe Vorab-Buchungen (${totals.nightsTotal} Nächte, 2 Pers.)</strong></div>
-      <div class="mc-sum-val">${formatEur(totals.prebookTotal)}</div>
-      <small>+ ${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort ≈ ${formatEur(totals.grandTotal)}</small>
-    </div>
-  `);
+// Lightbox State
+const lbState = { hotelId: null, idx: 0 };
 
-  if (tbody) tbody.innerHTML = rows.join('');
-  if (cardsHost) cardsHost.innerHTML = cards.join('');
+function renderLightbox() {
+  const modal = document.getElementById('fam-lightbox');
+  const h = FAM_HOTELS[lbState.hotelId];
+  if (!modal || !h || !h.photos || !h.photos.length) return;
+  const total = h.photos.length;
+  const idx = ((lbState.idx % total) + total) % total;
+  lbState.idx = idx;
+  const p = h.photos[idx];
+  document.getElementById('fam-lb-title').textContent = `${h.name.split(' (')[0]} (${idx + 1} / ${total})`;
+  const img = document.getElementById('fam-lb-img');
+  img.src = p.src;
+  img.alt = `${h.name} – ${p.cap}`;
+  document.getElementById('fam-lb-cap').textContent = p.cap;
+  document.getElementById('fam-lb-prev').style.display = total > 1 ? 'inline-flex' : 'none';
+  document.getElementById('fam-lb-next').style.display = total > 1 ? 'inline-flex' : 'none';
+  modal.classList.add('open');
+}
+
+function closeLightbox() {
+  const modal = document.getElementById('fam-lightbox');
+  if (modal) modal.classList.remove('open');
 }
 
 let toastTimer = null;
-function showMasterToast(msg) {
+function showToast(msg) {
   const el = document.getElementById('toast');
   if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    el.classList.remove('show');
-  }, 2800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
 }
 
-function buildWhatsAppShareText() {
-  const activePreset = detectActivePreset();
-  const presetLabel = activePreset === 'custom' ? 'Eigene Auswahl' : PRESETS[activePreset].label;
-  const totals = computeTotals(masterState);
-  const directNote = masterState.directOnward ? ' (Direkt-Weiterflug am 17.01. aktiv!)' : '';
-
-  const stopLines = STOPS.map((stop) => {
-    const nights = stop.nights(masterState.directOnward);
-    if (nights === 0) return `• ${stop.dateLabel(masterState.directOnward)}: Saigon übersprungen (direkt weiter nach Da Nang)`;
-    const hotelId = masterState.selectedHotels[stop.id] || stop.hotelOptions[0];
-    const hotel = HOTEL_CATALOG[hotelId] || HOTEL_CATALOG[stop.hotelOptions[0]];
-    const shortHotel = hotel.name.split(' (')[0];
-    return `• ${stop.dateLabel(masterState.directOnward)} (${nights}N): ${stop.cityLabel.split(' (')[0]} – ${shortHotel}`;
-  }).join('\n');
-
-  return [
-    'Hallo Mama & Papa! ❤️✈️🌴',
-    `Hier ist mein fertiger Vorschlag für eure 29 Nächte Asien (17.01.–15.02.2027)${directNote}:`,
-    '',
-    `Paket: ${presetLabel}`,
-    stopLines,
-    '',
-    `Richtwert Flüge + Zug + Hotels (2 Pers.): ca. ${formatEur(totals.prebookTotal)}`,
-    `(+ ca. ${formatEur(DAILY_POCKET_MONEY_EUR)} vor Ort für Essen, Grab & Eintritte)`,
-    '',
-    '✅ Wenn euch der Plan so passt, buche ich euch alle Hotels, Flüge, Zugtickets & Einreisekarten komplett durch – ihr müsst nur kurz eure Passfotos schicken!',
-    '',
-    'Alle Fotos, Hotels & direkten Buchungslinks auf einen Blick:',
-    'https://onlyjrk.github.io/asien-reise-2027/reiseplan.html'
-  ].join('\n');
+function renderAllFam() {
+  renderOverview();
+  renderSwitch();
+  renderStops();
+  renderCosts();
 }
 
-function copyTextFallback(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try {
-    ok = document.execCommand('copy');
-  } catch (e) {
-    ok = false;
-  }
-  document.body.removeChild(ta);
-  return ok;
-}
-
-function renderAllMaster() {
-  renderPresetsAndSummary();
-  renderBookingPrepBar();
-  renderBookingAssistant();
-  renderItinerary();
-  renderChecklistTable();
-}
-
-function setupMasterListeners() {
+function setupListeners() {
   document.addEventListener('click', (e) => {
-    const waPrepBtn = e.target.closest('#wa-prep-btn');
-    if (waPrepBtn) {
-      const text = buildPrepWhatsAppText();
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      return;
-    }
-
-    const undoBtn = e.target.closest('[data-undo-last]');
-    if (undoBtn) {
-      if (masterState.lastCompletedKey) {
-        delete masterState.checked[masterState.lastCompletedKey];
-        masterState.lastCompletedKey = null;
-        saveMasterState();
-        renderAllMaster();
-        showMasterToast('Letzten Schritt wieder geöffnet ↶');
+    // 1. Brunei / Penang Switch
+    const modeBtn = e.target.closest('[data-fam-mode]');
+    if (modeBtn) {
+      const next = modeBtn.dataset.famMode === 'penang' ? 'penang' : 'brunei';
+      if (famState.mode !== next) {
+        famState.mode = next;
+        saveFamState();
+        renderAllFam();
+        showToast(next === 'penang' ? 'Umgeschaltet auf: Mit Penang' : 'Umgeschaltet auf: Mit Brunei');
       }
       return;
     }
 
-    const completeBtn = e.target.closest('[data-complete-key]');
-    if (completeBtn) {
-      const key = completeBtn.dataset.completeKey;
-      if (key) {
-        masterState.checked[key] = true;
-        masterState.lastCompletedKey = key;
-        saveMasterState();
-        renderAllMaster();
-        showMasterToast('Abgehakt! Weiter zum nächsten Schritt ✓');
-      }
-      return;
-    }
-
-    const presetBtn = e.target.closest('.preset-btn');
-    if (presetBtn) {
-      const key = presetBtn.dataset.preset;
-      if (PRESETS[key]) {
-        masterState.preset = key;
-        masterState.selectedHotels = { ...PRESETS[key].hotels };
-        saveMasterState();
-        renderAllMaster();
-      }
-      return;
-    }
-
-    const swapBtn = e.target.closest('.swap-pill');
+    // 2. Hotel Swap
+    const swapBtn = e.target.closest('[data-fam-swap-key]');
     if (swapBtn) {
-      const { stopId, hotelId } = swapBtn.dataset;
-      const stop = STOPS.find((s) => s.id === stopId);
-      if (stop && stop.hotelOptions.includes(hotelId) && HOTEL_CATALOG[hotelId]) {
-        masterState.selectedHotels[stopId] = hotelId;
-        masterState.preset = detectActivePreset();
-        saveMasterState();
-        renderAllMaster();
-        showMasterToast(`Hotel gewechselt: ${HOTEL_CATALOG[hotelId].name.split(' (')[0]}`);
-      }
-      return;
-    }
-  });
-
-  const toggleEl = document.getElementById('direct-onward-toggle');
-  if (toggleEl) {
-    toggleEl.addEventListener('change', (e) => {
-      masterState.directOnward = Boolean(e.target.checked);
-      saveMasterState();
-      renderAllMaster();
-    });
-  }
-
-  document.addEventListener('change', (e) => {
-    const prepCb = e.target.closest('.prep-checkbox');
-    if (prepCb) {
-      const key = prepCb.dataset.prepKey;
-      if (key === 'passports' || key === 'bi383' || key === 'cardLimit') {
-        if (!isPlainObject(masterState.prep)) {
-          masterState.prep = sanitizePrep(null);
-        }
-        masterState.prep[key] = Boolean(prepCb.checked);
-        saveMasterState();
-        renderBookingPrepBar();
+      const k = swapBtn.dataset.famSwapKey;
+      const id = swapBtn.dataset.famSwapId;
+      if (STAGE_HOTEL_OPTIONS[k] && STAGE_HOTEL_OPTIONS[k].includes(id)) {
+        famState.hotels[k] = id;
+        saveFamState();
+        renderAllFam();
+        showToast(`Hotel & Zimmer geladen: ${FAM_HOTELS[id].name.split(' (')[0]}`);
       }
       return;
     }
 
-    const cb = e.target.closest('.booking-checkbox');
-    if (!cb) return;
-    const key = cb.dataset.checkKey;
-    if (!key) return;
-    if (cb.checked) {
-      masterState.checked[key] = true;
-      masterState.lastCompletedKey = key;
-    } else {
-      delete masterState.checked[key];
-      if (masterState.lastCompletedKey === key) masterState.lastCompletedKey = null;
+    // 3. Gallery Next / Prev buttons
+    const navBtn = e.target.closest('[data-gal-step]');
+    if (navBtn) {
+      const track = document.querySelector(`[data-gal-track="${navBtn.dataset.galTarget}"]`);
+      if (track) {
+        const w = track.clientWidth || 1;
+        const cur = Math.round(track.scrollLeft / w);
+        const total = track.children.length;
+        const next = (cur + Number(navBtn.dataset.galStep) + total) % total;
+        track.scrollTo({ left: next * w, behavior: 'smooth' });
+      }
+      return;
     }
-    saveMasterState();
-    renderAllMaster();
+
+    // 4. Gallery Dots
+    const dotBtn = e.target.closest('[data-gal-goto]');
+    if (dotBtn) {
+      const track = document.querySelector(`[data-gal-track="${dotBtn.dataset.galTarget}"]`);
+      if (track) {
+        const w = track.clientWidth || 1;
+        track.scrollTo({ left: Number(dotBtn.dataset.galGoto) * w, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    // 5. Lightbox open on slide click
+    const slide = e.target.closest('[data-lb-hotel]');
+    if (slide) {
+      lbState.hotelId = slide.dataset.lbHotel;
+      lbState.idx = Number(slide.dataset.lbIdx) || 0;
+      renderLightbox();
+      return;
+    }
   });
 
-  const waShareBtn = document.getElementById('wa-share-btn');
-  if (waShareBtn) {
-    waShareBtn.addEventListener('click', () => {
-      const text = buildWhatsAppShareText();
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  document.getElementById('fam-lb-close')?.addEventListener('click', closeLightbox);
+  document.getElementById('fam-lb-prev')?.addEventListener('click', () => {
+    lbState.idx -= 1;
+    renderLightbox();
+  });
+  document.getElementById('fam-lb-next')?.addEventListener('click', () => {
+    lbState.idx += 1;
+    renderLightbox();
+  });
+  document.getElementById('fam-lightbox')?.addEventListener('click', (e) => {
+    if (e.target.id === 'fam-lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('fam-lightbox');
+    if (!modal || !modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') { lbState.idx -= 1; renderLightbox(); }
+    if (e.key === 'ArrowRight') { lbState.idx += 1; renderLightbox(); }
+  });
+
+  const waBtn = document.getElementById('wa-share-btn');
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildShareWhatsAppText())}`, '_blank', 'noopener');
     });
   }
 
-  const copyWaBtn = document.getElementById('copy-wa-btn');
-  if (copyWaBtn) {
-    copyWaBtn.addEventListener('click', async () => {
-      const text = buildWhatsAppShareText();
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          showMasterToast('WhatsApp-Text kopiert 📋');
-          return;
-        }
-      } catch (e) {
-        // Fallback below
-      }
-      if (copyTextFallback(text)) {
-        showMasterToast('WhatsApp-Text kopiert 📋');
-      } else {
-        showMasterToast('Bitte Text manuell kopieren.');
-      }
-    });
-  }
+  const prBtn = document.getElementById('print-plan-btn');
+  if (prBtn) prBtn.addEventListener('click', () => window.print());
 
-  const printBtn = document.getElementById('print-plan-btn');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
-  }
-
-  const resetBtn = document.getElementById('reset-master-btn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      if (typeof window.confirm === 'function' && !window.confirm('Wirklich alle Häkchen löschen und auf „Goldene Mitte“ zurücksetzen?')) {
-        return;
-      }
-      masterState = {
-        preset: 'balanced',
-        directOnward: false,
-        selectedHotels: { ...PRESETS.balanced.hotels },
-        checked: {},
-        prep: { passports: false, bi383: false, cardLimit: false },
-        lastCompletedKey: null
-      };
-      saveMasterState();
-      renderAllMaster();
-      showMasterToast('Zurückgesetzt auf „Goldene Mitte“');
+  const rstBtn = document.getElementById('reset-fam-btn');
+  if (rstBtn) {
+    rstBtn.addEventListener('click', () => {
+      famState = { mode: 'brunei', hotels: { ...FAM_DEFAULT_HOTELS } };
+      saveFamState();
+      renderAllFam();
+      showToast('Auswahl zurückgesetzt');
     });
   }
 }
 
-const PARENTS_THEME_KEY = 'asien_reise_2027_theme_parents';
-
-function initParentsThemeToggle() {
+function initTheme() {
   const btn = document.getElementById('theme-toggle-btn');
   const apply = (mode) => {
-    const isDark = mode === 'dark';
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    const dark = mode === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     if (btn) {
-      btn.textContent = isDark ? '☀️ Hell' : '🌙 Dark';
-      btn.setAttribute('aria-pressed', String(isDark));
+      btn.textContent = dark ? '☀️ Hell' : '🌙 Dark';
+      btn.setAttribute('aria-pressed', String(dark));
     }
   };
   let stored = null;
-  try {
-    stored = localStorage.getItem(PARENTS_THEME_KEY);
-  } catch (e) {
-    stored = null;
-  }
+  try { stored = localStorage.getItem(FAM_THEME_KEY); } catch (e) { stored = null; }
   apply(stored === 'dark' ? 'dark' : 'light');
   if (btn) {
     btn.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       apply(next);
-      try {
-        localStorage.setItem(PARENTS_THEME_KEY, next);
-      } catch (e) {
-        // Ignore storage errors
-      }
+      try { localStorage.setItem(FAM_THEME_KEY, next); } catch (e) { /* ignore */ }
     });
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initParentsThemeToggle();
-  renderAllMaster();
-  setupMasterListeners();
+  initTheme();
+  renderAllFam();
+  setupListeners();
 });
