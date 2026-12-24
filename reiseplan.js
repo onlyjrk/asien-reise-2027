@@ -1,13 +1,14 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v30: Feste Route mit Penang / George Town (01.–05.02.) & Kuala Lumpur (05.–13.02.)!
- * Kompakte Routen-Sprungleiste oben, Hotel-Buttons direkt unter den Fotos,
- * strikt nach Preis-Leistung sortiert & 216 echte Booking.com-Fotos.
+ * v31: Da Nang eingeloggt = Diamond Sea Hotel (7N: 18.–25.01.)!
+ * Feste Route mit Penang / George Town (5N) & Kuala Lumpur (9N),
+ * Hotel-Buttons direkt unter den Fotos, nach Preis-Leistung sortiert & echte Booking.com-Fotos.
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v30';
-const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v29';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v31';
+const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v30';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
+const LOCKED_STAGES = new Set(['danang']);
 
 const FAM_HOTELS = {
   // 1. Saigon Start (1N · Eltern 1 Zimmer)
@@ -405,7 +406,7 @@ const FAM_HOTELS = {
 
 const STAGE_HOTEL_OPTIONS = {
   sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
-  danang: ['zen_lotus', 'dolphin_danang', 'hadana_danang', 'diamond_sea', 'melia_danang', 'sheraton_danang'],
+  danang: ['diamond_sea'],
   singapur: ['v_bencoolen', 'aqueen_lavender', 'quincy_sg', 'citadines_rochor', 'jen_orchard'],
   brunei: ['radisson_brunei', 'rizqun_brunei', 'empire_brunei'],
   penang: ['cititel_penang', 'royale_penang', 'citadines_bertam', 'g_kelawai'],
@@ -436,7 +437,7 @@ const FAM_MODES = {
 
 const FAM_DEFAULT_HOTELS = {
   sgn_start: 'ibis_saigon',
-  danang: 'zen_lotus',
+  danang: 'diamond_sea',
   singapur: 'v_bencoolen',
   brunei: 'radisson_brunei',
   penang: 'cititel_penang',
@@ -684,8 +685,10 @@ function renderRouteBar() {
   if (host) {
     host.innerHTML = stops.map((st) => {
       const shortCity = st.city.split(' (')[0];
-      const highlightClass = st.id === 'middle' ? ' is-highlight' : '';
-      return `<a href="#stop-${st.id}" class="fam-route-pill${highlightClass}"><strong>${st.num}. ${shortCity}</strong> <span>${st.nights}N</span></a>`;
+      const isLocked = LOCKED_STAGES.has(st.hotelKey);
+      const cls = isLocked ? ' is-locked' : (st.id === 'middle' ? ' is-highlight' : '');
+      const prefix = isLocked ? '✅ ' : '';
+      return `<a href="#stop-${st.id}" class="fam-route-pill${cls}"><strong>${prefix}${st.num}. ${shortCity}</strong> <span>${st.nights}N</span></a>`;
     }).join('<span class="fam-route-arrow" aria-hidden="true">→</span>');
   }
   if (noteEl) {
@@ -753,8 +756,12 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
     </div>
   ` : '';
 
+  const isLocked = LOCKED_STAGES.has(st.hotelKey);
   const rankNum = Math.max(1, opts.indexOf(selId) + 1);
-  const rankBadge = rankNum === 1 ? '🏆 #1 Preis-Leistung' : `Platz ${rankNum} Preis-Leistung`;
+  const rankBadge = isLocked
+    ? '✅ Eingeloggt'
+    : (rankNum === 1 ? '🏆 #1 Preis-Leistung' : `Platz ${rankNum} Preis-Leistung`);
+  const rankBadgeClass = isLocked ? 'priority-badge fam-badge-locked' : 'priority-badge badge-teal';
 
   const costLabel = c.jurek > 0
     ? `Eltern ca. ${formatEur(c.parents)} <small>(Jurek: ${formatEur(c.jurek)})</small>`
@@ -767,7 +774,7 @@ function buildStopCardInnerHtml(st, isDrawerOpen) {
       ${swapHtml}
 
       <div class="stop-header-row">
-        <span class="priority-badge badge-teal">${rankBadge}</span>
+        <span class="${rankBadgeClass}">${rankBadge}</span>
         <span class="zudritt-deal-tag">${h.tag}</span>
         <span class="nights-badge">${st.dates}</span>
       </div>
