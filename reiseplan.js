@@ -1,9 +1,11 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v29: Hotel-Auswahl-Buttons direkt unter den Fotos (sofort intuitiv beim Durchklicken!),
- * strikt nach Preis-Leistung sortiert (1. = beste Empfehlung) & 216 echte Booking.com-Fotos!
+ * v30: Feste Route mit Penang / George Town (01.–05.02.) & Kuala Lumpur (05.–13.02.)!
+ * Kompakte Routen-Sprungleiste oben, Hotel-Buttons direkt unter den Fotos,
+ * strikt nach Preis-Leistung sortiert & 216 echte Booking.com-Fotos.
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v29';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v30';
+const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v29';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
 
@@ -423,10 +425,10 @@ const FAM_MODES = {
   },
   penang: {
     id: 'penang',
-    title: '🏮 Option B: Mit Penang',
-    datesLine: '01.–05.02. Penang (4N) · 05.–13.02. KL (8N)',
-    desc: 'Bunte Altstadt, Tempel, Bergbahn & berühmtes Essen. 4 Nächte an einem Ort, gebadet wird im Pool – deutlich günstigere Flüge!',
-    ramadanNote: '🗓️ Penang liegt genau vor dem chinesischen Neujahrsfest – alle Garküchen, Märkte und Tempel haben entspannt offen.',
+    title: '🏮 Penang & George Town',
+    datesLine: '30.01.–04.02. Penang / George Town (5N) · 04.–13.02. KL (9N)',
+    desc: 'UNESCO-Altstadt George Town, Tempel, Penang Hill & berühmtes Essen – entspannt vor Chinesisch Neujahr.',
+    ramadanNote: '✈️ <strong>Unsere gewählte Route mit 7N Da Nang &amp; Penang / George Town (30.01.–04.02.):</strong> Penang liegt genau vor Chinesisch Neujahr – alle Garküchen, Märkte &amp; Tempel haben entspannt offen. Flug Singapur → Penang ca. <strong>1 Std. 25</strong>, weiter nach Kuala Lumpur per Kurzflug (<strong>~1 Std.</strong>) oder gemütlich per Fähre + ETS-Schnellzug (<strong>~4 Std.</strong>).',
     transportParents: 784,  // Live 23.12.: SGN-DAD 81 + DAD-SIN 165 + SIN-PEN 208 + PEN-KUL 93 + KUL-SGN 237
     transportJurek: 377     // Live 23.12.: DAD-SIN 83 + SIN-PEN 104 + PEN-KUL 47 + KUL-SGN 118 + SGN-DAD 25
   }
@@ -486,14 +488,14 @@ function sanitizeHotels(raw) {
 }
 
 function loadFamState() {
-  const fallback = () => ({ mode: 'brunei', hotels: { ...FAM_DEFAULT_HOTELS } });
+  const fallback = () => ({ mode: 'penang', hotels: { ...FAM_DEFAULT_HOTELS } });
   try {
-    const raw = localStorage.getItem(FAM_STORAGE_KEY);
+    const raw = localStorage.getItem(FAM_STORAGE_KEY) || localStorage.getItem(FAM_PREV_STORAGE_KEY);
     if (!raw) return fallback();
     const p = JSON.parse(raw);
     if (!isPlainObject(p)) return fallback();
     return {
-      mode: p.mode === 'penang' ? 'penang' : 'brunei',
+      mode: 'penang',
       hotels: sanitizeHotels(p.hotels)
     };
   } catch (e) {
@@ -532,12 +534,12 @@ function getStops(mode) {
       id: 'danang',
       num: 2,
       city: 'Da Nang & Hoi An (bei Jurek)',
-      dates: 'Mo 18.01. – Mi 27.01.',
+      dates: 'Mo 18.01. – Mo 25.01.',
       ci: '2027-01-18',
-      co: '2027-01-27',
-      nights: 9,
+      co: '2027-01-25',
+      nights: 7,
       colorKey: 'danang',
-      badge: '🏖️ 9N Strand & Zeit mit Jurek',
+      badge: '🏖️ 7N Strand & Zeit mit Jurek',
       hotelKey: 'danang',
       ideas: [
         'Bunte Lampion-Altstadt Hoi An & entspannte Bootsfahrt',
@@ -549,9 +551,9 @@ function getStops(mode) {
       id: 'singapur',
       num: 3,
       city: 'Singapur (Papis Highlight)',
-      dates: 'Mi 27.01. – Mo 01.02.',
-      ci: '2027-01-27',
-      co: '2027-02-01',
+      dates: 'Mo 25.01. – Sa 30.01.',
+      ci: '2027-01-25',
+      co: '2027-01-30',
       nights: 5,
       colorKey: 'singapur',
       badge: '🦁 5N · 4 volle Tage',
@@ -567,32 +569,33 @@ function getStops(mode) {
           id: 'middle',
           num: 4,
           city: 'Penang / George Town',
-          dates: 'Mo 01.02. – Fr 05.02.',
-          ci: '2027-02-01',
-          co: '2027-02-05',
-          nights: 4,
+          dates: 'Sa 30.01. – Do 04.02.',
+          ci: '2027-01-30',
+          co: '2027-02-04',
+          nights: 5,
           colorKey: 'kl',
-          badge: '🏮 Eure Wahl · 4 Nächte',
+          badge: '🏮 Penang & George Town · 5 Nächte',
           hotelKey: 'penang',
           ideas: [
-            'Historische Altstadt George Town, Street Art & Clan Jetties',
-            'Standseilbahn hoch auf den Penang Hill & großer Kek-Lok-Si-Tempel',
-            'Nachmittags entspannt am Hotel-Pool (das Meer dort ist nicht zum Baden geeignet)'
+            'Historische UNESCO-Altstadt George Town, berühmte Street Art & Clan Jetties am Wasser',
+            'Standseilbahn hoch auf den Penang Hill & der große Kek-Lok-Si-Tempel',
+            'Nachmittags entspannt am Hotel-Pool (das Meer dort ist nicht zum Baden geeignet)',
+            'Weiter nach Kuala Lumpur (04.02.): Direktflug (~1 Std.) oder entspannt per Fähre + ETS-Schnellzug (~4 Std.)'
           ]
         }
       : {
           id: 'middle',
           num: 4,
           city: 'Brunei (Bandar Seri Begawan)',
-          dates: 'Mo 01.02. – Do 04.02.',
-          ci: '2027-02-01',
-          co: '2027-02-04',
+          dates: 'Sa 30.01. – Di 02.02.',
+          ci: '2027-01-30',
+          co: '2027-02-02',
           nights: 3,
           colorKey: 'brunei',
-          badge: '🕌 Eure Wahl · 3 Nächte',
+          badge: '🕌 Brunei · 3 Nächte',
           hotelKey: 'brunei',
           ideas: [
-            'Beide goldenen Moscheen (Di & Mi komplett offen!) & das klimatisierte Royal Regalia Museum',
+            'Beide goldenen Moscheen & das klimatisierte Royal Regalia Museum',
             'Bootstour durch das Wasserdorf Kampong Ayer & Mangroven zu den Nasenaffen',
             'Gadong-Nachtmarkt abends & entspannter Vormittag am Pool'
           ]
@@ -601,12 +604,12 @@ function getStops(mode) {
       id: 'kl',
       num: 5,
       city: 'Kuala Lumpur (inkl. Chinesisch Neujahr)',
-      dates: isPenang ? 'Fr 05.02. – Sa 13.02.' : 'Do 04.02. – Sa 13.02.',
-      ci: isPenang ? '2027-02-05' : '2027-02-04',
+      dates: isPenang ? 'Do 04.02. – Sa 13.02.' : 'Di 02.02. – Sa 13.02.',
+      ci: isPenang ? '2027-02-04' : '2027-02-02',
       co: '2027-02-13',
-      nights: isPenang ? 8 : 9,
+      nights: isPenang ? 9 : 11,
       colorKey: 'kl',
-      badge: isPenang ? '🏙️ 8N · Neujahr (06.02.)' : '🏙️ 9N · Neujahr (06.02.)',
+      badge: isPenang ? '🏙️ 9N · Neujahr (06.02.)' : '🏙️ 11N · Neujahr (06.02.)',
       hotelKey: 'kl',
       ideas: [
         'Petronas Twin Towers, KL Tower & Löwentänze zum Chinesischen Neujahr (06./07.02.)',
@@ -646,7 +649,7 @@ function getHotelCost(h, nights) {
 }
 
 function computeTotalsFor(mode, hotelsMap) {
-  const m = FAM_MODES[mode] || FAM_MODES.brunei;
+  const m = FAM_MODES[mode] || FAM_MODES.penang;
   const stops = getStops(m.id);
   let hotelsParents = 0;
   let hotelsJurek = 0;
@@ -674,38 +677,19 @@ function computeTotalsFor(mode, hotelsMap) {
   };
 }
 
-function renderSwitch() {
-  const host = document.getElementById('fam-switch-grid');
+function renderRouteBar() {
+  const host = document.getElementById('fam-route-pills');
   const noteEl = document.getElementById('fam-ramadan-note');
-  if (!host) return;
-
-  const brTotals = computeTotalsFor('brunei', famState.hotels);
-  const peTotals = computeTotalsFor('penang', famState.hotels);
-  const diffParents = brTotals.parentsPre - peTotals.parentsPre;
-
-  const cards = [
-    { m: FAM_MODES.brunei, pricePill: `Eltern ca. ${formatEur(brTotals.parentsPre)}` },
-    {
-      m: FAM_MODES.penang,
-      pricePill: diffParents > 0
-        ? `Eltern ca. ${formatEur(peTotals.parentsPre)} (−${formatEur(diffParents)})`
-        : `Eltern ca. ${formatEur(peTotals.parentsPre)}`
-    }
-  ];
-
-  host.innerHTML = cards.map(({ m, pricePill }) => `
-    <button type="button" class="fam-switch-btn ${famState.mode === m.id ? 'active' : ''}" data-fam-mode="${m.id}">
-      <div class="fam-sw-head">
-        <strong>${m.title}</strong>
-        <span class="fam-sw-price">${pricePill}</span>
-      </div>
-      <div class="fam-sw-dates">📅 ${m.datesLine}</div>
-      <div class="fam-sw-body">${m.desc}</div>
-    </button>
-  `).join('');
-
+  const stops = getStops(famState.mode);
+  if (host) {
+    host.innerHTML = stops.map((st) => {
+      const shortCity = st.city.split(' (')[0];
+      const highlightClass = st.id === 'middle' ? ' is-highlight' : '';
+      return `<a href="#stop-${st.id}" class="fam-route-pill${highlightClass}"><strong>${st.num}. ${shortCity}</strong> <span>${st.nights}N</span></a>`;
+    }).join('<span class="fam-route-arrow" aria-hidden="true">→</span>');
+  }
   if (noteEl) {
-    noteEl.innerHTML = (FAM_MODES[famState.mode] || FAM_MODES.brunei).ramadanNote;
+    noteEl.innerHTML = (FAM_MODES[famState.mode] || FAM_MODES.penang).ramadanNote;
   }
 }
 
@@ -892,7 +876,7 @@ function renderCosts() {
   setText('cost-total-pre', formatEur(t.totalPre));
   setText('cost-total-sub', `${t.nightsTotal} Nächte · alle 3 zusammen`);
   setText('sticky-parents-text', `Eltern vorab: ${formatEur(t.parentsPre)}`);
-  setText('sticky-mode-text', `${famState.mode === 'penang' ? 'Mit Penang' : 'Mit Brunei'} · ${t.nightsTotal} Nächte`);
+  setText('sticky-mode-text', `Penang / George Town · ${t.nightsTotal} Nächte`);
 }
 
 function buildShareWhatsAppText() {
@@ -904,7 +888,7 @@ function buildShareWhatsAppText() {
   });
   return [
     'Hallo Jurek! Unsere Hotel-Auswahl gerade 😊',
-    `Route: ${famState.mode === 'penang' ? 'Option B (Mit Penang)' : 'Option A (Mit Brunei)'}`,
+    'Route: Saigon → Da Nang → Singapur → Penang (George Town) → Kuala Lumpur → Saigon (29 Nächte)',
     '',
     ...lines,
     '',
@@ -949,25 +933,13 @@ function showToast(msg) {
 }
 
 function renderAllFam() {
-  renderSwitch();
+  renderRouteBar();
   renderAllStops();
   renderCosts();
 }
 
 function setupListeners() {
   document.addEventListener('click', (e) => {
-    const modeBtn = e.target.closest('[data-fam-mode]');
-    if (modeBtn) {
-      const next = modeBtn.dataset.famMode === 'penang' ? 'penang' : 'brunei';
-      if (famState.mode !== next) {
-        famState.mode = next;
-        saveFamState();
-        renderAllFam();
-        showToast(next === 'penang' ? 'Mit Penang' : 'Mit Brunei');
-      }
-      return;
-    }
-
     const swapBtn = e.target.closest('[data-fam-swap-key]');
     if (swapBtn) {
       const stopId = swapBtn.dataset.famSwapStop;
@@ -977,7 +949,6 @@ function setupListeners() {
         famState.hotels[k] = id;
         saveFamState();
         updateSingleStopCard(stopId);
-        renderSwitch();
         renderCosts();
         showToast(`${FAM_HOTELS[id].name.split(' (')[0]}`);
       }
@@ -1053,7 +1024,7 @@ function setupListeners() {
   });
 
   document.getElementById('reset-fam-btn')?.addEventListener('click', () => {
-    famState = { mode: 'brunei', hotels: { ...FAM_DEFAULT_HOTELS } };
+    famState = { mode: 'penang', hotels: { ...FAM_DEFAULT_HOTELS } };
     saveFamState();
     renderAllFam();
     showToast('Auswahl zurückgesetzt');
