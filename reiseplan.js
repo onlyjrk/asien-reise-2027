@@ -45,21 +45,21 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
   },
 
-  // 2. Da Nang (9N: 18.–27.01. · ✅ EINGELOGGT · live Checkout geprüft 25.12. · Jurek wohnt zu Hause = 0 €!)
+  // 2. Da Nang (9N: 18.–27.01. · ✅ EINGELOGGT · Premier Double Balcony & Ocean View 36 m² · live 25.12.!)
   diamond_sea: {
     id: 'diamond_sea',
-    name: 'Diamond Sea Hotel',
+    name: 'Diamond Sea Hotel (Premier Meerblick + Balkon)',
     stars: '4★ Strand · 8,9/10',
-    tag: '🏖️ 1. Reihe My Khe Strand · Rooftop-Pool & Fr. inkl.',
-    roomNote: '1 Eltern-Zimmer (Superior High Floor, 28 m²) inkl. Frühstück · Jurek wohnt nebenan (0 €)',
+    tag: '🏖️ 36 m² Obere Etage · Balkon, Meerblick, Badewanne & Fr.!',
+    roomNote: 'Premier Double with Balcony & Ocean View (36 m², Obere Etage, Badewanne) inkl. Frühstück · Jurek nebenan (0 €)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Gratis-Storno bis 11.01.2027 & Frühstück INKLUSIVE! (539 € inkl. aller Steuern · nur noch 1 Doppelzimmer frei!)',
+    stornoNote: '🛡️ Gratis-Storno bis 11.01.2027 & Frühstück INKLUSIVE! (839 € inkl. aller Steuern · 🔴 nur noch 1 Zimmer frei!)',
     verifiedNights: 9,
-    parentsEur: 539,
+    parentsEur: 839,
     jurekEur: 0,
     photos: [{"src": "assets/hotels/gallery/diamond_sea/3.webp", "cap": "🛏️ Meerblick-Zimmer mit Balkon", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/5.webp", "cap": "🏊 Rooftop-Pool über dem Meer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/9.webp", "cap": "🛋️ Lounge / Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/10.webp", "cap": "🏨 Hotel von außen", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/diamond_sea/2.webp", "cap": "🌅 Blick auf Meer & Lady Buddha", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/6.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/1.webp", "cap": "🛁 Spa & Whirlpool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 506, "h": 900}, {"src": "assets/hotels/gallery/diamond_sea/12.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 615}],
     address: 'Direkt am My Khe Strand (1 Min. zum Meer!)',
-    highlight: '941 Bewertungen (8,9/10): 1. Reihe am Strand, Rooftop-Pool über dem Meer & Frühstück inklusive!',
+    highlight: '941 Bewertungen (8,9/10): 36 m² hoch oben mit eigenem Meerblick-Balkon, Badewanne, Rooftop-Pool & Frühstück!',
     bookingUrl: 'https://www.booking.com/hotel/vn/diamond-sea.de.html'
   },
   zen_lotus: {
