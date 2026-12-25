@@ -512,7 +512,7 @@ function scaleCost(baseEur, verifiedNights, activeNights) {
 }
 
 function buildBookingUrl(base, ci, co, adults, rooms) {
-  return `${base}?checkin=${ci}&checkout=${co}&group_adults=${adults}&no_rooms=${rooms}&group_children=0`;
+  return `${base}?checkin=${ci}&checkout=${co}&group_adults=${adults}&no_rooms=${rooms}&group_children=0&selected_currency=EUR`;
 }
 
 function sanitizeHotels(raw) {
@@ -920,7 +920,7 @@ function renderCosts() {
   setText('cost-total-pre', formatEur(t.totalPre));
   setText('cost-total-sub', `${t.nightsTotal} Nächte · alle 3 zusammen`);
   setText('sticky-parents-text', `Eltern vorab: ${formatEur(t.parentsPre)}`);
-  setText('sticky-mode-text', `Penang / George Town · ${t.nightsTotal} Nächte`);
+  setText('sticky-mode-text', `6/6 eingeloggt · ${t.nightsTotal} Nächte`);
 }
 
 function buildShareWhatsAppText() {
