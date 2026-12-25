@@ -119,16 +119,18 @@ const FAM_HOTELS = {
   },
   sheraton_danang: {
     id: 'sheraton_danang',
-    name: 'Four Points by Sheraton Danang',
-    stars: '5★ Strand',
-    tag: '🏖️ 36. Stock Rooftop-Pool · Strand',
-    roomNote: '1 Eltern-Zimmer hoch oben mit Balkon · Jurek wohnt zu Hause',
-    verifiedNights: 1,
-    parentsEur: 95,
+    name: 'Four Points by Sheraton Danang (5★ · High Floor)',
+    stars: '5★ · 8,5/10',
+    tag: '🏙️ 36 Etagen · High Floor Meerblick-Balkon · 5★-Frühstück inkl.',
+    roomNote: 'Panoramic King Ocean View High Floor & Balkon (35 m², hohe Etage garantiert, ruhiger Nordstrand, 5★-Frühstück inkl.) · Jurek wohnt ~12 Min. zu Fuß entfernt!',
+    stornoTone: 'good',
+    stornoNote: '🛡️ Gratis-Storno vor 15.01.2027 & 5★-Frühstück INKLUSIVE! (1.024 € + 159 € Steuern = 1.183 € · 0 € Vorauszahlung heute, Zahlung erst vor Ort!)',
+    verifiedNights: 9,
+    parentsEur: 1183,
     jurekEur: 0,
     photos: [{"src": "assets/hotels/gallery/sheraton_danang/1.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/2.webp", "cap": "🏊 Pool", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/sheraton_danang/3.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/4.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/5.webp", "cap": "✨ Lobby", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/sheraton_danang/7.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/sheraton_danang/8.webp", "cap": "🏊 Pool", "w": 820, "h": 546}],
-    address: 'Vo Nguyen Giap Strandpromenade, My Khe Beach',
-    highlight: 'Eines der höchsten Strandhotels in Da Nang (36. Stock Pool) – 5★ direkt am Meer',
+    address: '118–120 Võ Nguyên Giáp · ruhiger Nordstrand, nur ~12 Min. zu Fuß von Jurek!',
+    highlight: '36-Etagen-5★-Hotel von Marriott mit garantiert hoher Meerblick-Etage (weg vom Straßenlärm!), riesigem 5★-Frühstücksbuffet & spektakulärem 36.-Stock-Dachpool!',
     bookingUrl: 'https://www.booking.com/hotel/vn/four-points-by-sheraton-danang.de.html'
   },
 
@@ -443,7 +445,7 @@ const FAM_HOTELS = {
 
 const STAGE_HOTEL_OPTIONS = {
   sgn_start: ['ibis_saigon'],
-  danang: ['diamond_sea'],
+  danang: ['sheraton_danang'],
   singapur: ['citadines_rochor'],
   brunei: ['radisson_brunei', 'rizqun_brunei', 'empire_brunei'],
   penang: ['g_kelawai'],
@@ -466,7 +468,7 @@ const FAM_MODES = {
     title: '🏮 Penang & George Town',
     datesLine: '01.–06.02. Penang (5N) · 06.–13.02. KL (7N)',
     desc: 'Alle 6 Wunsch-Hotels stehen fest – inkl. aller Steuern & kostenloser Stornierung!',
-    ramadanNote: '✅ <strong>Alle 6 Wunsch-Hotels stehen fest (1+9+5+5+7+2 = 29 Nächte):</strong> 9 Nächte bei Jurek in Da Nang (Diamond Sea), 5 Nächte Singapur (Citadines inkl. Frühstück), 5 Nächte 5★ Penang (G Hotel Kelawai), 7 Nächte Kuala Lumpur (78-m²-Suite) &amp; entspannte ibis-Puffer in Saigon. Von Penang nach KL fahren wir gemütlich im klimatisierten <strong>ETS-Schnellzug (~4 Std.)</strong>!',
+    ramadanNote: '✅ <strong>Alle 6 Wunsch-Hotels stehen fest (1+9+5+5+7+2 = 29 Nächte):</strong> 9 Nächte bei Jurek in Da Nang (5★ Four Points by Sheraton High Floor), 5 Nächte Singapur (Citadines inkl. Frühstück), 5 Nächte 5★ Penang (G Hotel Kelawai), 7 Nächte Kuala Lumpur (78-m²-Suite) &amp; entspannte ibis-Puffer in Saigon. Von Penang nach KL fahren wir gemütlich im klimatisierten <strong>ETS-Schnellzug (~4 Std.)</strong>!',
     transportParents: 857,  // Live Checkout 25.12.: SGN-DAD 134 (VN122 23kg) + DAD-SIN 172 (VN691 23kg) + SIN-PEN 270 (AK1722 20kg) + ETS-Zug 53 + KUL-SGN 228 (VJ826 20kg)
     transportJurek: 387     // Live Checkout 25.12. (1 gemeinsame PNR mit 3x 20 kg = +30 EUR): DAD-SIN 85 + SIN-PEN 134 (AK 20kg) + ETS-Zug 27 + KUL-SGN 114 (VJ 20kg) + SGN-DAD 27
   }
@@ -474,7 +476,7 @@ const FAM_MODES = {
 
 const FAM_DEFAULT_HOTELS = {
   sgn_start: 'ibis_saigon',
-  danang: 'diamond_sea',
+  danang: 'sheraton_danang',
   singapur: 'citadines_rochor',
   brunei: 'radisson_brunei',
   penang: 'g_kelawai',
