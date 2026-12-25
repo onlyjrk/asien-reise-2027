@@ -1,11 +1,10 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v33: ALLE 6 HOTELS FEST EINGELOGGT (1+9+5+5+7+2 = 29N)!
- * 100 % echte Checkout-Endpreise inkl. aller Steuern & Gratis-Storno,
- * plus je 12 echte Fotos (Zimmer, Pool, Lobby, Außenansicht & echte Gästefotos!).
+ * v34: Finaler Opus-5.6-Max-gepruefter Buchungsstand (6/6 Wunsch-Hotels eingeloggt,
+ * 1+9+5+5+7+2 = 29N, 3x 20 kg gemeinsame Flugbuchungen, 100 % inkl. Steuern & 12 echte Fotos je Hotel).
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v33';
-const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v32';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v34';
+const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v33';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
 const LOCKED_STAGES = new Set(['sgn_start', 'danang', 'singapur', 'penang', 'kl', 'sgn_end']);
@@ -328,10 +327,10 @@ const FAM_HOTELS = {
   // 5. Kuala Lumpur (7N: 06.–13.02. · ✅ EINGELOGGT · live Checkout geprüft 25.12.!)
   oasia_kl: {
     id: 'oasia_kl',
-    name: 'Oasia Suites KLCC (78 m² Suite · 2 Schlafz.)',
+    name: 'Oasia Suites KLCC (78 m² · 2 Schlafzimmer)',
     stars: '4★ · 8,2/10',
-    tag: '🏠 78-m²-Suite · 2 Schlafz., 2 Bäder & Waschmaschine!',
-    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (24h-Rezeption, Waschmaschine · 800 € inkl. aller Steuern!)',
+    tag: '🏠 78-m²-Suite · 2 getrennte Schlafzimmer & Waschmaschine!',
+    roomNote: 'Junior Suite mit 2 getrennten Schlafzimmern (78 m²: 1× Doppelbett + 1× Einzelbett, Küche & Waschmaschine · auf Booking.com 1 Zeile unter dem Dreibettzimmer · 800 € inkl. Steuern!)',
     stornoTone: 'good',
     stornoNote: '🛡️ Gratis-Storno bis 30.01.2027 INKLUSIVE! (800 € gesamt inkl. 8 % MwSt & Tourismusabgabe · Zahlung erst Ende Januar!)',
     isSuite: true,
@@ -339,7 +338,7 @@ const FAM_HOTELS = {
     totalEur: 800,
     photos: [{"src": "assets/hotels/gallery/oasia_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 522}, {"src": "assets/hotels/gallery/oasia_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 434}, {"src": "assets/hotels/gallery/oasia_kl/10.webp", "cap": "🏨 Hotel von außen", "w": 515, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 594}, {"src": "assets/hotels/gallery/oasia_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/oasia_kl/5.webp", "cap": "🏊 Pool", "w": 511, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/oasia_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 494}, {"src": "assets/hotels/gallery/oasia_kl/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 675, "h": 900}, {"src": "assets/hotels/gallery/oasia_kl/12.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 675, "h": 900}],
     address: '300 m ins Zentrum KLCC · ruhige grüne Lage direkt neben dem KL Tower',
-    highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine & Dachpool vor dem KL Tower!',
+    highlight: 'Unser Zuhause auf Zeit: 2 echte getrennte Schlafzimmer, Wohnbereich, eigene Küche, Waschmaschine & Dachpool vor dem KL Tower!',
     bookingUrl: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html'
   },
   ac_marriott_kl: {
@@ -468,8 +467,8 @@ const FAM_MODES = {
     datesLine: '01.–06.02. Penang (5N) · 06.–13.02. KL (7N)',
     desc: 'Alle 6 Wunsch-Hotels stehen fest – inkl. aller Steuern & kostenloser Stornierung!',
     ramadanNote: '✅ <strong>Alle 6 Wunsch-Hotels stehen fest (1+9+5+5+7+2 = 29 Nächte):</strong> 9 Nächte bei Jurek in Da Nang (Diamond Sea), 5 Nächte Singapur (Citadines inkl. Frühstück), 5 Nächte 5★ Penang (G Hotel Kelawai), 7 Nächte Kuala Lumpur (78-m²-Suite) &amp; entspannte ibis-Puffer in Saigon. Von Penang nach KL fahren wir gemütlich im klimatisierten <strong>ETS-Schnellzug (~4 Std.)</strong>!',
-    transportParents: 857,  // Live Checkout 25.12.: SGN-DAD 134 (VNA 23kg) + DAD-SIN 172 (VNA 23kg) + SIN-PEN 270 (AK 20kg) + ETS-Zug 53 + KUL-SGN 228 (VJ 20kg)
-    transportJurek: 357     // Live Checkout 25.12.: DAD-SIN 85 (VNA) + SIN-PEN 112 (AK 0kg) + ETS-Zug 27 + KUL-SGN 106 (VJ 0kg) + SGN-DAD 27 (0kg)
+    transportParents: 857,  // Live Checkout 25.12.: SGN-DAD 134 (VN122 23kg) + DAD-SIN 172 (VN691 23kg) + SIN-PEN 270 (AK1722 20kg) + ETS-Zug 53 + KUL-SGN 228 (VJ826 20kg)
+    transportJurek: 387     // Live Checkout 25.12. (1 gemeinsame PNR mit 3x 20 kg = +30 EUR): DAD-SIN 85 + SIN-PEN 134 (AK 20kg) + ETS-Zug 27 + KUL-SGN 114 (VJ 20kg) + SGN-DAD 27
   }
 };
 
