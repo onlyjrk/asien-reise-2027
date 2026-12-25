@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Unsere Asien-Reise 2027 · Hotels &amp; Zimmer</title>
   <meta name="description" content="Unsere gemeinsame Asien-Reise 2027 (17.01.–15.02.2027): Alle Hotels, Pools &amp; Zimmerfotos direkt zum Durchwischen und Vergleichen." />
   <meta property="og:title" content="Unsere Asien-Reise 2027 ✈️🌴 · Hotels &amp; Zimmer" />
@@ -53,6 +54,34 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    .fam-top-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .fam-top-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .fam-top-tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .fam-top-tab.is-active {
+      background: #FFFFFF;
+      color: #0A4F4F;
+      border-color: #FFFFFF;
     }
     .fam-main {
       padding-top: 16px;
@@ -477,6 +506,10 @@
           <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Farbmodus wechseln">🌙 Dark</button>
         </div>
       </div>
+      <nav class="fam-top-tabs no-print" aria-label="Seitenwechsel">
+        <a class="fam-top-tab is-active" href="reiseplan.html" aria-current="page">🏨 Hotels &amp; Fotos</a>
+        <a class="fam-top-tab" href="ablauf.html">✈️ Ablauf &amp; Flüge</a>
+      </nav>
     </div>
   </header>
 
