@@ -287,6 +287,7 @@
     .b-stay { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
     .b-who { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
     .b-status { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .b-booked { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
     .date-pill {
       font-size: 0.82rem;
       font-weight: 700;
@@ -390,8 +391,8 @@
       </div>
       <div class="meta-card">
         <div class="meta-label">Buchungsstatus</div>
-        <div class="meta-val" id="booked-count">0 von 8 Etappen gebucht</div>
-        <div class="meta-sub">Stand: 25.12.2026 · alle Angaben geplant</div>
+        <div class="meta-val" id="booked-count">8 von 8 Etappen gebucht</div>
+        <div class="meta-sub">Stand: 25.12.2026 · alle Flüge, Zug &amp; 4 Hotels gebucht ✅</div>
       </div>
       <div class="meta-card">
         <div class="meta-label">Aufteilung Nächte</div>
@@ -430,9 +431,9 @@
             <tr data-who="eltern" data-is-leg="1">
               <td><strong>So 17.01.</strong></td>
               <td>–</td>
-              <td>Langstrecke DE → SGN T2 <em>(offen)</em></td>
+              <td>QR82 / QR970 · 15:15 BER → <strong>13:05 SGN T2</strong></td>
               <td>Mutti &amp; Papa</td>
-              <td>1–2 h für Einreise &amp; Koffer einplanen · 5 Min. Hotel-Shuttle</td>
+              <td>1–1,5 h für Einreise &amp; Koffer · Check-in ibis ab 14:00 (5 Min. Shuttle)</td>
             </tr>
             <tr data-who="eltern" data-is-leg="1">
               <td><strong>Mo 18.01.</strong></td>
@@ -444,44 +445,44 @@
             <tr data-who="alle" data-is-leg="1">
               <td><strong>Mi 27.01.</strong></td>
               <td>ca. 12:00</td>
-              <td>VN691 · 15:00 DAD T2 → 18:45 SIN T3*</td>
+              <td>VN691 · 15:00 DAD T2 → 18:45 SIN T3</td>
               <td>Alle 3</td>
-              <td>Uhr <strong>+1 h</strong> · Terminal beim Online-Check-in kurz gegenprüfen</td>
+              <td>Uhr <strong>+1 h</strong> · Jureks Kumpel fährt zum Flughafen (DAD T2)</td>
             </tr>
             <tr data-who="alle" data-is-leg="1">
               <td><strong>Mo 01.02.</strong></td>
-              <td>ca. 10:45</td>
+              <td><strong>10:45</strong></td>
               <td>AK1722 · 13:50 SIN T4 → 15:10 PEN</td>
               <td>Alle 3</td>
-              <td><strong>SIN T4 hat keine MRT</strong> → direkt mit Grab vom Hotel fahren</td>
+              <td><strong>SIN T4 hat keine MRT</strong> → Grab · Plätze 19D/19E/19F · spätestens 11:00 los</td>
             </tr>
             <tr data-who="alle" data-is-leg="1">
               <td><strong>Sa 06.02.</strong></td>
               <td><strong>10:30</strong></td>
               <td>ETS 9127 · 13:00 Butterworth → 17:05 KL Sentral</td>
               <td>Alle 3</td>
-              <td><strong>Neujahr (CNY Tag 1):</strong> Grab am Vorabend bestellen · Plan B: Fähre</td>
+              <td><strong>Neujahr (CNY Tag 1):</strong> Wagen E, Plätze 3D/3C/3B (vorwärts) · Plan B: Fähre</td>
             </tr>
             <tr data-who="eltern" data-is-leg="1">
               <td><strong>Sa 13.02.</strong></td>
-              <td>ca. 10:30</td>
+              <td><strong>09:45</strong></td>
               <td>VJ826 · 13:35 KUL T1 → 14:30 SGN T2</td>
               <td>Mutti &amp; Papa</td>
-              <td><strong>KLIA Terminal 1</strong> (nicht T2!) · gemeinsame Fahrt mit Jurek · Uhr <strong>−1 h</strong></td>
+              <td><strong>KLIA Terminal 1</strong> (nicht T2!) · Bag-Drop schließt 12:35 · Uhr <strong>−1 h</strong></td>
             </tr>
             <tr data-who="jurek" data-is-leg="1">
               <td><strong>Sa 13.02.</strong></td>
-              <td>ca. 10:30</td>
-              <td>AirAsia · 15:25 KUL T2 → 17:10 DAD T2</td>
+              <td><strong>09:45</strong></td>
+              <td>AK644 · 15:25 KUL T2 → 17:10 DAD T2</td>
               <td>Jurek</td>
-              <td>Abschied an KUL T1, dann 3 Min. Zug zu T2 · Direktflug heim nach Da Nang (Uhr <strong>−1 h</strong>)</td>
+              <td>Bis <strong>13:15</strong> zu T2 wechseln (Bag-Drop 14:25) · Platz 19F · Uhr <strong>−1 h</strong></td>
             </tr>
             <tr data-who="eltern" data-is-leg="1">
               <td><strong>Mo 15.02.</strong></td>
-              <td>offen</td>
-              <td>Langstrecke SGN T2 → DE <em>(offen)</em></td>
+              <td>ca. <strong>16:15</strong></td>
+              <td>QR971 / QR79 · <strong>19:40 SGN T2</strong> → 06:50 BER (+1)</td>
               <td>Mutti &amp; Papa</td>
-              <td>Tết-Reiseverkehr: mind. 3 h vor Abflug am Terminal 2 sein</td>
+              <td>Check-out 12:00 (Koffer im Hotel lassen) · mind. 3 h Puffer (Tết)</td>
             </tr>
           </tbody>
         </table>
@@ -496,21 +497,21 @@
       <article class="card is-leg" data-who="eltern" data-is-leg="1">
         <div class="card-top">
           <div class="badges">
-            <span class="badge b-leg">✈️ Etappe 1 · Flug</span>
+            <span class="badge b-leg">✈️ Etappe 1 · Langstrecke</span>
             <span class="badge b-who">Mutti &amp; Papa</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
-          <span class="date-pill">So 17.01.2027</span>
+          <span class="date-pill">Sa 16.01. – So 17.01.2027</span>
         </div>
-        <div class="card-title">Langstrecke: Deutschland → Ho-Chi-Minh-Stadt (Saigon, SGN T2)</div>
+        <div class="card-title">Qatar Airways QR82 &amp; QR970: Berlin (BER T1) → Doha → Saigon (SGN T2)</div>
         <div class="grid-2">
-          <p class="kv"><strong>Flugdaten:</strong> noch offen (werden nach Buchung eingetragen)</p>
-          <p class="kv"><strong>Ankunftsterminal:</strong> SGN International Terminal 2</p>
-          <p class="kv"><strong>Einreise &amp; Gepäck:</strong> 1–2 Stunden nach Landung einplanen</p>
+          <p class="kv"><strong>Flug 1 (QR82):</strong> Sa 16.01. · 15:15 ab BER T1 → 22:55 an Doha (5h 40m)</p>
+          <p class="kv"><strong>Flug 2 (QR970):</strong> So 17.01. · 02:00 ab Doha → <strong>13:05 an SGN T2</strong> (7h 05m)</p>
+          <p class="kv"><strong>Einreise &amp; Gepäck:</strong> 1–1,5 Stunden einplanen (Ankunft Hotel passend zum Check-in ab 14:00)</p>
           <p class="kv"><strong>Transfer zum Hotel:</strong> ca. 5 Min. (kostenloser ibis-Flughafenshuttle oder Grab)</p>
         </div>
         <div class="note-line is-warn">
-          <strong>Wichtig vor der Buchung:</strong> Landung muss am <strong>So 17.01.</strong> erfolgen (sonst verschiebt sich die erste Nacht im ibis Saigon Airport).
+          <strong>Wichtige Merker:</strong> Bitte am Flughafen Berlin die Kreditkarte physisch mitnehmen, mit der die Qatar-Flüge bezahlt wurden. Qatar erlaubt 30 kg – bitte trotzdem <strong>max. 20 kg pro Koffer</strong> packen für die Flüge innerhalb Asiens!
         </div>
       </article>
 
@@ -520,7 +521,7 @@
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 1 · 1 Nacht</span>
             <span class="badge b-who">Mutti &amp; Papa</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-status">Eltern-Buchung</span>
           </div>
           <span class="date-pill">So 17.01. – Mo 18.01.2027</span>
         </div>
@@ -539,14 +540,14 @@
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 2 · Flug</span>
             <span class="badge b-who">Mutti &amp; Papa</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Mo 18.01.2027</span>
         </div>
         <div class="card-title">Vietnam Airlines VN122: Saigon (SGN T3) → Da Nang (DAD T1)</div>
         <div class="grid-2">
           <p class="kv"><strong>Flugzeiten:</strong> 10:10 ab SGN T3 → 11:30 an DAD T1 (1h 20m)</p>
-          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>07:30 Uhr</strong> (Inlandsterminal T3)</p>
+          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>07:30 Uhr</strong> (Inlandsterminal T3!)</p>
           <p class="kv"><strong>Gepäck inkl.:</strong> 1× 23 kg Aufgabe + 10 kg Handgepäck (Reise-Limit 20/7 kg)</p>
           <p class="kv"><strong>Transfer in Da Nang:</strong> Jurek holt Mutti &amp; Papa direkt am Flughafen (DAD T1) ab (ca. 15 Min. zum Four Points by Sheraton)</p>
         </div>
@@ -561,7 +562,7 @@
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 2 · 9 Nächte</span>
             <span class="badge b-who">Mutti &amp; Papa (Hotel) · Jurek (Wohnung nebenan)</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Mo 18.01. – Mi 27.01.2027</span>
         </div>
@@ -571,7 +572,10 @@
           <p class="kv"><strong>Check-in / Check-out:</strong> ab 15:00 Uhr / bis 12:00 Uhr</p>
           <p class="kv"><strong>Mutti &amp; Papa:</strong> Panoramic King, Ocean view, High floor, Balcony (35 m², garantierte hohe Etage, 5★-Frühstück inkl.)</p>
           <p class="kv"><strong>Jurek:</strong> wohnt in seiner Wohnung in Da Nang (~12 Min. zu Fuß entfernt)</p>
-          <p class="kv"><strong>Letzter sicherer Storno-Tag:</strong> <strong>14.01.2027</strong> (Frist vor 15.01.)</p>
+          <p class="kv"><strong>Letzter sicherer Storno-Tag:</strong> <strong>14.01.2027</strong> (Frist bis 14.01. 23:59 Ortszeit / 17:59 DE)</p>
+        </div>
+        <div class="note-line">
+          <strong>Check-in-Merker:</strong> Bitte direkt beim Check-in am 18.01. komplett in Landeswährung (VND) bezahlen (nie EUR-Umrechnung wählen).
         </div>
       </article>
 
@@ -581,7 +585,7 @@
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 3 · Flug</span>
             <span class="badge b-who">Alle 3</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Mi 27.01.2027</span>
         </div>
@@ -593,7 +597,7 @@
           <p class="kv"><strong>Transfer in Singapur:</strong> ca. 25 Min. Grab oder ~40 Min. MRT direkt bis Rochor Station</p>
         </div>
         <div class="note-line">
-          <strong>Vorab-Checks:</strong> Singapur-Einreisekarte (<strong>SGAC</strong>) ab 25.01. online ausfüllen · Ankunftsterminal (T3) beim Online-Check-in kurz gegenprüfen · Veganes Bordessen (VGML) nur für Jurek bestellen.
+          <strong>Vorab-Checks:</strong> Singapur-Einreisekarte (<strong>SGAC</strong>) ab 25.01. online ausfüllen · Veganes Bordessen (VGML) nur für Jurek bestellen.
         </div>
       </article>
 
@@ -603,7 +607,7 @@
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 3 · 5 Nächte</span>
             <span class="badge b-who">Alle 3</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Mi 27.01. – Mo 01.02.2027</span>
         </div>
@@ -623,19 +627,19 @@
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 4 · Flug</span>
             <span class="badge b-who">Alle 3</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Mo 01.02.2027</span>
         </div>
         <div class="card-title">AirAsia AK1722: Singapur (SIN T4) → Penang (PEN)</div>
         <div class="grid-2">
           <p class="kv"><strong>Flugzeiten:</strong> 13:50 ab SIN T4 → 15:10 an PEN (1h 20m · gleiche Zeitzone)</p>
-          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>10:45 Uhr</strong> direkt per Grab zum Terminal 4</p>
-          <p class="kv"><strong>Gepäck inkl.:</strong> 1 gemeinsame Buchung · <strong>3× 20 kg Aufgabe + 7 kg Handgepäck</strong></p>
+          <p class="kv"><strong>Hotel verlassen:</strong> spätestens <strong>10:45–11:00 Uhr</strong> direkt per Grab zum Terminal 4</p>
+          <p class="kv"><strong>Gepäck &amp; Sitze:</strong> <strong>3× 20 kg Aufgabe + 7 kg Handgepäck</strong> · Plätze zusammen: <strong>19D / 19E / 19F</strong></p>
           <p class="kv"><strong>Transfer in Penang:</strong> ca. 35–45 Min. per Grab zum G Hotel Kelawai</p>
         </div>
         <div class="note-line is-warn">
-          <strong>Wichtig:</strong> Changi <strong>Terminal 4 hat keine direkte MRT-Anbindung</strong> — direkt per Grab fahren! Malaysia-Einreisekarte (<strong>MDAC</strong>) ab 30.01. online ausfüllen.
+          <strong>Wichtig:</strong> Changi <strong>Terminal 4 hat keine direkte MRT-Anbindung</strong> — direkt per Grab fahren! Malaysia-Einreisekarte (<strong>MDAC</strong>) ab 30.01. online ausfüllen · Passnummern beim AirAsia-Online-Check-in eintragen.
         </div>
       </article>
 
@@ -645,7 +649,7 @@
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 4 · 5 Nächte</span>
             <span class="badge b-who">Alle 3</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Mo 01.02. – Sa 06.02.2027</span>
         </div>
@@ -665,15 +669,15 @@
           <div class="badges">
             <span class="badge b-leg">🚆 Etappe 5 · Schnellzug</span>
             <span class="badge b-who">Alle 3</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Sa 06.02.2027 (CNY Tag 1)</span>
         </div>
         <div class="card-title">KTMB ETS Platinum 9127: Butterworth (Penang) → KL Sentral</div>
         <div class="grid-2">
           <p class="kv"><strong>Zugzeiten:</strong> 13:00 ab Butterworth → 17:05 an KL Sentral (4h 05m)</p>
-          <p class="kv"><strong>Hotel verlassen:</strong> spätestens <strong>10:30 Uhr</strong> (90 Min. Feiertagspuffer)</p>
-          <p class="kv"><strong>Anfahrt Bahnhof:</strong> Grab am Vorabend reservieren (über Penang Bridge ca. 45–60 Min.)</p>
+          <p class="kv"><strong>Sitzplätze (vorwärts):</strong> <strong>Wagen E · Plätze 3D (Mutti), 3C (Papa), 3B (Jurek)</strong></p>
+          <p class="kv"><strong>Hotel verlassen:</strong> spätestens <strong>10:30 Uhr</strong> (Grab am Vorabend reservieren · ca. 45–60 Min.)</p>
           <p class="kv"><strong>Transfer in KL:</strong> ca. 15–20 Min. per Grab von KL Sentral zu Oasia Suites</p>
         </div>
         <div class="note-line is-warn">
@@ -687,7 +691,7 @@
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 5 · 7 Nächte</span>
             <span class="badge b-who">Alle 3</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Sa 06.02. – Sa 13.02.2027</span>
         </div>
@@ -710,19 +714,19 @@
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 6 · Flug</span>
             <span class="badge b-who">Mutti &amp; Papa</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Sa 13.02.2027</span>
         </div>
         <div class="card-title">VietJet VJ826: Kuala Lumpur (KUL T1) → Saigon (SGN T2)</div>
         <div class="grid-2">
           <p class="kv"><strong>Flugzeiten:</strong> 13:35 ab KUL T1 → 14:30 an SGN T2 (1h 55m · <strong>Uhr −1 h</strong>)</p>
-          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>10:30 Uhr</strong> gemeinsam mit Jurek (ca. 55–65 Min. Grab bis KLIA Terminal 1)</p>
+          <p class="kv"><strong>Hotel verlassen:</strong> spätestens <strong>09:45 Uhr</strong> gemeinsam mit Jurek (ca. 60 Min. Grab bis KLIA Terminal 1; Bag-Drop schließt 12:35!)</p>
           <p class="kv"><strong>Gepäck inkl.:</strong> <strong>2× 20 kg Aufgabe + 7 kg Handgepäck</strong></p>
           <p class="kv"><strong>Transfer in Saigon:</strong> ca. 5 Min. kostenloser ibis-Flughafenshuttle oder Grab</p>
         </div>
         <div class="note-line is-warn">
-          <strong>Wichtig in KL &amp; Saigon:</strong> VietJet fliegt ab <strong>KLIA Terminal 1</strong> (nicht Terminal 2 / klia2)! Jurek begleitet euch entspannt bis zum Terminal 1, bevor er zu Terminal 2 weiterfährt. In Saigon startet das vietnamesische Neujahr (Tết) — längere Wartezeiten bei der Einreise einplanen.
+          <strong>Wichtig in KL &amp; Saigon:</strong> VietJet fliegt ab <strong>KLIA Terminal 1</strong> (nicht Terminal 2 / klia2)! Jurek begleitet euch entspannt bis zum Check-in an Terminal 1. In Saigon herrscht Tết-Reiseverkehr — etwas mehr Zeit bei der Einreise einplanen.
         </div>
       </article>
 
@@ -732,15 +736,15 @@
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 7 · Direktflug</span>
             <span class="badge b-who">Jurek</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
           <span class="date-pill">Sa 13.02.2027</span>
         </div>
-        <div class="card-title">AirAsia Direktflug: Kuala Lumpur (KUL T2) → Da Nang (DAD T2)</div>
+        <div class="card-title">AirAsia AK644: Kuala Lumpur (KUL T2) → Da Nang (DAD T2)</div>
         <div class="grid-2">
           <p class="kv"><strong>Flugzeiten:</strong> 15:25 ab KUL T2 → 17:10 an DAD T2 (2h 45m · <strong>Uhr −1 h</strong>)</p>
-          <p class="kv"><strong>Ablauf am Flughafen KUL:</strong> Gemeinsam 10:30 ab Oasia nach KUL T1 → Verabschiedung der Eltern → 3 Min. mit dem Flughafen-Zug zu Terminal 2</p>
-          <p class="kv"><strong>Gepäck:</strong> 7 kg Handgepäck inbegriffen</p>
+          <p class="kv"><strong>Ablauf am Flughafen KUL:</strong> Gemeinsam 09:45 ab Oasia nach KUL T1 → Verabschiedung der Eltern → bis <strong>13:15</strong> rüber zu Terminal 2 (Bag-Drop schließt 14:25)</p>
+          <p class="kv"><strong>Gepäck &amp; Sitz:</strong> <strong>20 kg Aufgabe + 7 kg Handgepäck</strong> · Fensterplatz <strong>19F</strong></p>
           <p class="kv"><strong>Ankunft Da Nang:</strong> ca. 18:00 Uhr direkt daheim in der Wohnung</p>
         </div>
       </article>
@@ -751,14 +755,14 @@
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 6 · 2 Nächte Abschluss</span>
             <span class="badge b-who">Mutti &amp; Papa (1 Zimmer)</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-status">Eltern-Buchung</span>
           </div>
           <span class="date-pill">Sa 13.02. – Mo 15.02.2027</span>
         </div>
         <div class="card-title">ibis Saigon Airport (Ho-Chi-Minh-Stadt)</div>
         <div class="grid-2">
           <p class="kv"><strong>Adresse:</strong> 2 Hồng Hà, Ward 2, Tân Bình, Ho Chi Minh City, Vietnam</p>
-          <p class="kv"><strong>Check-in / Check-out:</strong> ab 14:00 Uhr / bis 12:00 Uhr</p>
+          <p class="kv"><strong>Check-in / Check-out:</strong> ab 14:00 Uhr / bis 12:00 Uhr (Koffer am 15.02. bis 16:15 im Hotel lagern)</p>
           <p class="kv"><strong>Zimmer:</strong> 1 Doppelzimmer (Mutti &amp; Papa)</p>
           <p class="kv"><strong>Letzter sicherer Storno-Tag:</strong> <strong>11.02.2027</strong> (Frist vor 12.02.)</p>
         </div>
@@ -770,16 +774,16 @@
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 8 · Rückflug</span>
             <span class="badge b-who">Mutti &amp; Papa</span>
-            <span class="badge b-status">geplant</span>
+            <span class="badge b-booked">gebucht ✅</span>
           </div>
-          <span class="date-pill">Mo 15.02.2027</span>
+          <span class="date-pill">Mo 15.02. – Di 16.02.2027</span>
         </div>
-        <div class="card-title">Langstrecke: Saigon (SGN T2) → Deutschland</div>
+        <div class="card-title">Qatar Airways QR971 &amp; QR79: Saigon (SGN T2) → Doha → Berlin (BER T1)</div>
         <div class="grid-2">
-          <p class="kv"><strong>Flugdaten:</strong> noch offen (werden nach Buchung eingetragen)</p>
-          <p class="kv"><strong>Abflugterminal:</strong> SGN International Terminal 2 (5 Min. vom Hotel)</p>
-          <p class="kv"><strong>Puffer am Tết-Wochenende:</strong> mind. 3 Stunden vor Abflug im Terminal sein</p>
-          <p class="kv"><strong>Wichtiger Nacht-Check:</strong> Falls Abflug kurz nach Mitternacht (00:05–02:00 am 15.02.), Check-out bereits am 14.02. abends prüfen</p>
+          <p class="kv"><strong>Flug 1 (QR971):</strong> Mo 15.02. · <strong>19:40 ab SGN T2</strong> → 23:40 an Doha (8h 00m)</p>
+          <p class="kv"><strong>Flug 2 (QR79):</strong> Di 16.02. · 02:35 ab Doha → <strong>06:50 an BER T1</strong> (6h 15m)</p>
+          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>16:15 Uhr</strong> (5 Min. Shuttle/Grab zum Terminal 2)</p>
+          <p class="kv"><strong>Puffer am Tết-Montag:</strong> mind. 3 Stunden vor Abflug im Terminal 2 sein</p>
         </div>
       </article>
 
@@ -793,13 +797,13 @@
         <li><strong>Singapur-Einreisekarte (SGAC):</strong> Ab <strong>25.01.2027</strong> (frühestens 3 Tage vor Einreise) online ausfüllen — <strong>kostenlos</strong>, ausschließlich über die offizielle Behördenseite (<code>eservices.ica.gov.sg/sgarrivalcard</code>).</li>
         <li><strong>Malaysia-Einreisekarte (MDAC):</strong> Ab <strong>30.01.2027</strong> (frühestens 3 Tage vor Einreise) online ausfüllen — <strong>kostenlos</strong>, ausschließlich über die offizielle Behördenseite (<code>imigresen-online.imi.gov.my/mdac</code>).</li>
         <li><strong>Steckdosen-Adapter:</strong> Für Singapur &amp; Malaysia wird ein <strong>Reiseadapter Typ G</strong> (britischer 3-Pol-Stecker) benötigt. In Vietnam passen deutsche Eurostecker (Typ C) direkt.</li>
-        <li><strong>Auslandskrankenversicherung:</strong> Für alle 3 Länder (Vietnam, Singapur, Malaysia) vor Abreise gültigen Schutz bestätigen und Policen-Nummer offline griffbereit halten.</li>
+        <li><strong>Auslandskrankenversicherung (Altersgrenzen prüfen!):</strong> Für alle 3 Länder (Vietnam, Singapur, Malaysia) vor Abreise gültigen Schutz für beide Eltern bestätigen (Altersgrenzen 65/67 Jahre beachten!) und Policen-Nummer offline griffbereit halten.</li>
         <li><strong>Letzte sichere Storno-Tage (jeweils 1 Tag vor Fristende):</strong> ibis Start <strong>15.01.</strong> · Four Points Da Nang <strong>14.01.</strong> · Citadines SG <strong>25.01.</strong> · G Hotel Kelawai <strong>28.01.</strong> · Oasia KL <strong>29.01.</strong> · ibis Ende <strong>11.02.</strong></li>
       </ul>
     </section>
 
     <p class="footer-note">
-      Organisatorischer Reise-Ablaufplan · Stand 25.12.2026 · Alle Angaben „geplant“ bis zur Buchungsbestätigung · Über „Drucken / PDF“ offline speicherbar.
+      Organisatorischer Reise-Ablaufplan · Stand 25.12.2026 · Alle 8 Etappen &amp; 4 Haupt-Hotels gebucht ✅ · Über „Drucken / PDF“ offline speicherbar.
     </p>
   </main>
 
@@ -824,7 +828,7 @@
           }
         });
         if (bookedEl) {
-          bookedEl.textContent = '0 von ' + visibleLegs + ' Etappen gebucht';
+          bookedEl.textContent = visibleLegs + ' von ' + visibleLegs + ' Etappen gebucht ✅';
         }
         try {
           if (history.replaceState) {
