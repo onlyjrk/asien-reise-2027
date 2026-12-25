@@ -408,18 +408,18 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/my/capri-by-fraser-bukit-bintang.de.html'
   },
 
-  // 6. Saigon Abschluss (2N: 13.–15.02. · ✅ EINGELOGGT · live Checkout geprüft 25.12.)
+  // 6. Saigon Abschluss (2N: 13.–15.02. · ✅ EINGELOGGT · nur 1 Eltern-Zimmer, da Jurek am 13.02. direkt KUL→DAD fliegt!)
   ibis_saigon_end: {
     id: 'ibis_saigon_end',
     name: 'ibis Saigon Airport',
     stars: '4★',
     tag: '💚 Entspannter Abschluss · Rooftop-Pool · 5 Min. T2',
-    roomNote: '2 getrennte Zimmer · entspannter 2-Nächte-Abschluss vor dem Heimflug (inkl. gratis Shuttle)',
+    roomNote: '1 Eltern-Zimmer · entspannter 2-Nächte-Abschluss vor dem Heimflug (Jurek fliegt am 13.02. direkt ab KL nach Da Nang!)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Gratis-Storno bis 11.02.2027 INKLUSIVE! (158 €/Zi. inkl. Steuern · keine Vorauszahlung · Festpreis wäre 135 €)',
+    stornoNote: '🛡️ Gratis-Storno bis 11.02.2027 INKLUSIVE! (158 € inkl. Steuern · 0 € heute · entfällt komplett bei Gabelflug direkt ab KL!)',
     verifiedNights: 2,
     parentsEur: 158,
-    jurekEur: 158,
+    jurekEur: 0,
     photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/ibis_saigon/12.webp", "cap": "📸 Echtes Gästefoto", "w": 820, "h": 461}],
     address: '5 Min. vom Flughafen Saigon (kurzer Weg am Abflugmorgen!)',
     highlight: 'Sauber, modern, Dachpool, gratis Shuttle und null Stress vor dem Heimflug am 15. Februar',
@@ -470,7 +470,7 @@ const FAM_MODES = {
     desc: 'Alle 6 Wunsch-Hotels stehen fest – inkl. aller Steuern & kostenloser Stornierung!',
     ramadanNote: '✅ <strong>Alle 6 Wunsch-Hotels stehen fest (1+9+5+5+7+2 = 29 Nächte):</strong> 9 Nächte bei Jurek in Da Nang (5★ Four Points by Sheraton High Floor), 5 Nächte Singapur (Citadines inkl. Frühstück), 5 Nächte 5★ Penang (G Hotel Kelawai), 7 Nächte Kuala Lumpur (78-m²-Suite) &amp; entspannte ibis-Puffer in Saigon. Von Penang nach KL fahren wir gemütlich im klimatisierten <strong>ETS-Schnellzug (~4 Std.)</strong>!',
     transportParents: 857,  // Live Checkout 25.12.: SGN-DAD 134 (VN122 23kg) + DAD-SIN 172 (VN691 23kg) + SIN-PEN 270 (AK1722 20kg) + ETS-Zug 53 + KUL-SGN 228 (VJ826 20kg)
-    transportJurek: 387     // Live Checkout 25.12. (1 gemeinsame PNR mit 3x 20 kg = +30 EUR): DAD-SIN 85 + SIN-PEN 134 (AK 20kg) + ETS-Zug 27 + KUL-SGN 114 (VJ 20kg) + SGN-DAD 27
+    transportJurek: 332     // Live Checkout 25.12.: DAD-SIN 86 + SIN-PEN 134 (AK 20kg) + ETS-Zug 27 + KUL-DAD Nonstop 85 (AirAsia 13.02. direkt heim!)
   }
 };
 
@@ -667,8 +667,8 @@ function getStops(mode) {
       badge: '🌴 2N sicherer Puffer',
       hotelKey: 'sgn_end',
       ideas: [
-        'Kein Flug-Stress vor dem Heimflug – den ganzen Sonntag entspannt am Pool & im Café',
-        'Schönes Familien-Abschiedsessen & Montagmorgen in 5 Min. am Flughafen'
+        'Kein Flug-Stress vor dem Heimflug – den ganzen Sonntag entspannt am Pool & im Café (Jurek fliegt am 13.02. ab KL direkt nach Da Nang)',
+        'Montagmorgen in 5 Min. per kostenlosem Shuttle am Flughafen'
       ]
     }
   ];

@@ -409,7 +409,7 @@
       <span class="filter-label">Anzeigen für:</span>
       <button type="button" class="filter-btn is-active" data-filter="alle">Alle (8 Etappen)</button>
       <button type="button" class="filter-btn" data-filter="eltern">Mutti &amp; Papa (7 Etappen)</button>
-      <button type="button" class="filter-btn" data-filter="jurek">Jurek (5 Etappen)</button>
+      <button type="button" class="filter-btn" data-filter="jurek">Jurek (4 Etappen)</button>
     </div>
 
     <!-- Kompakte Reisetage-Tabelle -->
@@ -462,12 +462,19 @@
               <td>Alle 3</td>
               <td><strong>Neujahr (CNY Tag 1):</strong> Grab am Vorabend bestellen · Plan B: Fähre</td>
             </tr>
-            <tr data-who="alle" data-is-leg="1">
+            <tr data-who="eltern" data-is-leg="1">
               <td><strong>Sa 13.02.</strong></td>
-              <td>ca. 09:45</td>
+              <td>ca. 10:30</td>
               <td>VJ826 · 13:35 KUL T1 → 14:30 SGN T2</td>
-              <td>Alle 3</td>
-              <td><strong>KLIA Terminal 1</strong> (nicht T2/klia2!) · Uhr <strong>−1 h</strong> · Tết-Welle</td>
+              <td>Mutti &amp; Papa</td>
+              <td><strong>KLIA Terminal 1</strong> (nicht T2!) · gemeinsame Fahrt mit Jurek · Uhr <strong>−1 h</strong></td>
+            </tr>
+            <tr data-who="jurek" data-is-leg="1">
+              <td><strong>Sa 13.02.</strong></td>
+              <td>ca. 10:30</td>
+              <td>AirAsia · 15:25 KUL T2 → 17:10 DAD T2</td>
+              <td>Jurek</td>
+              <td>Abschied an KUL T1, dann 3 Min. Zug zu T2 · Direktflug heim nach Da Nang (Uhr <strong>−1 h</strong>)</td>
             </tr>
             <tr data-who="eltern" data-is-leg="1">
               <td><strong>Mo 15.02.</strong></td>
@@ -475,13 +482,6 @@
               <td>Langstrecke SGN T2 → DE <em>(offen)</em></td>
               <td>Mutti &amp; Papa</td>
               <td>Tết-Reiseverkehr: mind. 3 h vor Abflug am Terminal 2 sein</td>
-            </tr>
-            <tr data-who="jurek" data-is-leg="1">
-              <td><strong>Mo 15.02.</strong></td>
-              <td>offen</td>
-              <td>Inlandsflug SGN T3 → DAD <em>(Flug noch offen)</em></td>
-              <td>Jurek</td>
-              <td>Nachmittags/abends nach Verabschiedung · Tết-Puffer einplanen</td>
             </tr>
           </tbody>
         </table>
@@ -705,11 +705,11 @@
       </article>
 
       <!-- ETAPPE 6 -->
-      <article class="card is-leg" data-who="alle" data-is-leg="1">
+      <article class="card is-leg" data-who="eltern" data-is-leg="1">
         <div class="card-top">
           <div class="badges">
             <span class="badge b-leg">✈️ Etappe 6 · Flug</span>
-            <span class="badge b-who">Alle 3</span>
+            <span class="badge b-who">Mutti &amp; Papa</span>
             <span class="badge b-status">geplant</span>
           </div>
           <span class="date-pill">Sa 13.02.2027</span>
@@ -717,21 +717,40 @@
         <div class="card-title">VietJet VJ826: Kuala Lumpur (KUL T1) → Saigon (SGN T2)</div>
         <div class="grid-2">
           <p class="kv"><strong>Flugzeiten:</strong> 13:35 ab KUL T1 → 14:30 an SGN T2 (1h 55m · <strong>Uhr −1 h</strong>)</p>
-          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>09:45 Uhr</strong> (ca. 55–65 Min. Grab bis KLIA Terminal 1)</p>
-          <p class="kv"><strong>Gepäck inkl.:</strong> 1 gemeinsame Buchung · <strong>3× 20 kg Aufgabe + 7 kg Handgepäck</strong></p>
+          <p class="kv"><strong>Hotel verlassen:</strong> ca. <strong>10:30 Uhr</strong> gemeinsam mit Jurek (ca. 55–65 Min. Grab bis KLIA Terminal 1)</p>
+          <p class="kv"><strong>Gepäck inkl.:</strong> <strong>2× 20 kg Aufgabe + 7 kg Handgepäck</strong></p>
           <p class="kv"><strong>Transfer in Saigon:</strong> ca. 5 Min. kostenloser ibis-Flughafenshuttle oder Grab</p>
         </div>
         <div class="note-line is-warn">
-          <strong>Wichtig in KL &amp; Saigon:</strong> VietJet fliegt ab <strong>KLIA Terminal 1</strong> (nicht Terminal 2 / klia2)! In Saigon startet das vietnamesische Neujahr (Tết) — längere Wartezeiten bei der Einreise einplanen.
+          <strong>Wichtig in KL &amp; Saigon:</strong> VietJet fliegt ab <strong>KLIA Terminal 1</strong> (nicht Terminal 2 / klia2)! Jurek begleitet euch entspannt bis zum Terminal 1, bevor er zu Terminal 2 weiterfährt. In Saigon startet das vietnamesische Neujahr (Tết) — längere Wartezeiten bei der Einreise einplanen.
+        </div>
+      </article>
+
+      <!-- ETAPPE 7 (JUREK DIREKT HEIM) -->
+      <article class="card is-leg" data-who="jurek" data-is-leg="1">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge b-leg">✈️ Etappe 7 · Direktflug</span>
+            <span class="badge b-who">Jurek</span>
+            <span class="badge b-status">geplant</span>
+          </div>
+          <span class="date-pill">Sa 13.02.2027</span>
+        </div>
+        <div class="card-title">AirAsia Direktflug: Kuala Lumpur (KUL T2) → Da Nang (DAD T2)</div>
+        <div class="grid-2">
+          <p class="kv"><strong>Flugzeiten:</strong> 15:25 ab KUL T2 → 17:10 an DAD T2 (2h 45m · <strong>Uhr −1 h</strong>)</p>
+          <p class="kv"><strong>Ablauf am Flughafen KUL:</strong> Gemeinsam 10:30 ab Oasia nach KUL T1 → Verabschiedung der Eltern → 3 Min. mit dem Flughafen-Zug zu Terminal 2</p>
+          <p class="kv"><strong>Gepäck:</strong> 7 kg Handgepäck inbegriffen</p>
+          <p class="kv"><strong>Ankunft Da Nang:</strong> ca. 18:00 Uhr direkt daheim in der Wohnung</p>
         </div>
       </article>
 
       <!-- HOTEL 6 -->
-      <article class="card is-stay" data-who="alle">
+      <article class="card is-stay" data-who="eltern">
         <div class="card-top">
           <div class="badges">
             <span class="badge b-stay">🏨 Aufenthalt 6 · 2 Nächte Abschluss</span>
-            <span class="badge b-who">Alle 3 (2 getrennte Zimmer)</span>
+            <span class="badge b-who">Mutti &amp; Papa (1 Zimmer)</span>
             <span class="badge b-status">geplant</span>
           </div>
           <span class="date-pill">Sa 13.02. – Mo 15.02.2027</span>
@@ -740,16 +759,16 @@
         <div class="grid-2">
           <p class="kv"><strong>Adresse:</strong> 2 Hồng Hà, Ward 2, Tân Bình, Ho Chi Minh City, Vietnam</p>
           <p class="kv"><strong>Check-in / Check-out:</strong> ab 14:00 Uhr / bis 12:00 Uhr</p>
-          <p class="kv"><strong>Zimmer:</strong> 2 getrennte Zimmer (1× Mutti &amp; Papa · 1× Jurek)</p>
+          <p class="kv"><strong>Zimmer:</strong> 1 Doppelzimmer (Mutti &amp; Papa)</p>
           <p class="kv"><strong>Letzter sicherer Storno-Tag:</strong> <strong>11.02.2027</strong> (Frist vor 12.02.)</p>
         </div>
       </article>
 
-      <!-- ETAPPE 7 -->
+      <!-- ETAPPE 8 -->
       <article class="card is-leg" data-who="eltern" data-is-leg="1">
         <div class="card-top">
           <div class="badges">
-            <span class="badge b-leg">✈️ Etappe 7 · Rückflug</span>
+            <span class="badge b-leg">✈️ Etappe 8 · Rückflug</span>
             <span class="badge b-who">Mutti &amp; Papa</span>
             <span class="badge b-status">geplant</span>
           </div>
@@ -761,25 +780,6 @@
           <p class="kv"><strong>Abflugterminal:</strong> SGN International Terminal 2 (5 Min. vom Hotel)</p>
           <p class="kv"><strong>Puffer am Tết-Wochenende:</strong> mind. 3 Stunden vor Abflug im Terminal sein</p>
           <p class="kv"><strong>Wichtiger Nacht-Check:</strong> Falls Abflug kurz nach Mitternacht (00:05–02:00 am 15.02.), Check-out bereits am 14.02. abends prüfen</p>
-        </div>
-      </article>
-
-      <!-- ETAPPE 8 -->
-      <article class="card is-leg" data-who="jurek" data-is-leg="1">
-        <div class="card-top">
-          <div class="badges">
-            <span class="badge b-leg">✈️ Etappe 8 · Inlandsflug</span>
-            <span class="badge b-who">Jurek</span>
-            <span class="badge b-status">Flug noch offen</span>
-          </div>
-          <span class="date-pill">Mo 15.02.2027</span>
-        </div>
-        <div class="card-title">Inlandsflug: Saigon (SGN T3) → Da Nang (DAD T1)</div>
-        <div class="grid-2">
-          <p class="kv"><strong>Flugdaten:</strong> Flug noch offen (nachmittags/abends nach Verabschiedung)</p>
-          <p class="kv"><strong>Flugdauer:</strong> ca. 1h 20m Direktflug</p>
-          <p class="kv"><strong>Transfer zum Terminal:</strong> ca. 10 Min. per Grab ab ibis zum Inlands-Terminal 3</p>
-          <p class="kv"><strong>Puffer:</strong> Wegen Tết-Reiseverkehr mind. 2 h vor Abflug am Terminal sein</p>
         </div>
       </article>
 
