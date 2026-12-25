@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Buchungs-Cockpit · Asien 2027 (Jurek Privat)</title>
+  <title>Buchungs-Cockpit v3 · Asien 2027 (Jurek Privat)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -70,18 +70,8 @@
       padding: 18px 0 20px;
       border-bottom: 1px solid rgba(255,255,255,0.14);
     }
-    .head-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.3rem, 4vw, 1.8rem);
-      margin: 0;
-    }
+    .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.3rem, 4vw, 1.8rem); margin: 0; }
     .sub { margin: 4px 0 0; font-size: 0.88rem; color: rgba(255,255,255,0.88); }
     .btn-ghost {
       background: rgba(255,255,255,0.14);
@@ -108,38 +98,12 @@
     h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.22rem; margin: 0 0 10px; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
     .muted { color: var(--muted); font-size: 0.88rem; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; }
     .kpi.hi { border-color: var(--teal); background: var(--teal-bg); }
     .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .kpi-val { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 700; margin-top: 2px; }
     .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-
-    .toggle-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .toggle-row { grid-template-columns: 1fr 1fr; } }
-    .opt-btn {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .opt-btn.active { border-color: var(--teal); background: var(--teal-bg); }
-    .opt-btn strong { display: block; font-size: 0.95rem; margin-bottom: 3px; }
-    .opt-btn span { font-size: 0.82rem; color: var(--muted); display: block; }
 
     .check-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
     .check-item {
@@ -153,9 +117,7 @@
       font-size: 0.89rem;
       cursor: pointer;
     }
-    .check-item input[type="checkbox"] {
-      width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green);
-    }
+    .check-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green); }
     .check-item.done { opacity: 0.62; text-decoration: line-through; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -170,14 +132,7 @@
       transition: border-color 0.15s ease, opacity 0.15s ease;
     }
     .step-card.is-done { border-color: var(--green); opacity: 0.72; }
-    .step-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .step-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .step-title-wrap { display: flex; align-items: center; gap: 10px; }
     .step-num {
       width: 30px; height: 30px;
@@ -332,8 +287,8 @@
   <header>
     <div class="wrap head-row">
       <div>
-        <h1>🚀 Buchungs-Cockpit · Asien 2027</h1>
-        <p class="sub">Privat für Jurek · Eltern buchen Nur-Eltern-Start · Rest komplett über deine Sparkassen-Karte (Booking.com + Trip.com + KTMB)</p>
+        <h1>🚀 Buchungs-Cockpit v3 · Asien 2027 (6/6 Eingeloggt)</h1>
+        <p class="sub">1+9+5+5+7+2 = 29N · 100 % Live-Checkout-Preise inkl. Steuern (25.12.) · Booking.com + Trip.com + KTMB</p>
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" id="theme-btn" class="btn-ghost">☀️ Hell</button>
@@ -347,47 +302,48 @@
     <div class="kpi-grid">
       <div class="kpi hi">
         <div class="kpi-label">Heute auf deiner Sparkasse</div>
-        <div class="kpi-val" id="kpi-today">~1.485 €</div>
-        <div class="kpi-sub" id="kpi-today-sub">Alle gem. Flüge + Zug + Cititel</div>
+        <div class="kpi-val" id="kpi-today">~1.080 €</div>
+        <div class="kpi-sub">Nur gem. Flüge + ETS-Zug (alle Hotels 0 €!)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Später (ab 25.01.) auf Sparkasse/DKB</div>
-        <div class="kpi-val" id="kpi-later">2.656 €</div>
-        <div class="kpi-sub" id="kpi-later-sub">Flex-Hotels (heute 0 € belastet!)</div>
+        <div class="kpi-label">Abbuchung 25.–30.01. (Flex-Hotels)</div>
+        <div class="kpi-val" id="kpi-later">3.854 €</div>
+        <div class="kpi-sub">Citadines + Kelawai + Oasia + ibis (alle inkl. Steuer)</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Mutti &amp; Papi selbst (Nur-Eltern)</div>
-        <div class="kpi-val" id="kpi-parents">~543 €</div>
-        <div class="kpi-sub">ibis SGN 1N + SGN→DAD + Diamond Sea</div>
+        <div class="kpi-val" id="kpi-parents">~761 €</div>
+        <div class="kpi-sub">ibis 1N (88 €) + VN122 (134 €) + Diamond Sea (539 €)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Buchungs-Fortschritt</div>
+        <div class="kpi-label">Gesamt alle 3 · Fortschritt</div>
         <div class="kpi-val" id="kpi-done">0 / 12</div>
-        <div class="kpi-sub">Haken &amp; PNRs bleiben lokal gespeichert</div>
+        <div class="kpi-sub" id="kpi-total-sub">All-in ~5.695 € (Eltern 3.558 € · Jurek 2.137 €)</div>
       </div>
     </div>
 
     <!-- STOP GATE -->
     <section class="sec">
       <div class="card card-danger">
-        <h2>🛑 STOP-GATE: Diese 5 Fragen ZUERST am Telefon klären (nichts Festes vorher zahlen!)</h2>
+        <h2>🛑 STOP-GATE: Diese 5 Dinge ZUERST am Telefon klären (nichts Festes vorher zahlen!)</h2>
         <div class="check-list" id="stop-gate-list"></div>
       </div>
     </section>
 
-    <!-- Singapur Modus Switch -->
+    <!-- KARTEN-WELLEN & KV-ALARM -->
     <section class="sec">
-      <div class="card">
-        <h2>⚖️ Singapur-Wahl (beeinflusst Heute-Belastung auf deiner Sparkasse)</h2>
-        <div class="toggle-row">
-          <button type="button" class="opt-btn active" data-sg-mode="flex">
-            <strong>🛡️ Empfehlung: Citadines Rochor (2× Twin, Flex + Frühstück)</strong>
-            <span>1.398 € gesamt (heute 0 € belastet!) · deine Sparkasse heute nur ~1.485 € · Storno bis 23.01.</span>
-          </button>
-          <button type="button" class="opt-btn" data-sg-mode="spar">
-            <strong>💚 Spar-Variante: V Hotel Bencoolen (Eltern) + Aqueen (Jurek)</strong>
-            <span>1.091 € gesamt (−307 € billiger, ohne Fr./Storno) · deine Sparkasse heute ~2.576 €!</span>
-          </button>
+      <div class="grid-2">
+        <div class="card card-amber">
+          <h3>🚨 Karten-Welle 25.–30.01. (~3.538 € in 5 Tagen!)</h3>
+          <p style="margin:0; font-size:0.86rem;">
+            Heute laufen nur <strong>~1.080 €</strong> über deine Sparkasse (super entspannt!). <strong>ABER:</strong> Zwischen dem <strong>25.01. und 30.01.</strong> werden <strong>Citadines SG (1.397 €)</strong> + <strong>G Hotel Kelawai (1.340 €, Abbuchung 27.01.)</strong> + <strong>Oasia KL (800 €, Abbuchung ~28.01.)</strong> fast gleichzeitig fällig! Lösung: Kartenlimit rechtzeitig prüfen ODER beim Check-in in Singapur (Citadines) kurz die <strong>Eltern-DKB</strong> dranhalten (spart zudem ~25 € Auslandsgebühr!).
+          </p>
+        </div>
+        <div class="card card-danger">
+          <h3>🏥 Singapur-Lücke in deiner Krankenversicherung!</h3>
+          <p style="margin:0; font-size:0.86rem;">
+            Deine aktive <strong>Pacific Cross CC3</strong> (bis 28.07.2027) gilt für <strong>Südostasien OHNE Singapur</strong>! Schließ für die <strong>5 Tage Singapur (27.01.–01.02.)</strong> noch eine günstige Kurzzeit-Reise-KV (~15–25 €) ab — und Mutti &amp; Papi natürlich ihre normale Auslands-KV für alle 29 Tage!
+          </p>
         </div>
       </div>
     </section>
@@ -396,19 +352,19 @@
     <section class="sec">
       <div class="grid-2">
         <div class="card">
-          <h3>🧰 Jurek — VOR 14:00 Da Nang (08:00 DE)</h3>
+          <h3>🧰 Jurek — VOR dem Anruf</h3>
           <div class="check-list" id="prep-jurek-list"></div>
           <div class="mrz-box">
-            <strong>MRZ-Regel für ALLE Flugtickets (unten im Reisepass!):</strong><br />
-            Ä → <strong>AE</strong> · Ö → <strong>OE</strong> · Ü → <strong>UE</strong> · ß → <strong>SS</strong><br />
-            Keine Bindestriche/Sonderzeichen — exakt wie in den 2 Zeilen ganz unten auf der Pass-Fotoseite!
+            <strong>Pass &amp; MRZ-Regel für alle Flugtickets:</strong><br />
+            Dein Pass ✅ gültig bis 25.08.2035 (keine Umlaute!).<br />
+            Bei Mutti &amp; Papi: Ä → <strong>AE</strong> · Ö → <strong>OE</strong> · Ü → <strong>UE</strong> · ß → <strong>SS</strong> (exakt wie in den 2 Zeilen ganz unten im Pass!).
           </div>
         </div>
         <div class="card">
           <h3>👨‍👩‍👦 Mutti &amp; Papi — bereitlegen fürs Telefonat</h3>
           <div class="check-list" id="prep-parents-list"></div>
-          <div class="card-amber" style="margin-top:10px; padding:10px 12px; border-radius:10px; font-size:0.83rem;">
-            💡 <strong>Null Fremdwährungs-Trick vor Ort:</strong> Du hinterlegst heute überall entspannt <strong>deine Sparkasse</strong> (heute 0 € bei Flex-Hotels!). Beim Check-in in Singapur &amp; Saigon könnt ihr dann kurz die <strong>Eltern-DKB</strong> dranhalten → spart ~35–45 € Sparkassen-Auslandsgebühr!
+          <div class="card-teal" style="margin-top:10px; padding:10px 12px; border-radius:10px; font-size:0.83rem;">
+            💡 <strong>Booking.com Handy-App + Genius-Trick:</strong> Bei <strong>Citadines Rochor</strong> spart der kostenlose Genius-Login direkt <strong>136 €</strong>! Kurz vor dem Klicken denselben Link in der <strong>Booking.com-Handy-App</strong> öffnen — falls ein „Preis nur für Mobilgeräte“ (−10 %) auftaucht, direkt am Handy klicken!
           </div>
         </div>
       </div>
@@ -416,26 +372,26 @@
 
     <!-- 12-Step Booking Runway -->
     <section class="sec">
-      <h2>🎯 Exakte Buchungs-Reihenfolge (Schritt 1 → 12)</h2>
+      <h2>🎯 Exakte 12-Schritte-Buchungsstraße (100 % Live-Checkout geprüft)</h2>
       <p class="muted" style="margin-top:-4px;">
-        <strong>2-App-Strategie:</strong> Alle Hotels in der <strong>Booking.com App</strong> (spart ~440–500 € vs. Trip.com) · Alle Asien-Flüge in der <strong>Trip.com App</strong> (1× Passdaten, 20 kg direkt mitbuchen, kein Gotogate-Chaos!) · Zug direkt bei <strong>KTMB</strong>.
+        <strong>2-App-Split + KTMB:</strong> Alle 6 Hotels auf <strong>Booking.com</strong> (mit Genius-Login!) · Alle 5 Flüge auf <strong>Trip.com</strong> (nur <strong>2× 20 kg für Eltern, 0 kg für Jurek!</strong>) · Zug auf <strong>KTMB</strong>.
       </p>
 
       <div class="phase-banner phase-p">
-        <span>👨‍👩‍👦 BLOCK 1 — Nur-Eltern-Start (buchen Mutti &amp; Papi selbst auf ihren Namen &amp; DKB!)</span>
-        <span>Null Check-in-/Fremdkarten-Stress!</span>
+        <span>👨‍👩‍👦 BLOCK 1 — Nur-Eltern-Start (buchen Mutti &amp; Papi selbst auf ihren Namen &amp; Karte · ~761 €)</span>
+        <span>⚠️ Diamond Sea: nur noch 1 Doppelzimmer!</span>
       </div>
       <div id="steps-phase-p"></div>
 
       <div class="phase-banner phase-a">
-        <span>🛡️ BLOCK 2 — Jurek: Gemeinsame Flex-Hotels · Booking.com · DEINE Sparkasse · HEUTE 0 €!</span>
-        <span>Sofort risikofrei sichern</span>
+        <span>🛡️ BLOCK 2 — Jurek: Alle 4 gemeinsamen Flex-Hotels · Booking.com · DEINE Sparkasse · HEUTE 0 €!</span>
+        <span>Sofort risikofrei sichern (alle inkl. Gratis-Storno!)</span>
       </div>
       <div id="steps-phase-a"></div>
 
       <div class="phase-banner phase-b">
-        <span>⚡ BLOCK 3 — Jurek: Gemeinsame Flüge, Zug &amp; feste Hotels · DEINE Sparkasse · heute ca. <span id="phase-b-sum">1.485 €</span></span>
-        <span>Vorher Mini-Testzahlung auf Trip.com!</span>
+        <span>⚡ BLOCK 3 — Jurek: Gemeinsame Flüge &amp; ETS-Zug · DEINE Sparkasse HEUTE nur ca. <span id="phase-b-sum">1.080 €</span></span>
+        <span>2× 20 kg nur für Eltern · 0 kg für dich!</span>
       </div>
       <div id="steps-phase-b"></div>
     </section>
@@ -444,21 +400,22 @@
     <section class="sec">
       <div class="grid-2">
         <div class="card card-teal">
-          <h3>💳 Karten- &amp; Zahlungsregeln</h3>
+          <h3>💳 Karten-, Gepäck- &amp; Vegan-Regeln</h3>
           <ul style="margin:6px 0 0; padding-left:18px; font-size:0.87rem;">
-            <li><strong>Deine Sparkasse:</strong> Braucht Visa- oder Mastercard-Logo + 3-stellige Prüfziffer (CVC). Online immer in <strong>EUR</strong> zahlen! Limit prüfen: heute ca. <strong>1.500 €</strong> (Flex) bzw. <strong>2.600 €</strong> (Spar), und am <strong>25.–26.01.</strong> nochmal ~2.340 € (Citadines + Oasia).</li>
-            <li><strong>Bei Ablehnung:</strong> Erst in „Meine Buchungen“ prüfen (keine Doppelbuchung!), max. 1× neu versuchen, sonst notfalls Eltern-DKB nutzen.</li>
-            <li><strong>Vor Ort (Singapur, Malaysia, Vietnam):</strong> Am Kartenterminal <strong>immer in Landeswährung</strong> (SGD/MYR/VND) zahlen — mit Eltern-DKB spart ihr 1,5–2 % Sparkassen-Auslandsgebühr.</li>
+            <li><strong>Gepäck-Sparregel:</strong> Bei AirAsia (`AK1722`) &amp; VietJet (`VJ826`, `VJ630`) <strong>20 kg NUR für Mutti &amp; Papi</strong> zubuchen, <strong>0 kg für Jurek</strong> (≤ 7 kg Rucksack + Flüssigkeiten &gt;100 ml in Eltern-Koffer → spart ~50 €!).</li>
+            <li><strong>🌱 Special Meal (nur Jurek):</strong> Nach dem Buchen von <strong>Vietnam Airlines (`VN691`)</strong> kurz kostenlos <strong>VGML (Vegan)</strong> für dich eintragen (Eltern normal!).</li>
+            <li><strong>🚨 2-Erwachsene-Pflicht bei G Hotel Kelawai:</strong> Dein Solo-Zimmer bei G Hotel Kelawai UNBEDINGT als <strong>2 Erwachsene</strong> suchen/buchen — `1 Erwachsener` kostet dort im Flex-Tarif <strong>+59 € MEHR</strong> (651 € statt 592 € Basis)!</li>
+            <li><strong>Bei Ablehnung:</strong> Erst in „Meine Buchungen“ schauen (keine Doppelbuchung!), max. 1× neu versuchen, sonst Eltern-DKB nutzen.</li>
           </ul>
         </div>
         <div class="card">
           <h3>📅 Wichtige Termine nach der Buchung</h3>
           <ul style="margin:6px 0 0; padding-left:18px; font-size:0.87rem;">
-            <li><strong>Bis 28.12.:</strong> Auslandskrankenversicherung abschließen (Pflicht!) + ggf. Reiserücktritt (oft max. 3–14 Tage nach Buchung!) + 2× UK-Adapter (Typ G) bestellen.</li>
-            <li><strong>Storno-Fristen im Kalender:</strong> <strong>15.01.</strong> (ibis SGN Start) · <strong>23.01.</strong> (Citadines SG) · <strong>27.01.</strong> (Oasia KL) · <strong>11.02.</strong> (ibis SGN Ende — ggf. gegen Distrikt 1 tauschen!).</li>
-            <li><strong>Vor dem 22.01.:</strong> Kartenlimit &amp; Kontostand für ~2.340 € Abbuchung am 25.–26.01. (Citadines SG + Oasia KL) sicherstellen!</li>
-            <li><strong>22.–24.01. (3 Tage vor SG):</strong> <strong>SG Arrival Card (SGAC)</strong> kostenlos online ausfüllen (alle 3).</li>
-            <li><strong>27.–29.01. (3 Tage vor MY):</strong> <strong>MDAC (Malaysia Digital Arrival Card)</strong> kostenlos online ausfüllen (alle 3).</li>
+            <li><strong>Bis 28.12.:</strong> Singapur-Kurzzeit-KV (für dich, 27.01.–01.02.) + Auslands-KV (Eltern) + ggf. Reiserücktritt + <strong>2× UK-Adapter (Typ G)</strong> bestellen!</li>
+            <li><strong>Storno-Fristen im Kalender:</strong> <strong>11.01.</strong> (Diamond Sea) · <strong>15.01.</strong> (ibis SGN Start) · <strong>26.01.</strong> (Citadines SG) · <strong>28.01.</strong> (G Hotel Kelawai) · <strong>30.01.</strong> (Oasia KL) · <strong>11.02.</strong> (ibis SGN Ende).</li>
+            <li><strong>Vor dem 24.01.:</strong> Kartenlimit &amp; Kontostand für die <strong>3.538-€-Welle (25.–30.01.)</strong> sicherstellen (oder Citadines vor Ort mit Eltern-DKB zahlen)!</li>
+            <li><strong>24.–26.01. (3 Tage vor SG):</strong> <strong>SG Arrival Card (SGAC)</strong> kostenlos online für alle 3.</li>
+            <li><strong>29.–31.01. (3 Tage vor MY):</strong> <strong>MDAC (Malaysia)</strong> kostenlos online für alle 3.</li>
           </ul>
         </div>
       </div>
@@ -467,206 +424,182 @@
 
   <div class="sticky">
     <div class="sticky-inner">
-      <span id="sticky-today">Heute Sparkasse: ~1.485 €</span>
-      <span id="sticky-later">Später (25.01.+): 2.656 €</span>
+      <span id="sticky-today">Heute Sparkasse: ~1.080 €</span>
+      <span id="sticky-later">Später (25.–30.01.): 3.854 €</span>
       <span class="pill-prog" id="sticky-prog">0 / 12 gebucht</span>
     </div>
   </div>
 
   <script>
-    const STORE_KEY = 'asien_2027_buchen_cockpit_v2';
+    const STORE_KEY = 'asien_2027_buchen_cockpit_v3';
     const THEME_KEY = 'asien_2027_buchen_theme';
 
     const STOP_GATE_ITEMS = [
-      { id: 'sg_1', text: '<strong>Langstrecke DE ↔ SGN wörtlich vom Ticket ablesen:</strong> LANDEN Mutti & Papi am So 17.01. (oder fliegen sie am 17.01. erst ab → Landung 18.01.)? Falls noch NICHT gebucht: heute NUR Singapur & KL kostenlos parken und Gabelflug (hin Da Nang, zurück ab KL) prüfen — spart ~520–590 €!' },
-      { id: 'sg_2', text: '<strong>Reisepässe aller 3 gültig bis mind. 16.08.2027?</strong> (6-Monats-Regel für Vietnam/SG/Malaysia!)' },
-      { id: 'sg_3', text: '<strong>Auslandskranken- & Reiserücktrittsversicherung geklärt?</strong> (Auslandskranken ist Pflicht; Reiserücktritt geht kurz vor Abreise oft nur wenige Tage nach Buchung!)' },
-      { id: 'sg_4', text: '<strong>Diamond Sea (Da Nang) ohne Balkon okay?</strong> Meerblick-Balkon ist 18.–25.01. ausverkauft — nur noch Superior High Floor mit Fenster (360 € inkl. Frühstück, noch 2 Doppelzimmer!).' },
-      { id: 'sg_5', text: '<strong>Kofferzahl & max. 20 kg pro Koffer vereinbart?</strong> (Auch wenn Langstrecke 23–30 kg erlaubt — Asien-Flüge haben 20 kg Limit! Außerdem: Kommen Eltern 1N allein nach Saigon oder holst du sie ab?)' }
+      { id: 'sg_1', text: '<strong>Langstrecke DE ↔ SGN wörtlich vom Ticket ablesen:</strong> LANDEN Mutti & Papi am So 17.01. (oder fliegen sie am 17.01. erst ab → Landung 18.01.)? Falls noch NICHT gebucht: heute NUR Block 2 (Flex-Hotels, 0 €!) parken und Gabelflug (hin Da Nang, zurück ab KL) prüfen — spart ~520–590 €!' },
+      { id: 'sg_2', text: '<strong>Reisepässe Mutti & Papi gültig bis mind. 16.08.2027?</strong> (Dein Pass ist bis 25.08.2035 schon verifiziert ✅!)' },
+      { id: 'sg_3', text: '<strong>Diamond Sea (Da Nang, 9N 18.–27.01.) sofort checken:</strong> Nur noch <strong>1 Doppelzimmer</strong> frei (539 € Flex inkl. Frühstück; Twin noch 6 frei, ohne Balkon — okay für Eltern?)!' },
+      { id: 'sg_4', text: '<strong>Kofferzahl & max. 20 kg pro Koffer vereinbart?</strong> (Auch wenn Langstrecke 23–30 kg erlaubt — AirAsia/VietJet haben 20 kg Limit! Du fliegst mit 0 kg Handgepäck ≤ 7 kg.)' },
+      { id: 'sg_5', text: '<strong>Auslandskranken- & Reiserücktrittsversicherung geklärt?</strong> (Eltern komplett + du für 5 Tage Singapur wegen Pacific Cross Ausschluss!)' }
     ];
 
     const PREP_JUREK = [
-      { id: 'pj_1', text: 'Sparkassen-Karte prüfen: Hat sie <strong>Visa/Mastercard-Logo + 3-stellige Prüfziffer</strong> (reine Girocard reicht nicht!) & sind <strong>~1.600–2.600 € Limit</strong> frei? (Berater erst wieder Mo 28.12.!)' },
-      { id: 'pj_2', text: '<strong>Mini-Testzahlung auf Trip.com</strong> (z. B. 2–5 € eSIM): testet sofort Sparkasse + S-pushTAN + Vietnam-IP vor den großen Buchungen!' },
-      { id: 'pj_3', text: 'In der Trip.com-App einloggen, Benachrichtigungen AN schalten & alle 3 Passdaten (MRZ-Schreibweise!) vorab als Reisende speichern.' },
-      { id: 'pj_4', text: 'In Booking.com „Meine Buchungen“ checken, ob Diamond Sea schon gebucht oder nur angeschaut wurde.' },
-      { id: 'pj_5', text: 'Eigenen <strong>Vietnam-Einreisestempel</strong> prüfen: gültig bis mindestens <strong>25.01.2027</strong>!' }
+      { id: 'pj_1', text: 'Sparkassen-Karte prüfen: <strong>Visa/Mastercard-Logo + 3-stellige Prüfziffer</strong> (reine Girocard reicht nicht!) & <strong>~1.200 € Limit</strong> frei (Berater erst wieder Mo 28.12.!).' },
+      { id: 'pj_2', text: '<strong>Mini-Testzahlung auf Trip.com</strong> (z. B. 2–5 € eSIM): testet sofort Sparkasse + S-pushTAN + Vietnam-IP.' },
+      { id: 'pj_3', text: 'Bei <strong>Booking.com einloggen</strong> (Genius-Account mit höchstem Level!) — spart bei Citadines sofort 136 €! Und kurz in der Handy-App auf Mobile-Only-Rate checken.' },
+      { id: 'pj_4', text: 'In der <strong>Trip.com-App</strong> einloggen, Push-Benachrichtigungen AN schalten, Willkommens-Gutscheine klicken & alle 3 Passdaten (MRZ!) als Reisende speichern.' },
+      { id: 'pj_5', text: 'Eigenen <strong>Vietnam-Einreisestempel</strong> prüfen: gültig bis mindestens <strong>27.01.2027</strong>!' }
     ];
 
     const PREP_PARENTS = [
       { id: 'pp_1', text: 'Foto der Pass-Datenseiten (mit den 2 MRZ-Zeilen ganz unten!) vorab per WhatsApp an Jurek.' },
-      { id: 'pp_2', text: 'Screenshot vom Langstreckenticket (Ankunftsdatum, Uhrzeit Saigon, Abflugzeit 15.02., Freigepäck).' },
-      { id: 'pp_3', text: 'DKB-Karte + DKB-App griffbereit für ihre eigenen Nur-Eltern-Buchungen (Block 1: ibis Saigon 1N, Flug SGN→DAD, Diamond Sea).' },
-      { id: 'pp_4', text: 'Unterlagen zu vorhandener Auslandskranken- / Kreditkarten-Reiserücktrittsversicherung griffbereit.' },
-      { id: 'pp_5', text: 'Koffer-Entscheidung (wie viele Aufgabe-Koffer für beide? Max. 20 kg pro Koffer!).' }
+      { id: 'pp_2', text: 'Screenshot vom Langstreckenticket (genaue Landezeit 17.01., Abflugzeit 15.02., Freigepäck).' },
+      { id: 'pp_3', text: 'DKB-Karte + App griffbereit für ihre 3 Nur-Eltern-Buchungen (Block 1: ibis Saigon 1N, Flug VN122, Diamond Sea 9N).' },
+      { id: 'pp_4', text: 'Koffer-Anzahl für beide (1 oder 2 Aufgabe-Koffer à max. 20 kg) & Versicherungsunterlagen prüfen.' }
     ];
 
-    function getSteps(sgMode) {
-      const isFlex = sgMode === 'flex';
-      const sgFlexStep = {
-        id: 's4', phase: 'a',
-        title: 'Singapur: Citadines Rochor (5N · 25.–30.01., 2× Twin)',
+    const STEPS = [
+      // BLOCK 1: NUR-ELTERN-START
+      {
+        id: 'p1', num: 1, phase: 'p',
+        title: 'Eltern-Hotel: ibis Saigon Airport (1N · So 17.01.–Mo 18.01.)',
         app: 'Booking.com', appClass: 'b-booking',
-        card: 'Deine Sparkasse · 0 € heute', cardClass: 'b-spk-zero',
-        todayEur: 0, laterEur: 1398, parentsEur: 0,
-        desc: '<strong>2× Studio (699 €/Zi. = 1.398 €) · Tarif „Flexibel + Frühstück“ (Gratis-Storno bis 23.01., 0 € heute!).</strong> Tipp: Dein eigenes Zimmer testweise mit <code>1 Erwachsener</code> prüfen, evtl. günstiger! Beim Check-in vor Ort könnt ihr auch die Eltern-DKB nutzen (spart ~25 € Auslandsgebühr).',
-        warn: 'Queen-Bett für Eltern kostet 737 € (+38 €). Ab 25.01. Limit im Blick behalten!',
-        links: [
-          { label: 'Eltern-Zimmer (2 Erw.) ↗', url: 'https://www.booking.com/hotel/sg/citadines-rochor.de.html?checkin=2027-01-25&checkout=2027-01-30&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' },
-          { label: 'Jurek Solo (1 Erw.) ↗', url: 'https://www.booking.com/hotel/sg/citadines-rochor.de.html?checkin=2027-01-25&checkout=2027-01-30&group_adults=1&no_rooms=1&group_children=0&selected_currency=EUR', sec: true }
-        ]
-      };
-      const sgSparStep = {
-        id: 's4', phase: 'b',
-        title: 'Singapur (Spar): V Hotel Bencoolen + Aqueen Lavender (5N · 25.–30.01.)',
+        card: 'Mutti & Papi · 88 € Flex (0 € heute)', cardClass: 'b-parents',
+        todayEur: 0, laterEur: 0, parentsEur: 88,
+        desc: '<strong>1 Eltern-Zimmer · Tarif „Flexibel“ (88 € inkl. Steuern, Gratis-Storno bis 15.01., 0 € heute · Festpreis 74 €).</strong> Direkt auf Namen & Karte der Eltern → 0 Check-in-Probleme! Inkl. gratis Flughafen-Shuttle.',
+        warn: 'Erst buchen, wenn Landung am So 17.01. wörtlich vom Langstreckenticket bestätigt ist!',
+        links: [{ label: 'Booking.com Link (17.–18.01.) ↗', url: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html?checkin=2027-01-17&checkout=2027-01-18&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' }]
+      },
+      {
+        id: 'p2', num: 2, phase: 'p',
+        title: 'Eltern-Flug: SGN → DAD (Mo 18.01. · VN122 · 10:10–11:30 · 23 kg inkl.!)',
+        app: 'Trip.com', appClass: 'b-trip',
+        card: 'Mutti & Papi · 134,36 €', cardClass: 'b-parents',
+        todayEur: 0, laterEur: 0, parentsEur: 134,
+        desc: '<strong>🏆 Live-Checkout geprüft: Vietnam Airlines VN122 (10:10 SGN T3 → 11:30 DAD T1, 1h20m, Nonstop, 1× 23 kg Koffer inkl.) = 134,36 € für beide!</strong> Entspannt ausschlafen statt 06:55 VietJet.',
+        warn: 'Achte auf Terminal 3 in Saigon (T3 = neues Inlands-Terminal für VNA). Alle Zusatzpakete abwählen!',
+        links: [{ label: 'Trip.com SGN→DAD (18.01., 2 Erw.) ↗', url: 'https://de.trip.com/flights/sgn-to-dad/tickets-sgn-dad?dcity=sgn&acity=dad&ddate=2027-01-18&rdate=&flighttype=ow&class=y&quantity=2&adult=2&locale=de-DE&curr=EUR' }]
+      },
+      {
+        id: 'p3', num: 3, phase: 'p',
+        title: '✅ Eltern-Hotel Da Nang: Diamond Sea Hotel (9N · Mo 18.01.–Mi 27.01.)',
         app: 'Booking.com', appClass: 'b-booking',
-        card: 'Deine Sparkasse · ~1.091 € heute', cardClass: 'b-spk',
-        todayEur: 1091, laterEur: 0, parentsEur: 0,
-        desc: '<strong>Eltern im V Hotel Bencoolen (574 € Partner) + Jurek Solo im Aqueen Prestige Lavender (517 € Partner, oder beide im V Hotel = 1.148 €).</strong> Ohne Frühstück & nicht kostenlos stornierbar — jetzt buchen, nachdem alle Flüge stehen!',
-        warn: '⚠️ Sparkassen-Limit (~2.576 € heute!) vorher prüfen — falls es eng wird, 1 Zimmer auf DKB der Eltern!',
+        card: 'Mutti & Papi · 539,16 € Flex', cardClass: 'b-parents',
+        todayEur: 0, laterEur: 0, parentsEur: 539,
+        desc: '<strong>Superior Double High Floor (28 m²) inkl. Frühstück & Gratis-Storno bis 11.01.2027 = 539,16 € inkl. aller Steuern!</strong> (528 € nur bis 28.12. stornierbar → Finger weg, lieber 539 € bis 11.01. nehmen!)',
+        warn: '⚠️ EILIG: Nur noch 1 Doppelzimmer frei (Twin noch 6 frei)! Am besten direkt am Telefon als Erstes wegklicken!',
+        links: [{ label: 'Diamond Sea (18.–27.01., 2 Erw.) ↗', url: 'https://www.booking.com/hotel/vn/diamond-sea.de.html?checkin=2027-01-18&checkout=2027-01-27&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' }]
+      },
+
+      // BLOCK 2: JUREK FLEX-HOTELS (ALLE 0 € HEUTE!)
+      {
+        id: 's4', num: 4, phase: 'a',
+        title: '✅ Singapur: Citadines Rochor (5N · Mi 27.01.–Mo 01.02. · 2× Twin Flex+Fr.)',
+        app: 'Booking.com', appClass: 'b-booking',
+        card: 'Deine Sparkasse · 0 € heute (1.397 € vor Ort)', cardClass: 'b-spk-zero',
+        todayEur: 0, laterEur: 1397, parentsEur: 0,
+        desc: '<strong>2× Studio Twin („1 Einzelbett“ = 2 Betten, 20 m²) · Flexibel + Frühstück = 698,67 €/Zi. (1.397,34 € inkl. aller SG-Steuern)!</strong> Gratis-Storno bis 26.01., 0 € Vorauszahlung! (Executive Queen kostet 737 €/Zi.)',
+        warn: '🔑 UNBEDINGT bei Booking.com (Genius) eingeloggt sein — ausgeloggt kostet es 136 € MEHR! Vor Ort gern mit Eltern-DKB zahlen (spart ~25 € Gebühr).',
         links: [
-          { label: 'V Hotel Bencoolen (Eltern) ↗', url: 'https://www.booking.com/hotel/sg/v-bencoolen.de.html?checkin=2027-01-25&checkout=2027-01-30&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' },
-          { label: 'Aqueen Lavender (Jurek 1 Erw.) ↗', url: 'https://www.booking.com/hotel/sg/aqueen-prestige-lavender.de.html?checkin=2027-01-25&checkout=2027-01-30&group_adults=1&no_rooms=1&group_children=0&selected_currency=EUR', sec: true }
+          { label: 'Citadines Rochor (2 Zimmer, 27.01.–01.02.) ↗', url: 'https://www.booking.com/hotel/sg/citadines-rochor.de.html?checkin=2027-01-27&checkout=2027-02-01&group_adults=3&no_rooms=2&group_children=0&selected_currency=EUR' },
+          { label: 'Einzel-Link (2 Erw., 1 Zi.) ↗', url: 'https://www.booking.com/hotel/sg/citadines-rochor.de.html?checkin=2027-01-27&checkout=2027-02-01&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR', sec: true }
         ]
-      };
+      },
+      {
+        id: 's5', num: 5, phase: 'a',
+        title: '✅ Penang: G Hotel Kelawai 5★ (5N · Mo 01.02.–Sa 06.02. · 2× Deluxe Flex)',
+        app: 'Booking.com', appClass: 'b-booking',
+        card: 'Deine Sparkasse · 0 € heute (1.340 € am 27.01.)', cardClass: 'b-spk-zero',
+        todayEur: 0, laterEur: 1340, parentsEur: 0,
+        desc: '<strong>Eltern: Deluxe Flex + 5★-Frühstück (~684 € inkl. MY-Steuern — nur +26 € für 5 Tage 5★-Buffet!). Jurek: Deluxe Flex ohne Frühstück (655,82 € inkl. MY-Steuern).</strong> Gratis-Storno bis <strong>28.01.</strong>, Abbuchung erst am <strong>27.01.</strong>! (+ ~3,40 € Heritage Fee vor Ort.)',
+        warn: '🚨 RIESEN-FALLE: Auch DEIN eigenes Zimmer UNBEDINGT mit „2 Erwachsene“ buchen — „1 Erwachsener“ kostet im Flex-Tarif +59 € MEHR (651 € statt 592 € Basis)! (Auf Trip.com ca. 17 €/Zi. günstiger: 639 €/666 €.)',
+        links: [
+          { label: 'G Hotel Kelawai (Booking, 2 Erw.!) ↗', url: 'https://www.booking.com/hotel/my/g-kelawai.de.html?checkin=2027-02-01&checkout=2027-02-06&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' },
+          { label: 'Gegen-Check Trip.com (639/666 €) ↗', url: 'https://de.trip.com/hotels/list?city=35926&cityName=George%20Town&checkIn=2027-02-01&checkOut=2027-02-06&adult=2&children=0&crn=1&barCurr=EUR&searchWord=G%20Hotel%20Kelawai', sec: true }
+        ]
+      },
+      {
+        id: 's6', num: 6, phase: 'a',
+        title: '✅ Kuala Lumpur: Oasia Suites KLCC (7N · Sa 06.02.–Sa 13.02. · 78 m² 2-SZ-Suite)',
+        app: 'Booking.com', appClass: 'b-booking',
+        card: 'Deine Sparkasse · 0 € heute (~800 € ab 28.01.)', cardClass: 'b-spk-zero',
+        todayEur: 0, laterEur: 800, parentsEur: 0,
+        desc: '<strong>1× Junior Suite mit 2 Schlafzimmern (78 m², 3 Erw., 2 Bäder, Waschmaschine) · Tarif „Flexibel“ = 726 € Basis + 74 € MY-Steuern = ~800 € ALL-IN!</strong> Gratis-Storno bis <strong>30.01.2027</strong> (244 € günstiger als 9N!).',
+        warn: 'Nicht das kleine 46-m²-Studio (672 €) anklicken — bewusst die „Junior Suite mit 2 Schlafzimmern“ (78 m²) wählen!',
+        links: [{ label: 'Oasia Suites KLCC (06.–13.02., 3 Erw.) ↗', url: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html?checkin=2027-02-06&checkout=2027-02-13&group_adults=3&no_rooms=1&group_children=0&selected_currency=EUR' }]
+      },
+      {
+        id: 's7', num: 7, phase: 'a',
+        title: '✅ Saigon Abschluss: ibis Saigon Airport (2N · Sa 13.02.–Mo 15.02. · 2 Zi.)',
+        app: 'Booking.com', appClass: 'b-booking',
+        card: 'Deine Sparkasse · 0 € heute (317 € vor Ort)', cardClass: 'b-spk-zero',
+        todayEur: 0, laterEur: 317, parentsEur: 0,
+        desc: '<strong>2 Zimmer · Tarif „Flexibel“ (158 €/Zi. = 317 € inkl. Steuern, Gratis-Storno bis 11.02., 0 € heute!).</strong> Inkl. gratis Flughafen-Shuttle — und bis 11.02. noch tauschbar, falls ihr lieber in Distrikt 1 wollt.',
+        warn: 'Ohne Frühstück ist 1 Erw. = 2 Erw. (158 €); falls mit Frühstück gewünscht, spart 1 Erw. für dich 22 €.',
+        links: [{ label: 'ibis Saigon (13.–15.02., 2 Zimmer) ↗', url: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html?checkin=2027-02-13&checkout=2027-02-15&group_adults=3&no_rooms=2&group_children=0&selected_currency=EUR' }]
+      },
 
-      const list = [
-        // BLOCK 1: NUR-ELTERN (buchen Mutti & Papi selbst!)
-        {
-          id: 'p1', phase: 'p',
-          title: 'Eltern-Hotel: ibis Saigon Airport (1N · 17.–18.01.)',
-          app: 'Booking.com', appClass: 'b-booking',
-          card: 'Mutti & Papi (DKB · 88 € Flex)', cardClass: 'b-parents',
-          todayEur: 0, laterEur: 0, parentsEur: 88,
-          desc: '<strong>1 Eltern-Zimmer · Tarif „Flexibel“ (88 €, Gratis-Storno bis 15.01., 0 € heute · oder 74 € fest sobald Flug steht).</strong> Direkt auf Namen & Karte der Eltern → 0 Check-in-Probleme bei Ankunft allein! Inkl. gratis Flughafen-Shuttle.',
-          warn: 'Erst buchen, wenn Landung am So 17.01. wörtlich vom Langstreckenticket bestätigt ist!',
-          links: [{ label: 'Booking.com Link für Eltern ↗', url: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html?checkin=2027-01-17&checkout=2027-01-18&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' }]
-        },
-        {
-          id: 'p2', phase: 'p',
-          title: 'Eltern-Flug: SGN → DAD (Mo 18.01. · 2 Eltern · inkl. 20 kg)',
-          app: 'Trip.com / VNA', appClass: 'b-trip',
-          card: 'Mutti & Papi (~95 €)', cardClass: 'b-parents',
-          todayEur: 0, laterEur: 0, parentsEur: 95,
-          desc: '<strong>Vietnam Airlines bevorzugt</strong> (pünktlicher & oft 23 kg inkl., Nonstop, entspannte Abflugzeit gegen 11:00–14:00 nach dem Ausschlafen!). Namen exakt wie MRZ, Zusatzpakete abwählen.',
-          warn: 'Flug gilt nur für Mutti & Papi (außer du fliegst ihnen nach Saigon entgegen!).',
-          links: [{ label: 'Trip.com SGN→DAD (2 Erw.) ↗', url: 'https://de.trip.com/flights/sgn-to-dad/tickets-sgn-dad?dcity=sgn&acity=dad&ddate=2027-01-18&rdate=&flighttype=ow&class=y&quantity=2&adult=2&locale=de-DE&curr=EUR' }]
-        },
-        {
-          id: 'p3', phase: 'p',
-          title: '✅ Eltern-Hotel Da Nang: Diamond Sea Hotel (7N · 18.–25.01., 360 €)',
-          app: 'Booking.com', appClass: 'b-booking',
-          card: 'Mutti & Papi (oder du · 360 €)', cardClass: 'b-parents',
-          todayEur: 0, laterEur: 0, parentsEur: 360,
-          desc: '<strong>1 Eltern-Zimmer (Superior High Floor, 28 m², inkl. Frühstück) · Partnerangebot 360 € (spart 59 €!).</strong> Am saubersten direkt auf Eltern-Account/DKB — alternativ kannst du es auf ihren Namen mitbuchen, weil du in Da Nang beim Check-in dabei bist (spart dann aber dein Sparkassen-Limit, wenn Eltern es selbst klicken!).',
-          warn: 'Erst zahlen, nachdem der Flug SGN→DAD steht & Balkon-Verzicht okay ist! Danach kurz an der Rezeption in Da Nang bestätigen lassen.',
-          links: [{ label: 'Diamond Sea auf Booking.com ↗', url: 'https://www.booking.com/hotel/vn/diamond-sea.de.html?checkin=2027-01-18&checkout=2027-01-25&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' }]
-        },
-
-        // BLOCK 2: JUREK FLEX-HOTELS (0 € heute!)
-        ...(isFlex ? [sgFlexStep] : []),
-        {
-          id: 's5', phase: 'a',
-          title: 'Kuala Lumpur: Oasia Suites KLCC (9N · 04.–13.02., 78 m² 2-SZ-Suite)',
-          app: 'Booking.com', appClass: 'b-booking',
-          card: 'Deine Sparkasse · 0 € heute', cardClass: 'b-spk-zero',
-          todayEur: 0, laterEur: 942, parentsEur: 0,
-          desc: '<strong>1× Junior Suite mit 2 Schlafzimmern für 3 Erwachsene (1 King + 1 Single, 2 Bäder, Waschmaschine) · Tarif „Flexibel“ (942 € = 35 € GÜNSTIGER als fest!).</strong> Gratis-Storno bis 27.01., Abbuchung erst ab 26.01.!',
-          warn: 'AC Marriott NICHT zusätzlich parken — Oasia reicht. Ab 26.01. Deckung auf Sparkasse prüfen (+ MYR 10/N Tourism Tax vor Ort).',
-          links: [{ label: 'Oasia Suites (3 Erw., 1 Suite) ↗', url: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html?checkin=2027-02-04&checkout=2027-02-13&group_adults=3&no_rooms=1&group_children=0&selected_currency=EUR' }]
-        },
-        {
-          id: 's6', phase: 'a',
-          title: 'Saigon Abschluss: ibis Saigon Airport (2N · 13.–15.02., 2 Zimmer)',
-          app: 'Booking.com', appClass: 'b-booking',
-          card: 'Deine Sparkasse · 0 € heute', cardClass: 'b-spk-zero',
-          todayEur: 0, laterEur: 316, parentsEur: 0,
-          desc: '<strong>2 Zimmer · Tarif „Flexibel“ (158 €/Zi. = 316 €, Gratis-Storno bis 11.02., 0 € heute).</strong> Erstmal als sicheren Puffer parken — bis 11.02. könnt ihr noch prüfen, ob ihr stattdessen lieber in Distrikt 1 (Zentrum) übernachtet.',
-          warn: 'Dein Zimmer testweise separat mit 1 Erwachsenem prüfen!',
-          links: [
-            { label: 'ibis Saigon (2 Zimmer) ↗', url: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html?checkin=2027-02-13&checkout=2027-02-15&group_adults=3&no_rooms=2&group_children=0&selected_currency=EUR' },
-            { label: 'ibis Saigon (1 Erw. Check) ↗', url: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html?checkin=2027-02-13&checkout=2027-02-15&group_adults=1&no_rooms=1&group_children=0&selected_currency=EUR', sec: true }
-          ]
-        },
-
-        // BLOCK 3: JUREK FLÜGE, ZUG & FESTE HOTELS (Sparkasse heute in EUR!)
-        {
-          id: 's7', phase: 'b',
-          title: 'Flug KUL → SGN (Sa 13.02. · alle 3 · inkl. 20 kg)',
-          app: 'Trip.com', appClass: 'b-trip',
-          card: 'Deine Sparkasse · ~370 €', cardClass: 'b-spk',
-          todayEur: 370, laterEur: 0, parentsEur: 0,
-          desc: '<strong>Malaysia Airlines</strong> nehmen, wenn Endpreis inkl. mind. 20 kg Gepäck ≤ 390 € für alle 3 ist! Sonst <strong>VietJet inkl. 20 kg</strong> (~363–387 €, 11:30–12:25). Nonstop prüfen, Zusatzpakete abwählen.',
-          warn: 'Bewusst als ERSTEN Flug buchen — der Rückflug nach Tết ist am kritischsten!',
-          links: [{ label: 'Trip.com KUL→SGN (3 Erw.) ↗', url: 'https://de.trip.com/flights/kul-to-sgn/tickets-kul-sgn?dcity=kul&acity=sgn&ddate=2027-02-13&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR' }]
-        },
-        {
-          id: 's8', phase: 'b',
-          title: 'Flug SIN → PEN (Sa 30.01. · alle 3 · Singapore Airlines!)',
-          app: 'Trip.com', appClass: 'b-trip',
-          card: 'Deine Sparkasse · ~330 €', cardClass: 'b-spk',
-          todayEur: 330, laterEur: 0, parentsEur: 0,
-          desc: '<strong>🏆 Singapore Airlines (~330 € gesamt inkl. 25 kg Gepäck + Essen!)</strong> schlägt AirAsia mit 20 kg (336 €)! Unbedingt im Flugdetail prüfen: <strong>„betrieben von Singapore Airlines“</strong> (NICHT Scoot!).',
-          warn: 'Achte auf „Operated by“ — manche SQ-Flugnummern sind Scoot ohne Gepäck!',
-          links: [{ label: 'Trip.com SIN→PEN (3 Erw.) ↗', url: 'https://de.trip.com/flights/sin-to-pen/tickets-sin-pen?dcity=sin&acity=pen&ddate=2027-01-30&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR' }]
-        },
-        {
-          id: 's9', phase: 'b',
-          title: 'Flug DAD → SIN (Mo 25.01. · alle 3 · inkl. 20 kg)',
-          app: 'Trip.com', appClass: 'b-trip',
-          card: 'Deine Sparkasse · ~245 €', cardClass: 'b-spk',
-          todayEur: 245, laterEur: 0, parentsEur: 0,
-          desc: '<strong>Vietnam Airlines</strong> nehmen, wenn Nonstop + mind. 20 kg für ~261 € gesamt verfügbar. Sonst <strong>VietJet Economy Deluxe (~222 € inkl. 20 kg, 12:05–16:00)</strong> — an diesem Tag hängt kein knapper Anschluss!',
-          warn: 'Alle 3 Passdaten aus den gespeicherten Trip.com-Reisenden übernehmen, Zusatzpakete abwählen.',
-          links: [{ label: 'Trip.com DAD→SIN (3 Erw.) ↗', url: 'https://de.trip.com/flights/dad-to-sin/tickets-dad-sin?dcity=dad&acity=sin&ddate=2027-01-25&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR' }]
-        },
-        {
-          id: 's10', phase: 'b',
-          title: 'ETS-Schnellzug Butterworth → KL Sentral (Do 04.02. · 3 Plätze)',
-          app: 'KTMB direkt', appClass: 'b-ktmb',
-          card: 'Deine Sparkasse · ~55 €', cardClass: 'b-spk',
-          todayEur: 55, laterEur: 0, parentsEur: 0,
-          desc: '<strong>Einzige Ausnahme außerhalb der 2 Apps — spart ~100 € & Flughafen-Stress!</strong> ~4 Std. klimatisiert direkt nach KL Sentral (~55 € inkl. Koffer). Tipp: Von George Town mit Koffern per <strong>Grab-Wagen über die Brücke</strong> nach Butterworth (entspannter als Fähre!).',
-          warn: 'Falls 04.02. bei KTMB noch nicht freigeschaltet oder ausgebucht ist → als Backup AirAsia-Flug PEN→KUL (tagsüber, NICHT 22:35 Subang!) auf Trip.com.',
-          links: [
-            { label: 'KTMB Zug buchen ↗', url: 'https://online.ktmb.com.my/' },
-            { label: 'Backup: Trip.com Flug PEN→KUL ↗', url: 'https://de.trip.com/flights/pen-to-kul/tickets-pen-kul?dcity=pen&acity=kul&ddate=2027-02-04&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR', sec: true }
-          ]
-        },
-        ...(!isFlex ? [sgSparStep] : []),
-        {
-          id: 's11', phase: 'b',
-          title: 'Penang: Cititel Penang (5N · 30.01.–04.02., 2 Zimmer · 450 €)',
-          app: 'Booking.com', appClass: 'b-booking',
-          card: 'Deine Sparkasse · 450 €', cardClass: 'b-spk',
-          todayEur: 450, laterEur: 0, parentsEur: 0,
-          desc: '<strong>2 Zimmer · Tarif „Semi-flexibel“ (225 €/Zi. = 450 €, umbuchbar!).</strong> Tipp: Dein Zimmer kurz mit <code>1 Erwachsener</code> testen. (+ ca. 13 MYR/N lokale Kurtaxe vor Ort.)',
-          warn: 'Erst buchen, nachdem die Flüge SIN→PEN & Zug/Flug nach KL stehen!',
-          links: [
-            { label: 'Cititel Penang (Eltern 2 Erw.) ↗', url: 'https://www.booking.com/hotel/my/cititel-penang.de.html?checkin=2027-01-30&checkout=2027-02-04&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR' },
-            { label: 'Cititel Penang (Jurek 1 Erw.) ↗', url: 'https://www.booking.com/hotel/my/cititel-penang.de.html?checkin=2027-01-30&checkout=2027-02-04&group_adults=1&no_rooms=1&group_children=0&selected_currency=EUR', sec: true }
-          ]
-        },
-        {
-          id: 's12', phase: 'b',
-          title: 'Flug SGN → DAD (Mo 15.02. · nur Jurek nach Hause)',
-          app: 'Trip.com', appClass: 'b-trip',
-          card: 'Deine Sparkasse · ~35 €', cardClass: 'b-spk',
-          todayEur: 35, laterEur: 0, parentsEur: 0,
-          desc: '<strong>1 Erwachsener (Jurek) · Abflugzeit NACH dem Heimflug der Eltern wählen</strong>, damit du sie entspannt am Terminal 2 verabschieden kannst!',
-          warn: 'Prüf kurz die Abflugzeit der Eltern vom Langstreckenticket.',
-          links: [{ label: 'Trip.com SGN→DAD (1 Erw.) ↗', url: 'https://de.trip.com/flights/sgn-to-dad/tickets-sgn-dad?dcity=sgn&acity=dad&ddate=2027-02-15&rdate=&flighttype=ow&class=y&quantity=1&adult=1&locale=de-DE&curr=EUR' }]
-        }
-      ];
-      return list.map((st, idx) => ({ ...st, num: idx + 1 }));
-    }
+      // BLOCK 3: JUREK FLÜGE & ETS-ZUG (HEUTE AUF SPARKASSE IN EUR: ~1.080 €!)
+      {
+        id: 's8', num: 8, phase: 'b',
+        title: 'Flug KUL → SGN (Sa 13.02. · VJ826 · 13:35–14:30 · 2× 20 kg + 0 kg)',
+        app: 'Trip.com', appClass: 'b-trip',
+        card: 'Deine Sparkasse · ~334 € heute', cardClass: 'b-spk',
+        todayEur: 334, laterEur: 0, parentsEur: 0,
+        desc: '<strong>🏆 Live-Checkout geprüft: VietJet Air VJ826 (13:35 KUL → 14:30 SGN, 1h55m, Nonstop)!</strong> Basis 3× 106 € (318 €) + <strong>20 kg NUR für Mutti &amp; Papi</strong> (~+16 €) = <strong>~334 €</strong> (3× 20 kg = 342 €; Malaysia Airlines war 444 €).',
+        warn: 'Bewusst als ERSTEN Flug buchen (Tết-Woche)! Alle Trip.com-Zusatzversicherungen abwählen.',
+        links: [{ label: 'Trip.com KUL→SGN (13.02., 3 Erw.) ↗', url: 'https://de.trip.com/flights/kul-to-sgn/tickets-kul-sgn?dcity=kul&acity=sgn&ddate=2027-02-13&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR' }]
+      },
+      {
+        id: 's9', num: 9, phase: 'b',
+        title: 'Flug SIN → PEN (Mo 01.02. · AK1722 · 13:50–15:10 · 2× 20 kg + 0 kg)',
+        app: 'Trip.com', appClass: 'b-trip',
+        card: 'Deine Sparkasse · ~382 € heute', cardClass: 'b-spk',
+        todayEur: 382, laterEur: 0, parentsEur: 0,
+        desc: '<strong>AirAsia AK1722 (13:50 SIN T4 → 15:10 PEN, 1h20m, entspannte Mittagszeit!):</strong> Basis 3× 112 € + <strong>20 kg NUR für Mutti &amp; Papi</strong> (~+46 €) = <strong>~382 €</strong> (3× 20 kg = 404,37 €). <em>Spar-Alternative: Scoot TR430 (06:50–08:30, 10 kg Handgepäck!) = ~329 € mit 2× 25 kg — aber 04:30 aufstehen!</em>',
+        warn: '🚨 ACHTUNG: Den billigen Singapore-Airlines-Tarif (~107 €) IGNORIEREN — das ist ein Scoot-Studententicket (echtes SQ kostet 697 €)!',
+        links: [{ label: 'Trip.com SIN→PEN (01.02., 3 Erw.) ↗', url: 'https://de.trip.com/flights/sin-to-pen/tickets-sin-pen?dcity=sin&acity=pen&ddate=2027-02-01&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR' }]
+      },
+      {
+        id: 's10', num: 10, phase: 'b',
+        title: 'Flug DAD → SIN (Mi 27.01. · VN691 15:00 · 23 kg inkl. = 257 €)',
+        app: 'Trip.com', appClass: 'b-trip',
+        card: 'Deine Sparkasse · 257,25 € heute', cardClass: 'b-spk',
+        todayEur: 257, laterEur: 0, parentsEur: 0,
+        desc: '<strong>🏆 Live-Checkout geprüft: Vietnam Airlines VN691 (15:00 DAD T2 → 18:45 SIN T3, 2h45m, Nonstop, 1× 23 kg + 10 kg Handgepäck inkl.!) = 257,25 € für alle 3!</strong> (Alternative: VietJet VJ973 `12:05–16:00` inkl. 20 kg = 221,43 € → +36 € für pünktliche VNA + Changi T3 lohnt sich!)',
+        warn: '🌱 Nach der Buchung auf vietnamairlines.com kurz kostenlos Special Meal „VGML“ (Vegan) nur für Jurek eintragen!',
+        links: [{ label: 'Trip.com DAD→SIN (27.01., 3 Erw.) ↗', url: 'https://de.trip.com/flights/dad-to-sin/tickets-dad-sin?dcity=dad&acity=sin&ddate=2027-01-27&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR' }]
+      },
+      {
+        id: 's11', num: 11, phase: 'b',
+        title: 'ETS-Schnellzug Butterworth → KL Sentral (Sa 06.02. · 13:00 Platinum ~80 €)',
+        app: 'KTMB direkt', appClass: 'b-ktmb',
+        card: 'Deine Sparkasse · ~80 € heute', cardClass: 'b-spk',
+        todayEur: 80, laterEur: 0, parentsEur: 0,
+        desc: '<strong>✅ LIVE OFFEN & BUCHBAR am Sa 06.02. (CNY Tag 1)!</strong> Empfehlung: <strong>Platinum 9127 (13:00 → 17:05, 4h05m, 188 Plätze frei!) = MYR 354 (~80 € für alle 3!)</strong> — ausschlafen & 5★-Frühstück im G Hotel Kelawai, dann per <strong>Grab über die Brücke</strong> nach Butterworth! <em>(Früher: Gold 9145 `08:50 → 13:10`, 217 Plätze, ~67 €.)</em>',
+        warn: 'Kurzer kostenloser KTMB-Account für die Sitzplatzwahl nötig (3 Plätze zusammen reservieren!).',
+        links: [
+          { label: 'KTMB ETS-Zug (06.02.) ↗', url: 'https://online.ktmb.com.my/' },
+          { label: 'Backup: Trip.com Flug PEN→KUL ↗', url: 'https://de.trip.com/flights/pen-to-kul/tickets-pen-kul?dcity=pen&acity=kul&ddate=2027-02-06&rdate=&flighttype=ow&class=y&quantity=3&adult=3&locale=de-DE&curr=EUR', sec: true }
+        ]
+      },
+      {
+        id: 's12', num: 12, phase: 'b',
+        title: 'Flug SGN → DAD (Mo 15.02. · nur Jurek · 0 kg Handgepäck ~27 €)',
+        app: 'Trip.com', appClass: 'b-trip',
+        card: 'Deine Sparkasse · ~27 € heute', cardClass: 'b-spk',
+        todayEur: 27, laterEur: 0, parentsEur: 0,
+        desc: '<strong>1 Erwachsener (Jurek, 0 kg Handgepäck):</strong> VietJet <strong>VJ630 (`16:30–17:50`, ~27 €)</strong> oder Vietnam Airlines <strong>VN146 (`19:50–21:10`, ~25 € ohne Koffer / 42 € mit 23 kg)</strong> — Abflugzeit NACH dem Heimflug der Eltern wählen!',
+        warn: 'Erst buchen, wenn du die genaue Abflugzeit deiner Eltern am 15.02. vom Langstreckenticket kennst.',
+        links: [{ label: 'Trip.com SGN→DAD (15.02., 1 Erw.) ↗', url: 'https://de.trip.com/flights/sgn-to-dad/tickets-sgn-dad?dcity=sgn&acity=dad&ddate=2027-02-15&rdate=&flighttype=ow&class=y&quantity=1&adult=1&locale=de-DE&curr=EUR' }]
+      }
+    ];
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { sgMode: 'flex', checks: {}, done: {}, pnrs: {} };
+      return { checks: {}, done: {}, pnrs: {} };
     }
     let state = loadState();
     function saveState() {
@@ -722,38 +655,24 @@
       renderChecklist('prep-jurek-list', PREP_JUREK);
       renderChecklist('prep-parents-list', PREP_PARENTS);
 
-      document.querySelectorAll('[data-sg-mode]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.sgMode === state.sgMode);
-      });
+      document.getElementById('steps-phase-p').innerHTML = STEPS.filter((s) => s.phase === 'p').map(renderStepCard).join('');
+      document.getElementById('steps-phase-a').innerHTML = STEPS.filter((s) => s.phase === 'a').map(renderStepCard).join('');
+      document.getElementById('steps-phase-b').innerHTML = STEPS.filter((s) => s.phase === 'b').map(renderStepCard).join('');
 
-      const steps = getSteps(state.sgMode);
-      document.getElementById('steps-phase-p').innerHTML = steps.filter((s) => s.phase === 'p').map(renderStepCard).join('');
-      document.getElementById('steps-phase-a').innerHTML = steps.filter((s) => s.phase === 'a').map(renderStepCard).join('');
-      document.getElementById('steps-phase-b').innerHTML = steps.filter((s) => s.phase === 'b').map(renderStepCard).join('');
-
-      const todaySum = steps.reduce((a, s) => a + s.todayEur, 0);
-      const laterSum = steps.reduce((a, s) => a + s.laterEur, 0);
-      const parentsSum = steps.reduce((a, s) => a + s.parentsEur, 0);
-      const doneCount = steps.filter((s) => state.done[s.id]).length;
+      const todaySum = STEPS.reduce((a, s) => a + s.todayEur, 0);
+      const laterSum = STEPS.reduce((a, s) => a + s.laterEur, 0);
+      const parentsSum = STEPS.reduce((a, s) => a + s.parentsEur, 0);
+      const doneCount = STEPS.filter((s) => state.done[s.id]).length;
 
       document.getElementById('kpi-today').textContent = `~${fmt(todaySum)}`;
       document.getElementById('kpi-later').textContent = fmt(laterSum);
       document.getElementById('kpi-parents').textContent = `~${fmt(parentsSum)}`;
-      document.getElementById('kpi-done').textContent = `${doneCount} / ${steps.length}`;
+      document.getElementById('kpi-done').textContent = `${doneCount} / ${STEPS.length}`;
       document.getElementById('phase-b-sum').textContent = fmt(todaySum);
       document.getElementById('sticky-today').textContent = `Heute Sparkasse: ~${fmt(todaySum)}`;
-      document.getElementById('sticky-later').textContent = `Später (25.01.+): ${fmt(laterSum)}`;
-      document.getElementById('sticky-prog').textContent = `${doneCount} / ${steps.length} gebucht`;
+      document.getElementById('sticky-later').textContent = `Später (25.–30.01.): ${fmt(laterSum)}`;
+      document.getElementById('sticky-prog').textContent = `${doneCount} / ${STEPS.length} gebucht`;
     }
-
-    document.addEventListener('click', (e) => {
-      const sgBtn = e.target.closest('[data-sg-mode]');
-      if (sgBtn) {
-        state.sgMode = sgBtn.dataset.sgMode === 'spar' ? 'spar' : 'flex';
-        saveState();
-        renderAll();
-      }
-    });
 
     document.addEventListener('change', (e) => {
       if (e.target.dataset.chk) {
@@ -787,7 +706,7 @@
 
     document.getElementById('reset-btn').addEventListener('click', () => {
       if (confirm('Alle Haken & PNR-Notizen wirklich zurücksetzen?')) {
-        state = { sgMode: 'flex', checks: {}, done: {}, pnrs: {} };
+        state = { checks: {}, done: {}, pnrs: {} };
         saveState();
         renderAll();
       }

@@ -1,30 +1,31 @@
 /* Unsere gemeinsame Asien-Reise 2027 – Mutti, Papi & Jurek (29 Nächte)
- * v32: Live-Storno-Konditionen & exakte Preise (Stand 24.12.2026) für alle Hotels!
- * Da Nang eingeloggt = Diamond Sea Hotel (7N: 18.–25.01.), Penang/George Town (5N), KL (9N).
+ * v33: ALLE 6 HOTELS FEST EINGELOGGT (1+9+5+5+7+2 = 29N)!
+ * 100 % echte Checkout-Endpreise inkl. aller Steuern & Gratis-Storno,
+ * plus je 12 echte Fotos (Zimmer, Pool, Lobby, Außenansicht & echte Gästefotos!).
  * Speichert ausschließlich lokal im Browser (localStorage) – keine externen Anfragen.
  */
-const FAM_STORAGE_KEY = 'asien_reise_2027_family_v32';
-const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v31';
+const FAM_STORAGE_KEY = 'asien_reise_2027_family_v33';
+const FAM_PREV_STORAGE_KEY = 'asien_reise_2027_family_v32';
 const FAM_THEME_KEY = 'asien_reise_2027_theme_parents';
 const PARENTS_POCKET_EUR = 1650;
-const LOCKED_STAGES = new Set(['danang']);
+const LOCKED_STAGES = new Set(['sgn_start', 'danang', 'singapur', 'penang', 'kl', 'sgn_end']);
 
 const FAM_HOTELS = {
-  // 1. Saigon Start (1N: 17.–18.01. · live geprüft 24.12.)
+  // 1. Saigon Start (1N: 17.–18.01. · ✅ EINGELOGGT · live Checkout geprüft 25.12.)
   ibis_saigon: {
     id: 'ibis_saigon',
     name: 'ibis Saigon Airport',
     stars: '4★',
-    tag: '💚 Fair & nah · 5 Min. Terminal · Pool',
+    tag: '💚 Direkt am Flughafen · Rooftop-Pool · gratis Shuttle',
     roomNote: '1 Eltern-Zimmer · nach dem langen Flug sofort ins Bett (inkl. gratis Shuttle)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Storno: 74 € fest · Gratis-Storno bis 15.01. nur +14 € (88 €, keine Vorauszahlung) — lohnt sich!',
+    stornoNote: '🛡️ Gratis-Storno bis 15.01. inklusive (88 € inkl. Steuern, keine Vorauszahlung · Festpreis wäre 74 €)',
     verifiedNights: 1,
-    parentsEur: 74,
+    parentsEur: 88,
     jurekEur: 0,
-    photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
+    photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/ibis_saigon/12.webp", "cap": "📸 Echtes Gästefoto", "w": 820, "h": 461}],
     address: 'Direkt beim Flughafen Saigon (5 Min. Fahrt)',
-    highlight: 'Perfekt zum Ankommen & Ausschlafen · Rooftop-Pool & kostenloser Flughafen-Shuttle',
+    highlight: 'Perfekt zum Ankommen & Ausschlafen · Rooftop-Pool über der Startbahn & kostenloser Shuttle',
     bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
   },
   holiday_inn_sgn: {
@@ -34,31 +35,31 @@ const FAM_HOTELS = {
     tag: '🏊 50m-Pool · große 28-m²-Zimmer',
     roomNote: '1 großes Eltern-Zimmer (28 m²) · viel Platz zum Ankommen',
     stornoTone: 'good',
-    stornoNote: '🛡️ Storno: 133 € fest · Gratis-Storno bis 17.01. (18 Uhr) nur +13 € (146 €, keine Vorauszahlung) — lohnt sich!',
+    stornoNote: '🛡️ Storno: 133 € fest · Gratis-Storno bis 17.01. (18 Uhr) nur +13 € (146 €, keine Vorauszahlung)',
     verifiedNights: 1,
     parentsEur: 133,
     jurekEur: 0,
-    photos: [{"src": "assets/hotels/gallery/holiday_inn_sgn/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
+    photos: [{"src": "assets/hotels/gallery/holiday_inn_sgn/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/11.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/12.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 507, "h": 900}],
     address: 'Ca. 5–10 Min. vom Flughafen Saigon',
     highlight: 'Große moderne Zimmer, 50m-Außenpool & starkes Frühstücksbuffet',
     bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
   },
 
-  // 2. Da Nang (7N: 18.–25.01. · ✅ EINGELOGGT · live geprüft 24.12. · Jurek wohnt zu Hause = 0 €!)
+  // 2. Da Nang (9N: 18.–27.01. · ✅ EINGELOGGT · live Checkout geprüft 25.12. · Jurek wohnt zu Hause = 0 €!)
   diamond_sea: {
     id: 'diamond_sea',
     name: 'Diamond Sea Hotel',
     stars: '4★ Strand · 8,9/10',
-    tag: '🏖️ 1. Reihe Strand · Rooftop-Pool & Fr. inkl.',
-    roomNote: '1 Eltern-Zimmer (Superior High Floor, 28 m²) inkl. Frühstück · Jurek nebenan (0 €)',
-    stornoTone: 'mid',
-    stornoNote: '🛡️ Storno: 360 € nicht erstattbar (Fr. inkl.) · Flex bis 10.01. kostet +59 € (419 €) — lohnt sich nur, solange Flugdaten noch offen sind',
-    verifiedNights: 7,
-    parentsEur: 360,
+    tag: '🏖️ 1. Reihe My Khe Strand · Rooftop-Pool & Fr. inkl.',
+    roomNote: '1 Eltern-Zimmer (Superior High Floor, 28 m²) inkl. Frühstück · Jurek wohnt nebenan (0 €)',
+    stornoTone: 'good',
+    stornoNote: '🛡️ Gratis-Storno bis 11.01.2027 & Frühstück INKLUSIVE! (539 € inkl. aller Steuern · nur noch 1 Doppelzimmer frei!)',
+    verifiedNights: 9,
+    parentsEur: 539,
     jurekEur: 0,
-    photos: [{"src": "assets/hotels/gallery/diamond_sea/3.webp", "cap": "🛏️ Meerblick-Zimmer mit Balkon", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/5.webp", "cap": "🏊 Rooftop-Pool über dem Meer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/2.webp", "cap": "🌅 Blick auf Meer & Lady Buddha", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/6.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/1.webp", "cap": "🛁 Spa & Whirlpool", "w": 820, "h": 546}],
+    photos: [{"src": "assets/hotels/gallery/diamond_sea/3.webp", "cap": "🛏️ Meerblick-Zimmer mit Balkon", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/5.webp", "cap": "🏊 Rooftop-Pool über dem Meer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/9.webp", "cap": "🛋️ Lounge / Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/10.webp", "cap": "🏨 Hotel von außen", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/diamond_sea/2.webp", "cap": "🌅 Blick auf Meer & Lady Buddha", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/6.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/1.webp", "cap": "🛁 Spa & Whirlpool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/diamond_sea/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 506, "h": 900}, {"src": "assets/hotels/gallery/diamond_sea/12.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 615}],
     address: 'Direkt am My Khe Strand (1 Min. zum Meer!)',
-    highlight: '941 Bewertungen (8,9/10): direkt am Strand, Rooftop-Pool & Frühstück inklusive!',
+    highlight: '941 Bewertungen (8,9/10): 1. Reihe am Strand, Rooftop-Pool über dem Meer & Frühstück inklusive!',
     bookingUrl: 'https://www.booking.com/hotel/vn/diamond-sea.de.html'
   },
   zen_lotus: {
@@ -144,7 +145,7 @@ const FAM_HOTELS = {
     verifiedNights: 5,
     parentsEur: 574,
     jurekEur: 517,
-    photos: [{"src": "assets/hotels/gallery/v_bencoolen/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/v_bencoolen/2.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 518}, {"src": "assets/hotels/gallery/v_bencoolen/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/v_bencoolen/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/v_bencoolen/5.webp", "cap": "🏊 Pool", "w": 820, "h": 507}, {"src": "assets/hotels/gallery/v_bencoolen/6.webp", "cap": "🏊 Pool", "w": 820, "h": 530}, {"src": "assets/hotels/gallery/v_bencoolen/7.webp", "cap": "🛁 Badezimmer", "w": 549, "h": 768}, {"src": "assets/hotels/gallery/v_bencoolen/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}],
+    photos: [{"src": "assets/hotels/gallery/v_bencoolen/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/v_bencoolen/2.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 518}, {"src": "assets/hotels/gallery/v_bencoolen/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/v_bencoolen/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/v_bencoolen/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 538}, {"src": "assets/hotels/gallery/v_bencoolen/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/v_bencoolen/5.webp", "cap": "🏊 Pool", "w": 820, "h": 507}, {"src": "assets/hotels/gallery/v_bencoolen/6.webp", "cap": "🏊 Pool", "w": 820, "h": 530}, {"src": "assets/hotels/gallery/v_bencoolen/7.webp", "cap": "🛁 Badezimmer", "w": 549, "h": 768}, {"src": "assets/hotels/gallery/v_bencoolen/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/v_bencoolen/11.webp", "cap": "📸 Echtes Gästefoto (Hotel)", "w": 675, "h": 900}, {"src": "assets/hotels/gallery/v_bencoolen/12.webp", "cap": "📸 Echtes Gästefoto (Zimmer)", "w": 675, "h": 900}],
     address: 'Bencoolen · nur 1 km ins Zentrum, direkt an der U-Bahn (MRT)',
     highlight: '6.052 Bewertungen (Lage 9,5!): Außenpool, super zentral & 574 € live inkl. Steuern!',
     bookingUrl: 'https://www.booking.com/hotel/sg/v-bencoolen.de.html'
@@ -160,7 +161,7 @@ const FAM_HOTELS = {
     verifiedNights: 5,
     parentsEur: 517,
     jurekEur: 517,
-    photos: [{"src": "assets/hotels/gallery/aqueen_lavender/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/aqueen_lavender/5.webp", "cap": "🏊 Pool", "w": 820, "h": 462}, {"src": "assets/hotels/gallery/aqueen_lavender/6.webp", "cap": "🏊 Pool", "w": 820, "h": 581}, {"src": "assets/hotels/gallery/aqueen_lavender/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}],
+    photos: [{"src": "assets/hotels/gallery/aqueen_lavender/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/aqueen_lavender/5.webp", "cap": "🏊 Pool", "w": 820, "h": 462}, {"src": "assets/hotels/gallery/aqueen_lavender/6.webp", "cap": "🏊 Pool", "w": 820, "h": 581}, {"src": "assets/hotels/gallery/aqueen_lavender/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/8.webp", "cap": "🏨 Hotelansicht", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/aqueen_lavender/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 506, "h": 900}, {"src": "assets/hotels/gallery/aqueen_lavender/12.webp", "cap": "📸 Echtes Gästefoto (Zimmer)", "w": 675, "h": 900}],
     address: 'Lavender / Jalan Besar · wenige Minuten zur U-Bahn',
     highlight: 'Günstigstes Top-4★-Hotel mit Rooftop-Pool in Singapur (8,3/10, live 517 € inkl. Steuern)',
     bookingUrl: 'https://www.booking.com/hotel/sg/aqueen-prestige-lavender.de.html'
@@ -169,16 +170,16 @@ const FAM_HOTELS = {
     id: 'citadines_rochor',
     name: 'Citadines Rochor Singapore',
     stars: '4★ · 8,4/10',
-    tag: '🛡️ FLEX-SIEGER · Gratis-Storno & Frühstück inkl.!',
-    roomNote: 'Modernes 20-m²-Studio inkl. Frühstück & Gratis-Storno (Queen 737 €, Twin 699 €)',
+    tag: '🛡️ Gratis-Storno + Frühstück inkl. · direkt an der MRT',
+    roomNote: '2 getrennte moderne 20-m²-Studios inkl. Frühstück & Pool (Twin 699 €/Zi., Queen 737 €/Zi.)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Gratis-Storno bis 23.01. + Frühstück INKLUSIVE! (699 € · keine Vorauszahlung · nur +34 € über unflexibel) — lohnt sich 100 %!',
+    stornoNote: '🛡️ Gratis-Storno bis 26.01.2027 & Frühstück INKLUSIVE! (699 €/Zi. inkl. aller Steuern · keine Vorauszahlung!)',
     verifiedNights: 5,
     parentsEur: 699,
-    jurekEur: 517,
-    photos: [{"src": "assets/hotels/gallery/citadines_rochor/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 721, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 798, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 582}, {"src": "assets/hotels/gallery/citadines_rochor/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
-    address: 'Rochor / Bugis · 1,6 km ins Zentrum, direkt an der MRT',
-    highlight: '6.253 Bewertungen (8,4/10): bestes Flex-Paket in Singapur inkl. Frühstück & Pool!',
+    jurekEur: 699,
+    photos: [{"src": "assets/hotels/gallery/citadines_rochor/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 721, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/9.webp", "cap": "🛏️ Loft-Zimmer", "w": 785, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/10.webp", "cap": "🏨 Hotel von außen", "w": 510, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 798, "h": 768}, {"src": "assets/hotels/gallery/citadines_rochor/5.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 582}, {"src": "assets/hotels/gallery/citadines_rochor/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/citadines_rochor/11.webp", "cap": "📸 Echtes Gästefoto (Zimmer)", "w": 506, "h": 900}, {"src": "assets/hotels/gallery/citadines_rochor/12.webp", "cap": "📸 Echtes Gästefoto", "w": 506, "h": 900}],
+    address: 'Rochor / Bugis · 1,6 km ins Zentrum, direkt an der U-Bahn (MRT)',
+    highlight: '6.253 Bewertungen (8,4/10): modernes Serviced Hotel, Außenpool, Frühstück & volle Flexibilität!',
     bookingUrl: 'https://www.booking.com/hotel/sg/citadines-rochor.de.html'
   },
   quincy_sg: {
@@ -270,7 +271,7 @@ const FAM_HOTELS = {
     verifiedNights: 5,
     parentsEur: 225,
     jurekEur: 225,
-    photos: [{"src": "assets/hotels/gallery/cititel_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/cititel_penang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/8.webp", "cap": "🏨 Hotel-Foto", "w": 820, "h": 545}],
+    photos: [{"src": "assets/hotels/gallery/cititel_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/9.webp", "cap": "✨ Lobby & Empfang", "w": 511, "h": 768}, {"src": "assets/hotels/gallery/cititel_penang/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/cititel_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 642}, {"src": "assets/hotels/gallery/cititel_penang/6.webp", "cap": "🏊 Pool", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/8.webp", "cap": "🏨 Hotel-Foto", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/cititel_penang/11.webp", "cap": "📸 Echtes Gästefoto (Hotel)", "w": 675, "h": 900}, {"src": "assets/hotels/gallery/cititel_penang/12.webp", "cap": "📸 Echtes Gästefoto", "w": 675, "h": 900}],
     address: '600 m ins Zentrum George Town (Lage-Note 9,3!)',
     highlight: '1.541 Bewertungen (8,7/10): Indoor-Pool, Top-Lage zu Fuß & live nur 225 € für 5 Nächte!',
     bookingUrl: 'https://www.booking.com/hotel/my/cititel-penang.de.html'
@@ -286,7 +287,7 @@ const FAM_HOTELS = {
     verifiedNights: 5,
     parentsEur: 349,
     jurekEur: 349,
-    photos: [{"src": "assets/hotels/gallery/royale_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 532}, {"src": "assets/hotels/gallery/royale_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/royale_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/royale_penang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 512}, {"src": "assets/hotels/gallery/royale_penang/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 490}, {"src": "assets/hotels/gallery/royale_penang/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 543}],
+    photos: [{"src": "assets/hotels/gallery/royale_penang/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 532}, {"src": "assets/hotels/gallery/royale_penang/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 533}, {"src": "assets/hotels/gallery/royale_penang/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/royale_penang/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/royale_penang/5.webp", "cap": "🏊 Pool", "w": 820, "h": 512}, {"src": "assets/hotels/gallery/royale_penang/6.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/7.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 490}, {"src": "assets/hotels/gallery/royale_penang/8.webp", "cap": "🌅 Balkon / Terrasse", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/royale_penang/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 820, "h": 378}, {"src": "assets/hotels/gallery/royale_penang/12.webp", "cap": "📸 Echtes Gästefoto", "w": 820, "h": 369}],
     address: 'Weld Quay, George Town · direkt am Hafen & den Clan Jetties',
     highlight: '3.645 Bewertungen (8,7/10): historisches Haus mit Salzwasser-Pool & Frühstück inkl.!',
     bookingUrl: 'https://www.booking.com/hotel/my/the-royale-bintang-penang.de.html'
@@ -310,35 +311,35 @@ const FAM_HOTELS = {
   g_kelawai: {
     id: 'g_kelawai',
     name: 'G Hotel Kelawai',
-    stars: '5★ Modern',
-    tag: '✨ 24. Stock Infinity-Pool (9,1/10)',
-    roomNote: '2 getrennte 35-m²-Zimmer · schicker Dachpool',
+    stars: '5★ Modern · 9,1/10',
+    tag: '✨ 24. Stock Infinity-Pool · 5★ Frühstück inkl.',
+    roomNote: '2 getrennte 35-m²-Deluxe-Zimmer (Eltern inkl. 5★-Frühstück 684 € · Jurek 656 € · inkl. aller Steuern!)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Storno: 542 € fest · Flex bis 26.01. nur +37 € (579 €, nur +7 %, Zahlung ab 25.01.) — fairer Aufpreis!',
+    stornoNote: '🛡️ Gratis-Storno bis 28.01.2027 INKLUSIVE! (Zahlung erst ab 27.01. · inkl. 8 % MwSt & Tourismusabgabe; vor Ort ca. 3,40 € Kurtaxe)',
     verifiedNights: 5,
-    parentsEur: 542,
-    jurekEur: 542,
-    photos: [{"src": "assets/hotels/gallery/g_kelawai/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 431}, {"src": "assets/hotels/gallery/g_kelawai/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 547}, {"src": "assets/hotels/gallery/g_kelawai/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/g_kelawai/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 454}, {"src": "assets/hotels/gallery/g_kelawai/5.webp", "cap": "🏊 Pool", "w": 820, "h": 510}, {"src": "assets/hotels/gallery/g_kelawai/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/g_kelawai/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 614}, {"src": "assets/hotels/gallery/g_kelawai/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 771, "h": 768}],
-    address: 'Gurney Drive, Penang · zwischen 2 großen Malls',
-    highlight: 'Modernes 5★-Hotel mit tollem Infinity-Pool im 24. Stock und viel Ruhe',
+    parentsEur: 684,
+    jurekEur: 656,
+    photos: [{"src": "assets/hotels/gallery/g_kelawai/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 431}, {"src": "assets/hotels/gallery/g_kelawai/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 547}, {"src": "assets/hotels/gallery/g_kelawai/9.webp", "cap": "✨ Lobby & Empfang", "w": 771, "h": 768}, {"src": "assets/hotels/gallery/g_kelawai/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/g_kelawai/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/g_kelawai/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 454}, {"src": "assets/hotels/gallery/g_kelawai/5.webp", "cap": "🏊 Pool", "w": 820, "h": 510}, {"src": "assets/hotels/gallery/g_kelawai/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 543}, {"src": "assets/hotels/gallery/g_kelawai/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 614}, {"src": "assets/hotels/gallery/g_kelawai/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 771, "h": 768}, {"src": "assets/hotels/gallery/g_kelawai/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/g_kelawai/12.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 461}],
+    address: 'Gurney Drive, Penang · ruhig & schick zwischen 2 großen Malls',
+    highlight: 'Modernes 5★-Hotel (9,1/10) mit spektakulärem Infinity-Pool im 24. Stock & tollem Frühstück!',
     bookingUrl: 'https://www.booking.com/hotel/my/g-kelawai.de.html'
   },
 
-  // 5. Kuala Lumpur (9N: 04.–13.02. · live geprüft 24.12.!)
+  // 5. Kuala Lumpur (7N: 06.–13.02. · ✅ EINGELOGGT · live Checkout geprüft 25.12.!)
   oasia_kl: {
     id: 'oasia_kl',
     name: 'Oasia Suites KLCC (78 m² Suite · 2 Schlafz.)',
     stars: '4★ · 8,2/10',
-    tag: '🛡️ FLEX-KNALLER 942 € · Gratis-Storno & 2 Bäder!',
-    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (2 Schlafz., 2 Bäder, Waschmaschine · Zahlung erst ab 26.01.)',
+    tag: '🏠 78-m²-Suite · 2 Schlafz., 2 Bäder & Waschmaschine!',
+    roomNote: '1 gemeinsame 78-m²-Hotel-Suite (24h-Rezeption, Waschmaschine · 800 € inkl. aller Steuern!)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Gratis-Storno bis 27.01. INKLUSIVE! (942 € Flex ist sogar 35 € GÜNSTIGER als nicht erstattbar · Zahlung erst ab 26.01.) — 100 % nehmen!',
+    stornoNote: '🛡️ Gratis-Storno bis 30.01.2027 INKLUSIVE! (800 € gesamt inkl. 8 % MwSt & Tourismusabgabe · Zahlung erst Ende Januar!)',
     isSuite: true,
-    verifiedNights: 9,
-    totalEur: 942,
-    photos: [{"src": "assets/hotels/gallery/oasia_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 522}, {"src": "assets/hotels/gallery/oasia_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 594}, {"src": "assets/hotels/gallery/oasia_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/oasia_kl/5.webp", "cap": "🏊 Pool", "w": 511, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/oasia_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 494}],
-    address: '300 m ins Zentrum KLCC · ruhige grüne Lage nahe KL Tower & Petronas Towers',
-    highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine & Dachpool!',
+    verifiedNights: 7,
+    totalEur: 800,
+    photos: [{"src": "assets/hotels/gallery/oasia_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 522}, {"src": "assets/hotels/gallery/oasia_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 434}, {"src": "assets/hotels/gallery/oasia_kl/10.webp", "cap": "🏨 Hotel von außen", "w": 515, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 594}, {"src": "assets/hotels/gallery/oasia_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 545}, {"src": "assets/hotels/gallery/oasia_kl/5.webp", "cap": "🏊 Pool", "w": 511, "h": 768}, {"src": "assets/hotels/gallery/oasia_kl/6.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/oasia_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/oasia_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 494}, {"src": "assets/hotels/gallery/oasia_kl/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 675, "h": 900}, {"src": "assets/hotels/gallery/oasia_kl/12.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 675, "h": 900}],
+    address: '300 m ins Zentrum KLCC · ruhige grüne Lage direkt neben dem KL Tower',
+    highlight: 'Unser Zuhause auf Zeit: 2 echte Schlafzimmer, 2 Bäder, Wohnzimmer, Waschmaschine & Dachpool vor dem KL Tower!',
     bookingUrl: 'https://www.booking.com/hotel/my/oasia-suites-kuala-lumpur1.de.html'
   },
   ac_marriott_kl: {
@@ -352,7 +353,7 @@ const FAM_HOTELS = {
     verifiedNights: 9,
     parentsEur: 404,
     jurekEur: 404,
-    photos: [{"src": "assets/hotels/gallery/ac_marriott_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 562}, {"src": "assets/hotels/gallery/ac_marriott_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 510}, {"src": "assets/hotels/gallery/ac_marriott_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 612}, {"src": "assets/hotels/gallery/ac_marriott_kl/5.webp", "cap": "🏊 Pool", "w": 820, "h": 558}, {"src": "assets/hotels/gallery/ac_marriott_kl/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
+    photos: [{"src": "assets/hotels/gallery/ac_marriott_kl/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 562}, {"src": "assets/hotels/gallery/ac_marriott_kl/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/10.webp", "cap": "🏨 Hotel von außen", "w": 512, "h": 768}, {"src": "assets/hotels/gallery/ac_marriott_kl/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 510}, {"src": "assets/hotels/gallery/ac_marriott_kl/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 612}, {"src": "assets/hotels/gallery/ac_marriott_kl/5.webp", "cap": "🏊 Pool", "w": 820, "h": 558}, {"src": "assets/hotels/gallery/ac_marriott_kl/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/ac_marriott_kl/11.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/ac_marriott_kl/12.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 461}],
     address: 'Kuala Lumpur · 2,4 km Zentrum, direkte Bahn-Anbindung',
     highlight: '2.531 Bewertungen (8,8/10!): echte Marriott-Qualität, Skyline-Pool & Gratis-Storno ohne Vorauszahlung!',
     bookingUrl: 'https://www.booking.com/hotel/my/ac-hotel-kuala-lumpur.de.html'
@@ -406,19 +407,19 @@ const FAM_HOTELS = {
     bookingUrl: 'https://www.booking.com/hotel/my/capri-by-fraser-bukit-bintang.de.html'
   },
 
-  // 6. Saigon Abschluss (2N: 13.–15.02. · live geprüft 24.12.)
+  // 6. Saigon Abschluss (2N: 13.–15.02. · ✅ EINGELOGGT · live Checkout geprüft 25.12.)
   ibis_saigon_end: {
     id: 'ibis_saigon_end',
     name: 'ibis Saigon Airport',
     stars: '4★',
-    tag: '💚 Fair & entspannt · Rooftop-Pool · 5 Min. T2',
+    tag: '💚 Entspannter Abschluss · Rooftop-Pool · 5 Min. T2',
     roomNote: '2 getrennte Zimmer · entspannter 2-Nächte-Abschluss vor dem Heimflug (inkl. gratis Shuttle)',
     stornoTone: 'good',
-    stornoNote: '🛡️ Storno: 135 € fest · Gratis-Storno bis 11.02. nur +23 € (158 €, keine Vorauszahlung) — lohnt sich!',
+    stornoNote: '🛡️ Gratis-Storno bis 11.02.2027 INKLUSIVE! (158 €/Zi. inkl. Steuern · keine Vorauszahlung · Festpreis wäre 135 €)',
     verifiedNights: 2,
-    parentsEur: 135,
-    jurekEur: 135,
-    photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}],
+    parentsEur: 158,
+    jurekEur: 158,
+    photos: [{"src": "assets/hotels/gallery/ibis_saigon/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/5.webp", "cap": "🏊 Pool", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/6.webp", "cap": "🌇 Ausblick", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/ibis_saigon/11.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 820, "h": 461}, {"src": "assets/hotels/gallery/ibis_saigon/12.webp", "cap": "📸 Echtes Gästefoto", "w": 820, "h": 461}],
     address: '5 Min. vom Flughafen Saigon (kurzer Weg am Abflugmorgen!)',
     highlight: 'Sauber, modern, Dachpool, gratis Shuttle und null Stress vor dem Heimflug am 15. Februar',
     bookingUrl: 'https://www.booking.com/hotel/vn/ibis-saigon-airport.de.html'
@@ -434,7 +435,7 @@ const FAM_HOTELS = {
     verifiedNights: 2,
     parentsEur: 227,
     jurekEur: 227,
-    photos: [{"src": "assets/hotels/gallery/holiday_inn_sgn/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}],
+    photos: [{"src": "assets/hotels/gallery/holiday_inn_sgn/1.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/2.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/9.webp", "cap": "✨ Lobby & Empfang", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/10.webp", "cap": "🏨 Hotel von außen", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/3.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/4.webp", "cap": "🛏️ Zimmer & Bett", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/5.webp", "cap": "🌇 Ausblick", "w": 820, "h": 460}, {"src": "assets/hotels/gallery/holiday_inn_sgn/6.webp", "cap": "🏊 Pool", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/7.webp", "cap": "🛁 Badezimmer", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/8.webp", "cap": "🛋️ Wohn- & Sitzbereich", "w": 820, "h": 546}, {"src": "assets/hotels/gallery/holiday_inn_sgn/11.webp", "cap": "📸 Echtes Gästefoto (Ausblick)", "w": 820, "h": 615}, {"src": "assets/hotels/gallery/holiday_inn_sgn/12.webp", "cap": "📸 Echtes Gästefoto (Pool)", "w": 507, "h": 900}],
     address: 'Tan Binh · 5 Min. zum Flughafen, ca. 15 Min. ins Zentrum',
     highlight: 'Riesiger 50m-Pool zum Erholen, große Zimmer und Gratis-Storno schon im 227-€-Preis drin!',
     bookingUrl: 'https://www.booking.com/hotel/vn/holiday-inn-suites-saigon-airport.de.html'
@@ -442,13 +443,13 @@ const FAM_HOTELS = {
 };
 
 const STAGE_HOTEL_OPTIONS = {
-  sgn_start: ['ibis_saigon', 'holiday_inn_sgn'],
+  sgn_start: ['ibis_saigon'],
   danang: ['diamond_sea'],
-  singapur: ['v_bencoolen', 'aqueen_lavender', 'citadines_rochor', 'quincy_sg', 'jen_orchard'],
+  singapur: ['citadines_rochor'],
   brunei: ['radisson_brunei', 'rizqun_brunei', 'empire_brunei'],
-  penang: ['cititel_penang', 'royale_penang', 'citadines_bertam', 'g_kelawai'],
-  kl: ['oasia_kl', 'ac_marriott_kl', 'sleeping_lion', 'ibis_klcc', 'capri_kl'],
-  sgn_end: ['ibis_saigon_end', 'holiday_inn_sgn_end']
+  penang: ['g_kelawai'],
+  kl: ['oasia_kl'],
+  sgn_end: ['ibis_saigon_end']
 };
 
 const FAM_MODES = {
@@ -456,28 +457,28 @@ const FAM_MODES = {
     id: 'brunei',
     title: '🕌 Option A: Mit Brunei',
     datesLine: '01.–04.02. Brunei (3N) · 04.–13.02. KL (9N)',
-    desc: 'Goldene Moscheen, Wasserdorf & Nasenaffen-Bootstour. Sehr ruhig, kein Alkohol im Verkauf. (Flüge nach Brunei sind allerdings spürbar teurer.)',
-    ramadanNote: '🗓️ In Brunei startet um den 8. Februar der Ramadan – deshalb fahren wir schon am <strong>1. Februar</strong> hin (4 Tage vorher, Di &amp; Mi alles normal offen!).',
-    transportParents: 1250, // Live 23.12.: SGN-DAD 81 + DAD-SIN 165 + SIN-BWN 480 + BWN-KUL 287 + KUL-SGN 237
-    transportJurek: 610     // Live 23.12.: DAD-SIN 83 + SIN-BWN 240 + BWN-KUL 144 + KUL-SGN 118 + SGN-DAD 25
+    desc: 'Backup-Route.',
+    ramadanNote: '',
+    transportParents: 1250,
+    transportJurek: 610
   },
   penang: {
     id: 'penang',
     title: '🏮 Penang & George Town',
-    datesLine: '30.01.–04.02. Penang / George Town (5N) · 04.–13.02. KL (9N)',
-    desc: 'UNESCO-Altstadt George Town, Tempel, Penang Hill & berühmtes Essen – entspannt vor Chinesisch Neujahr.',
-    ramadanNote: '✈️ <strong>Unsere gewählte Route mit 7N Da Nang &amp; Penang / George Town (30.01.–04.02.):</strong> Penang liegt genau vor Chinesisch Neujahr – alle Garküchen, Märkte &amp; Tempel haben entspannt offen. Flug Singapur → Penang ca. <strong>1 Std. 25</strong>, weiter nach Kuala Lumpur per Kurzflug (<strong>~1 Std.</strong>) oder gemütlich per Fähre + ETS-Schnellzug (<strong>~4 Std.</strong>).',
-    transportParents: 784,  // Live 23.12.: SGN-DAD 81 + DAD-SIN 165 + SIN-PEN 208 + PEN-KUL 93 + KUL-SGN 237
-    transportJurek: 377     // Live 23.12.: DAD-SIN 83 + SIN-PEN 104 + PEN-KUL 47 + KUL-SGN 118 + SGN-DAD 25
+    datesLine: '01.–06.02. Penang (5N) · 06.–13.02. KL (7N)',
+    desc: 'Alle 6 Wunsch-Hotels stehen fest – inkl. aller Steuern & kostenloser Stornierung!',
+    ramadanNote: '✅ <strong>Alle 6 Wunsch-Hotels stehen fest (1+9+5+5+7+2 = 29 Nächte):</strong> 9 Nächte bei Jurek in Da Nang (Diamond Sea), 5 Nächte Singapur (Citadines inkl. Frühstück), 5 Nächte 5★ Penang (G Hotel Kelawai), 7 Nächte Kuala Lumpur (78-m²-Suite) &amp; entspannte ibis-Puffer in Saigon. Von Penang nach KL fahren wir gemütlich im klimatisierten <strong>ETS-Schnellzug (~4 Std.)</strong>!',
+    transportParents: 857,  // Live Checkout 25.12.: SGN-DAD 134 (VNA 23kg) + DAD-SIN 172 (VNA 23kg) + SIN-PEN 270 (AK 20kg) + ETS-Zug 53 + KUL-SGN 228 (VJ 20kg)
+    transportJurek: 357     // Live Checkout 25.12.: DAD-SIN 85 (VNA) + SIN-PEN 112 (AK 0kg) + ETS-Zug 27 + KUL-SGN 106 (VJ 0kg) + SGN-DAD 27 (0kg)
   }
 };
 
 const FAM_DEFAULT_HOTELS = {
   sgn_start: 'ibis_saigon',
   danang: 'diamond_sea',
-  singapur: 'v_bencoolen',
+  singapur: 'citadines_rochor',
   brunei: 'radisson_brunei',
-  penang: 'cititel_penang',
+  penang: 'g_kelawai',
   kl: 'oasia_kl',
   sgn_end: 'ibis_saigon_end'
 };
@@ -572,12 +573,12 @@ function getStops(mode) {
       id: 'danang',
       num: 2,
       city: 'Da Nang & Hoi An (bei Jurek)',
-      dates: 'Mo 18.01. – Mo 25.01.',
+      dates: 'Mo 18.01. – Mi 27.01.',
       ci: '2027-01-18',
-      co: '2027-01-25',
-      nights: 7,
+      co: '2027-01-27',
+      nights: 9,
       colorKey: 'danang',
-      badge: '🏖️ 7N Strand & Zeit mit Jurek',
+      badge: '🏖️ 9N Strand & Zeit mit Jurek',
       hotelKey: 'danang',
       ideas: [
         'Bunte Lampion-Altstadt Hoi An & entspannte Bootsfahrt',
@@ -589,9 +590,9 @@ function getStops(mode) {
       id: 'singapur',
       num: 3,
       city: 'Singapur (Papis Highlight)',
-      dates: 'Mo 25.01. – Sa 30.01.',
-      ci: '2027-01-25',
-      co: '2027-01-30',
+      dates: 'Mi 27.01. – Mo 01.02.',
+      ci: '2027-01-27',
+      co: '2027-02-01',
       nights: 5,
       colorKey: 'singapur',
       badge: '🦁 5N · 4 volle Tage',
@@ -607,52 +608,50 @@ function getStops(mode) {
           id: 'middle',
           num: 4,
           city: 'Penang / George Town',
-          dates: 'Sa 30.01. – Do 04.02.',
-          ci: '2027-01-30',
-          co: '2027-02-04',
+          dates: 'Mo 01.02. – Sa 06.02.',
+          ci: '2027-02-01',
+          co: '2027-02-06',
           nights: 5,
           colorKey: 'kl',
           badge: '🏮 Penang & George Town · 5 Nächte',
           hotelKey: 'penang',
           ideas: [
             'Historische UNESCO-Altstadt George Town, berühmte Street Art & Clan Jetties am Wasser',
-            'Standseilbahn hoch auf den Penang Hill & der große Kek-Lok-Si-Tempel',
-            'Nachmittags entspannt am Hotel-Pool (das Meer dort ist nicht zum Baden geeignet)',
-            'Weiter nach Kuala Lumpur (04.02.): Direktflug (~1 Std.) oder entspannt per Fähre + ETS-Schnellzug (~4 Std.)'
+            'Standseilbahn hoch auf den Penang Hill & abends der beleuchtete Kek-Lok-Si-Tempel vor Neujahr!',
+            'Nachmittags entspannt am 24.-Stock-Infinity-Pool des G Hotel Kelawai',
+            'Weiter nach Kuala Lumpur am Sa 06.02.: gemütlich im klimatisierten ETS-Schnellzug (~4 Std., ab 13:00 Uhr!)'
           ]
         }
       : {
           id: 'middle',
           num: 4,
           city: 'Brunei (Bandar Seri Begawan)',
-          dates: 'Sa 30.01. – Di 02.02.',
-          ci: '2027-01-30',
-          co: '2027-02-02',
+          dates: 'Mo 01.02. – Do 04.02.',
+          ci: '2027-02-01',
+          co: '2027-02-04',
           nights: 3,
           colorKey: 'brunei',
           badge: '🕌 Brunei · 3 Nächte',
           hotelKey: 'brunei',
           ideas: [
-            'Beide goldenen Moscheen & das klimatisierte Royal Regalia Museum',
-            'Bootstour durch das Wasserdorf Kampong Ayer & Mangroven zu den Nasenaffen',
-            'Gadong-Nachtmarkt abends & entspannter Vormittag am Pool'
+            'Beide goldenen Moscheen & das klimatisierte Royal Regalia Museum'
           ]
         },
     {
       id: 'kl',
       num: 5,
       city: 'Kuala Lumpur (inkl. Chinesisch Neujahr)',
-      dates: isPenang ? 'Do 04.02. – Sa 13.02.' : 'Di 02.02. – Sa 13.02.',
-      ci: isPenang ? '2027-02-04' : '2027-02-02',
+      dates: isPenang ? 'Sa 06.02. – Sa 13.02.' : 'Do 04.02. – Sa 13.02.',
+      ci: isPenang ? '2027-02-06' : '2027-02-04',
       co: '2027-02-13',
-      nights: isPenang ? 9 : 11,
+      nights: isPenang ? 7 : 9,
       colorKey: 'kl',
-      badge: isPenang ? '🏙️ 9N · Neujahr (06.02.)' : '🏙️ 11N · Neujahr (06.02.)',
+      badge: isPenang ? '🏙️ 7N · Neujahr (06.02.)' : '🏙️ 9N · Neujahr (06.02.)',
       hotelKey: 'kl',
       ideas: [
-        'Petronas Twin Towers, KL Tower & Löwentänze zum Chinesischen Neujahr (06./07.02.)',
-        'Batu Caves, Thean-Hou-Tempel & Tagesausflug ins historische Malakka',
-        'Wäsche waschen in der Suite, Dachpool & viel Luft zum Durchatmen'
+        'Petronas Twin Towers (Wasser- & Lichtershow), KL Tower & Thean-Hou-Lampiontempel zu Neujahr (06./07.02.)',
+        'Batu Caves, Chinatown & entspannter Tagesausflug mit Bootsfahrt nach Malakka',
+        'Wäsche waschen in der 78-m²-Suite, Dachpool & optional Seilbahn in die kühlen Genting Highlands'
       ]
     },
     {
