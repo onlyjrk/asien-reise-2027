@@ -543,7 +543,7 @@
       <div class="progress-top">
         <span class="progress-title">Euer Fortschritt (wird automatisch auf eurem Handy gespeichert)</span>
         <div class="progress-right">
-          <span class="progress-count" id="progress-count">0 von 8 erledigt</span>
+          <span class="progress-count" id="progress-count">0 von 5 erledigt</span>
           <button type="button" class="btn-reset" id="btn-reset">Zurücksetzen</button>
         </div>
       </div>
@@ -660,61 +660,6 @@
             </div>
           </div>
         </article>
-
-        <article class="task-card p2" data-id="p2-adapter">
-          <div class="check-wrap"><input type="checkbox" class="task-check" id="chk-p2-adapter" aria-label="Reiseadapter Typ G besorgen" /></div>
-          <div class="task-body">
-            <div class="task-meta">
-              <span class="who-badge who-eltern">👩‍❤️‍👨 Mutti &amp; Papa</span>
-              <span class="deadline-badge">Entspannt / Nice-to-have</span>
-            </div>
-            <label class="task-title" for="chk-p2-adapter">6. 1–2 kleine Reiseadapter Typ G (UK-Stecker) besorgen</label>
-            <div class="task-desc">
-              In <strong>Singapur &amp; Malaysia</strong> gibt es britische 3-Pol-Steckdosen (<strong>Typ G</strong>). Manche Zimmer haben am Schreibtisch zwar eine Universal-Steckdose, aber <strong>am Bett, im Schnellzug und am Flughafen</strong> ist Typ G Standard. Mit 1–2 eigenen Adaptern (oder 1 Adapter + Mehrfach-USB-Lader) ladet ihr überall stressfrei. <em>(In Vietnam passen deutsche Stecker direkt.)</em>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== PRIO 3 ==================== -->
-    <section class="prio-section" data-prio="3">
-      <div class="prio-head p3">
-        <div class="prio-head-left">
-          <span class="prio-tag">Priorität 3</span>
-          <h2 class="prio-title">Kurz vor Abflug (Check-in &amp; Flughafen Berlin)</h2>
-        </div>
-        <span class="prio-when">📅 10. – 15. Januar 2027</span>
-      </div>
-
-      <div class="task-list">
-        <article class="task-card p3" data-id="p3-qatar-card">
-          <div class="check-wrap"><input type="checkbox" class="task-check" id="chk-p3-qatar-card" aria-label="Original-Zahlungskarte für Qatar Check-in einstecken" /></div>
-          <div class="task-body">
-            <div class="task-meta">
-              <span class="who-badge who-eltern">👩‍❤️‍👨 Mutti &amp; Papa</span>
-              <span class="deadline-badge">Wichtig am BER!</span>
-            </div>
-            <label class="task-title" for="chk-p3-qatar-card">7. Physische Zahlungskarte der Langstrecken-Buchung einstecken</label>
-            <div class="task-desc">
-              Bitte nehmt unbedingt genau die <strong>physische Kreditkarte</strong> mit zum Flughafen Berlin, mit der die Qatar-Flüge bezahlt wurden – die Airline kann diese am Check-in kurz zur Kontrolle sehen wollen.
-            </div>
-          </div>
-        </article>
-
-        <article class="task-card p3" data-id="p3-checkin">
-          <div class="check-wrap"><input type="checkbox" class="task-check" id="chk-p3-checkin" aria-label="Online-Check-in für Abflug ab Berlin" /></div>
-          <div class="task-body">
-            <div class="task-meta">
-              <span class="who-badge who-eltern">👩‍❤️‍👨 Mutti &amp; Papa</span>
-              <span class="deadline-badge">Fr 15.01.2027</span>
-            </div>
-            <label class="task-title" for="chk-p3-checkin">8. Online-Check-in für Berlin (BER) &amp; entspannte Anreise</label>
-            <div class="task-desc">
-              Ab Freitag, <strong>15.01.</strong> (ab ca. 15:15 Uhr) online bei Qatar Airways einchecken. Am <strong>Sa 16.01.</strong> entspannt gegen <strong>12:15 Uhr</strong> am <strong>BER Terminal 1</strong> sein (Abflug <code>QR82</code> um 15:15 Uhr).
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -751,7 +696,7 @@
 
   <script>
     (function () {
-      var KEY = 'asien_2027_next_steps_v3';
+      var KEY = 'asien_2027_next_steps_v4';
       var checks = Array.prototype.slice.call(document.querySelectorAll('.task-check'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.task-card'));
       var countEl = document.getElementById('progress-count');
